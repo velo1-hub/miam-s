@@ -848,10 +848,10 @@ export const concerns: Concern[] = [
       label: "Mes états financiers",
       title: "États financiers : compilation, examen, audit",
       description:
-        "Votre banque, un bailleur de fonds ou un organisme demande vos états financiers ? Un CPA auditeur à Saint-Léonard vous dit lequel il vous faut.",
+        "Votre banque, un bailleur de fonds ou un organisme demande vos états financiers ? Un cabinet de CPA à Saint-Léonard vous dit lequel il vous faut.",
       h1: "De quels états financiers mon entreprise a-t-elle besoin ?",
       answer:
-        "Cela dépend de qui les demande. Pour vos impôts, une mission de compilation suffit souvent. Une banque peut exiger une mission d'examen. Certains organismes ou bailleurs de fonds exigent un audit. Comme CPA auditeur, nous pouvons réaliser les trois.",
+        "Cela dépend de qui les demande. Pour vos impôts, une mission de compilation suffit souvent. Une banque peut exiger une mission d'examen. Certains organismes ou bailleurs de fonds exigent un audit. Notre cabinet peut réaliser les trois.",
       teaser: "Compilation, examen ou audit : le bon niveau, ni plus, ni moins.",
       sections: [
         {
@@ -863,9 +863,9 @@ export const concerns: Concern[] = [
           ],
         },
         {
-          h2: "Pourquoi un CPA auditeur fait une différence",
+          h2: "Pourquoi le permis de comptabilité publique fait une différence",
           paras: [
-            "Seul un CPA titulaire d'un permis de comptabilité publique peut signer une mission d'examen ou un audit. Avec un CPA auditeur, vous n'avez pas à changer de cabinet si votre banque ou un organisme devient plus exigeant.",
+            "Seul un CPA titulaire d'un permis de comptabilité publique peut signer une mission d'examen ou un audit. Avec un cabinet qui offre les trois niveaux, vous n'avez pas à changer de cabinet si votre banque ou un organisme devient plus exigeant.",
             "Nous réalisons aussi des mandats auprès d'organismes publics, qui demandent une grande rigueur.",
           ],
         },
@@ -886,7 +886,7 @@ export const concerns: Concern[] = [
         },
         {
           q: "Ma banque demande des états financiers « examinés ». Pouvez-vous les préparer ?",
-          a: "Oui. Comme CPA auditeur, nous pouvons réaliser des missions d'examen et des audits, en plus des compilations.",
+          a: "Oui. Nous pouvons réaliser des missions d'examen et des audits, en plus des compilations.",
         },
         {
           q: "Une société par actions doit-elle avoir des états financiers ?",
@@ -906,10 +906,10 @@ export const concerns: Concern[] = [
       label: "My financial statements",
       title: "Financial statements: compilation, review, audit",
       description:
-        "Your bank, a funder or an organization is asking for financial statements? A CPA auditor in Saint-Léonard tells you which kind you need.",
+        "Your bank, a funder or an organization is asking for financial statements? A CPA firm in Saint-Léonard tells you which kind you need.",
       h1: "What kind of financial statements does my business need?",
       answer:
-        "It depends on who is asking. For your taxes, a compilation engagement is often enough. A bank may require a review engagement. Some organizations and funders require an audit. As a CPA auditor, we can do all three.",
+        "It depends on who is asking. For your taxes, a compilation engagement is often enough. A bank may require a review engagement. Some organizations and funders require an audit. Our firm can do all three.",
       teaser: "Compilation, review or audit: the right level, no more, no less.",
       sections: [
         {
@@ -921,9 +921,9 @@ export const concerns: Concern[] = [
           ],
         },
         {
-          h2: "Why a CPA auditor makes a difference",
+          h2: "Why the public accountancy permit makes a difference",
           paras: [
-            "Only a CPA holding a public accountancy permit can sign a review engagement or an audit. With a CPA auditor, you don't have to change firms if your bank or an organization becomes more demanding.",
+            "Only a CPA holding a public accountancy permit can sign a review engagement or an audit. With a firm that offers all three levels, you don't have to change firms if your bank or an organization becomes more demanding.",
             "We also carry out mandates for public bodies, which require great rigour.",
           ],
         },
@@ -944,7 +944,7 @@ export const concerns: Concern[] = [
         },
         {
           q: "My bank wants \"reviewed\" financial statements. Can you prepare them?",
-          a: "Yes. As a CPA auditor, we can perform review engagements and audits, in addition to compilations.",
+          a: "Yes. We can perform review engagements and audits, in addition to compilations.",
         },
         {
           q: "Does a corporation need financial statements?",

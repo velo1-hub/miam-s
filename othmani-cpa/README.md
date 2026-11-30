@@ -65,12 +65,17 @@ components/           gabarits et composants (Clara, bannière Loi 25, formulair
 | `/etats-financiers/` | `/en/financial-statements/` |
 | `/plusieurs-entreprises/` | `/en/multiple-companies/` |
 | `/calendrier-fiscal/` | `/en/tax-calendar/` |
-| `/outils/` | `/en/tools/` |
+| `/services/` | `/en/services/` |
+| `/perspectives/` | `/en/insights/` |
+| `/carrieres/` | `/en/careers/` |
+| `/rendez-vous/` | `/en/book-appointment/` |
 | `/a-propos/` · `/contact/` · `/confidentialite/` | `/en/about/` · `/en/contact/` · `/en/privacy/` |
 
 ## Fonctionnalités
 
-- **Outils gratuits** (`/outils`, aussi intégrés aux pages concernées) : liste de documents personnalisée et imprimable, calculatrice TPS/TVQ (ajouter / retirer), vérification du seuil de 30 000 $. Tout reste dans le navigateur.
+- **Menu (rapport du cabinet, novembre 2026)** : À propos de nous · Services · Perspectives · Carrières · Nous contacter, boutons Portail client et Dépôt de documents (`content/menu.ts`). Les huit textes de services sont dans `content/services.ts` (repris tels quels du rapport). Le menu Outils est retiré : `/outils/` et `/en/tools/` redirigent (301) vers le service Démarrage et TPS/TVQ. La liste de documents reste intégrée à trois articles.
+- **Rendez-vous en ligne** (`/rendez-vous/`) : demande avec type, format, questionnaire et moment souhaité ; le cabinet confirme. Réservation de créneaux, rappels et synchronisation d'agenda : à brancher sur l'outil que le cabinet choisira.
+- **Image d'accueil** : provisoire, générée par `node scripts/make-hero.mjs` ; remplacer `public/images/accueil-900.webp` et `accueil-1600.webp`, ou renseigner `site.heroVideo`.
 - **Ajouter à mon agenda** : fichier .ics par date ou pour tout le calendrier, avec rappel 3 jours avant.
 - **Clara** répond directement en cherchant dans les 40 questions fréquentes du site, puis renvoie vers la page complète ou l'équipe.
 - **Pages de préoccupation** : sommaire collant avec section active, barre de progression de lecture, temps de lecture, date de révision par un CPA (`REVIEWED` dans `components/ConcernPage.tsx`), bouton Imprimer.

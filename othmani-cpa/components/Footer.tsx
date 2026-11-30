@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { concernsFor } from "@/content/concerns";
+import { portalScreen } from "@/content/menu";
 import { dict } from "@/content/ui";
 import { href, type RouteKey } from "@/lib/routes";
 import { hasEmail, hasPhone, portalHref, portalOn, site, type Lang } from "@/lib/site";
@@ -11,11 +12,12 @@ export function Footer({ lang }: { lang: Lang }) {
   const t = dict(lang);
   const fr = lang === "fr";
   const firm: [RouteKey, string][] = [
-    ["individuals", t.nav.individuals],
-    ["businesses", t.nav.businesses],
-    ["calendar", t.nav.calendar],
-    ["tools", t.nav.tools],
     ["about", t.nav.about],
+    ["services", t.nav.services],
+    ["insights", t.nav.insights],
+    ["calendar", t.nav.calendar],
+    ["careers", t.nav.careers],
+    ["booking", t.cta.book],
     ["contact", t.nav.contact],
   ];
   const linkCls = "text-white/85 hover:text-white hover:underline underline-offset-4";
@@ -29,7 +31,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <p className="mt-1 text-white/80">{t.pro.footerCtaText}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link href={href("contact", lang)} className="btn-light">{t.cta.talk}</Link>
+            <Link href={href("booking", lang)} className="btn-light">{t.cta.book}</Link>
             {portalOn() && <a href={portalHref(lang)} className="btn-ghost-light">{t.cta.portal}</a>}
           </div>
         </div>
@@ -48,6 +50,12 @@ export function Footer({ lang }: { lang: Lang }) {
           <h2 className="mb-4 font-display text-sm font-semibold tracking-wide text-sky uppercase">{t.footer.nav}</h2>
           <ul className="space-y-2.5 text-sm">
             {firm.map(([k, l]) => (<li key={k}><Link href={href(k, lang)} className={linkCls}>{l}</Link></li>))}
+            {portalOn() && (
+              <>
+                <li><a href={portalScreen(portalHref(lang), "documents")} className={linkCls}>{t.cta.deposit}</a></li>
+                <li><a href={portalScreen(portalHref(lang), "paiement")} className={linkCls}>{t.cta.pay}</a></li>
+              </>
+            )}
           </ul>
         </nav>
         <nav aria-label={t.footer.concernsMe} className="md:col-span-3">
@@ -79,8 +87,8 @@ export function Footer({ lang }: { lang: Lang }) {
             <p className="mb-2 font-display text-xs font-semibold tracking-[0.14em] text-sky uppercase">{fr ? "Encadrement professionnel" : "Professional oversight"}</p>
             <p className="leading-relaxed">
               {fr
-                ? "Zouhaier Othmani est CPA auditeur, membre de l'Ordre des comptables professionnels agréés du Québec et soumis à son code de déontologie. "
-                : "Zouhaier Othmani is a CPA auditor, a member of the Ordre des comptables professionnels agréés du Québec and bound by its code of ethics. "}
+                ? "Zouhaier Othmani, CPA – Associé, est membre de l'Ordre des comptables professionnels agréés du Québec et soumis à son code de déontologie. "
+                : "Zouhaier Othmani, CPA – Partner, is a member of the Ordre des comptables professionnels agréés du Québec and bound by its code of ethics. "}
               {t.footer.public}
             </p>
           </div>
@@ -96,7 +104,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <div className="flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {new Date().getFullYear()} {site.name} {t.footer.rights}{" "}
-              {fr ? "Les textes, images et outils de ce site sont protégés par le droit d'auteur ; toute reproduction sans autorisation écrite est interdite." : "The text, images and tools on this site are protected by copyright; any reproduction without written permission is prohibited."}
+              {fr ? "Les textes et images de ce site sont protégés par le droit d'auteur ; toute reproduction sans autorisation écrite est interdite." : "The text and images on this site are protected by copyright; any reproduction without written permission is prohibited."}
             </p>
             <div className="flex shrink-0 flex-wrap gap-x-5 gap-y-2">
               <Link href={href("privacy", lang)} className={linkCls}>{t.footer.privacy}</Link>

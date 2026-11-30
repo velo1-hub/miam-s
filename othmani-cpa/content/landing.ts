@@ -6,9 +6,9 @@ export const landing = {
     seeAll: "Toutes les préoccupations",
     secondary: "Voir les dates fiscales",
     replyCard: { t: "Réponse rapide", d: "En général en un jour ouvrable" },
-    credCard: { t: "CPA auditeur", d: "Membre de l'Ordre des CPA du Québec" },
+    credCard: { t: "Cabinet de CPA", d: "Membre de l'Ordre des CPA du Québec" },
     ticker: [
-      "CPA auditeur",
+      "Société de CPA",
       "Membre de l'Ordre des CPA du Québec",
       "Mandats auprès d'organismes publics",
       "Particuliers et entreprises",
@@ -29,7 +29,7 @@ export const landing = {
         { k: "clients", label: "clients accompagnés", d: "Particuliers, familles et entreprises" },
         { k: "businesses", label: "entreprises", d: "Travailleurs autonomes, PME et groupes de sociétés" },
         { k: "reach", value: "Montréal · Canada", label: "notre territoire", d: "Bureau à Saint-Léonard, clients partout au pays" },
-        { k: "cpa", value: "CPA auditeur", label: "compilation, examen et audit", d: "Membre de l'Ordre des CPA du Québec" },
+        { k: "cpa", value: "Cabinet de CPA", label: "compilation, examen et audit", d: "Membre de l'Ordre des CPA du Québec" },
       ],
     },
     manifesto: {
@@ -68,9 +68,9 @@ export const landing = {
     seeAll: "All concerns",
     secondary: "See tax deadlines",
     replyCard: { t: "Quick reply", d: "Usually within one business day" },
-    credCard: { t: "CPA auditor", d: "Member of the Ordre des CPA du Québec" },
+    credCard: { t: "CPA firm", d: "Member of the Ordre des CPA du Québec" },
     ticker: [
-      "CPA auditor",
+      "CPA firm",
       "Member of the Ordre des CPA du Québec",
       "Mandates for public bodies",
       "Individuals and businesses",
@@ -91,7 +91,7 @@ export const landing = {
         { k: "clients", label: "clients served", d: "Individuals, families and businesses" },
         { k: "businesses", label: "businesses", d: "Self-employed, SMEs and groups of companies" },
         { k: "reach", value: "Montreal · Canada", label: "where we work", d: "Office in Saint-Léonard, clients across the country" },
-        { k: "cpa", value: "CPA auditor", label: "compilation, review and audit", d: "Member of the Ordre des CPA du Québec" },
+        { k: "cpa", value: "CPA firm", label: "compilation, review and audit", d: "Member of the Ordre des CPA du Québec" },
       ],
     },
     manifesto: {

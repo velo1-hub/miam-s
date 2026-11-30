@@ -17,6 +17,19 @@ export function CloseOnNav({ targetId }: { targetId: string }) {
     const onClick = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("[data-close-menu]") || (el.open && t.closest(".menu-panel a"))) el.open = false;
+      // Grand menu déroulant : un clic sur un lien le referme jusqu'à ce que la souris quitte l'entrée
+      const item = t.closest(".mega a")?.closest<HTMLElement>(".hdr-item");
+      const header = item?.closest<HTMLElement>(".site-header");
+      if (item && header) {
+        header.setAttribute("data-mega-off", "");
+        (document.activeElement as HTMLElement | null)?.blur();
+        const back = (ev: MouseEvent) => {
+          if (item.contains(ev.target as Node)) return;
+          header.removeAttribute("data-mega-off");
+          document.removeEventListener("mousemove", back);
+        };
+        document.addEventListener("mousemove", back);
+      }
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);

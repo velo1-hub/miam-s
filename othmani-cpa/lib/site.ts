@@ -6,7 +6,7 @@
 export const site = {
   name: "Othmani CPA Inc.",
   owner: "Zouhaier Othmani",
-  ownerTitle: { fr: "CPA auditeur", en: "CPA auditor" },
+  ownerTitle: { fr: "CPA – Associé", en: "CPA – Partner" },
   /** Domaine définitif, sans barre oblique finale. À COMPLÉTER si différent. */
   url: "https://www.othmanicpa.com",
   address: {
@@ -49,7 +49,7 @@ export const site = {
    * tant que `portalEnabled` vaut false, le site n'en parle nulle part (boutons, section, textes).
    * Passez à true le jour du lancement, une fois la base de données branchée (voir README).
    */
-  portalEnabled: false,
+  portalEnabled: true,
   /** Laisser vide pour l'espace client intégré au site ; sinon, lien vers un portail externe. */
   clientPortalUrl: "",
   /** Fiche Google Business : lien public et lien « Laisser un avis ». À COMPLÉTER. */

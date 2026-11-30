@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
+import { bookingText } from "@/content/sitePages";
 import { dict } from "@/content/ui";
 import { href } from "@/lib/routes";
 import { site, type Lang } from "@/lib/site";
@@ -134,6 +135,116 @@ export function ReminderForm({ lang, dark = false }: { lang: Lang; dark?: boolea
         <input type="checkbox" name="consentement" value="oui" required className="mt-0.5 h-5 w-5 shrink-0 accent-navy" />
         <span>{t.consent}</span>
       </label>
+      <StatusMsg status={status} lang={lang} />
+    </form>
+  );
+}
+
+/**
+ * Demande de rendez-vous en ligne : type, format, court questionnaire et moment souhaité.
+ * La demande arrive dans le tableau de bord du cabinet, qui confirme la date et l'heure.
+ */
+export function BookingForm({ lang }: { lang: Lang }) {
+  const t = dict(lang).contact;
+  const b = bookingText[lang];
+  const id = useId();
+  const [status, setStatus] = useState<Status>("idle");
+  const req = <span className="text-[#a3261f]" aria-hidden="true"> *</span>;
+  const pill = "flex min-h-12 flex-1 cursor-pointer items-center gap-2 rounded-xl border border-[#8a8ea3] px-3 text-sm has-[:checked]:border-navy has-[:checked]:bg-sky-50";
+  if (status === "ok") {
+    return <p role="status" className="rounded-2xl bg-sky-50 px-5 py-6 text-lg leading-relaxed text-navy">{b.ok}</p>;
+  }
+  return (
+    <form action={site.formEndpoint || undefined} method="post" onSubmit={(e) => submit(e, setStatus, "/api/lead/")} className="space-y-6">
+      <input type="hidden" name="_subject" value={lang === "fr" ? "Demande de rendez-vous" : "Appointment request"} />
+      <input type="hidden" name="langue" value={lang} />
+      <input type="hidden" name="type" value="rendez-vous" />
+      <div aria-hidden="true" className="absolute -left-[9999px]"><label>Site web<input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></label></div>
+
+      <fieldset>
+        <legend className="label">{b.typeLegend}{req}</legend>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {b.types.map((x, i) => (
+            <label key={x.v} className="flex cursor-pointer flex-col rounded-2xl border border-[#8a8ea3] p-4 has-[:checked]:border-navy has-[:checked]:bg-sky-50">
+              <span className="flex items-center gap-2 font-semibold text-ink"><input type="radio" name="rdv_type" value={x.v} defaultChecked={i === 0} className="h-4 w-4 accent-navy" /> {x.t}</span>
+              <span className="mt-1.5 text-sm leading-snug text-muted">{x.d}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <fieldset>
+          <legend className="label">{b.formatLegend}</legend>
+          <div className="flex flex-wrap gap-2">
+            {b.formats.map(([v, l], i) => (
+              <label key={v} className={pill}><input type="radio" name="rdv_format" value={v} defaultChecked={i === 0} className="h-4 w-4 accent-navy" /> {l}</label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend className="label">{b.whoLegend}</legend>
+          <div className="flex flex-wrap gap-2">
+            {b.who.map(([v, l], i) => (
+              <label key={v} className={pill}><input type="radio" name="pour" value={v} defaultChecked={i === 0} className="h-4 w-4 accent-navy" /> {l}</label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div>
+        <label htmlFor={`${id}-m`} className="label">{b.need}{req}</label>
+        <textarea id={`${id}-m`} name="message" required rows={3} aria-describedby={`${id}-mh`} className="field resize-y" maxLength={1500} />
+        <p id={`${id}-mh`} className="mt-1.5 text-sm text-muted">{b.needHelp}</p>
+      </div>
+
+      <fieldset>
+        <legend className="label">{b.docsLegend}</legend>
+        <div className="flex flex-wrap gap-2">
+          {b.docs.map(([v, l], i) => (
+            <label key={v} className={`${pill} sm:flex-none sm:px-5`}><input type="radio" name="rdv_documents" value={v} defaultChecked={i === 1} className="h-4 w-4 accent-navy" /> {l}</label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${id}-d`} className="label">{b.day}</label>
+          <input id={`${id}-d`} name="jour_souhaite" type="date" aria-describedby={`${id}-wn`} className="field" />
+        </div>
+        <div>
+          <label htmlFor={`${id}-t`} className="label">{b.part}</label>
+          <select id={`${id}-t`} name="moment_souhaite" defaultValue="" className="field">
+            {b.parts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+        <p id={`${id}-wn`} className="text-sm text-muted sm:col-span-2">{b.wishNote}</p>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-3">
+        <div>
+          <label htmlFor={`${id}-n`} className="label">{t.name}{req}</label>
+          <input id={`${id}-n`} name="nom" required autoComplete="name" className="field" />
+        </div>
+        <div>
+          <label htmlFor={`${id}-e`} className="label">{t.email}{req}</label>
+          <input id={`${id}-e`} name="courriel" type="email" required autoComplete="email" className="field" />
+        </div>
+        <div>
+          <label htmlFor={`${id}-p`} className="label">{t.phone}</label>
+          <input id={`${id}-p`} name="telephone" type="tel" autoComplete="tel" className="field" />
+        </div>
+      </div>
+
+      <label className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+        <input type="checkbox" name="consentement" value="oui" required className="mt-1 h-5 w-5 shrink-0 accent-navy" />
+        <span>
+          {t.consent} <Link href={href("privacy", lang)} className="font-medium text-navy underline underline-offset-4">{t.privacyLink}</Link>.{req}
+        </span>
+      </label>
+      <button type="submit" disabled={status === "sending"} className="btn-primary w-full sm:w-auto">
+        {status === "sending" ? t.sending : b.submit}
+      </button>
       <StatusMsg status={status} lang={lang} />
     </form>
   );

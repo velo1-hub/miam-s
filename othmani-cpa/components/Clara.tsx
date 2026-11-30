@@ -21,8 +21,8 @@ const keywords: Record<string, { fr: string[]; en: string[] }> = {
   statements: { fr: ["etats financiers", "bilan", "audit", "mission d'examen", "compilation", "banque", "obnl", "verification"], en: ["financial statements", "balance sheet", "audit", "review engagement", "compilation", "bank", "non-profit"] },
   multiCompanies: { fr: ["plusieurs", "holding", "societe de gestion", "associees", "groupe", "immeuble"], en: ["several", "multiple", "holding", "associated", "group", "property"] },
   calendar: { fr: ["date", "echeance", "quand", "limite", "calendrier", "30 avril", "15 juin"], en: ["date", "deadline", "when", "due", "calendar", "april 30", "june 15"] },
-  tools: { fr: ["calcul", "calculatrice", "outil", "liste", "documents", "papiers", "checklist"], en: ["calculator", "calculate", "tool", "checklist", "documents", "paperwork"] },
-  contact: { fr: ["rendez-vous", "rencontre", "appeler", "telephone", "adresse", "heure", "prix", "tarif", "cout", "parler"], en: ["appointment", "meet", "call", "phone", "address", "hours", "price", "fee", "cost", "talk"] },
+  booking: { fr: ["rendez-vous", "rencontre", "reserver", "consultation", "visioconference"], en: ["appointment", "book", "meeting", "consultation", "video call"] },
+  contact: { fr: ["appeler", "telephone", "adresse", "heure", "prix", "tarif", "cout", "parler"], en: ["call", "phone", "address", "hours", "price", "fee", "cost", "talk"] },
 };
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -103,7 +103,8 @@ export function Clara({ lang, context, raised = false }: { lang: Lang; context?:
     const c = concerns.find((x) => x.key === key);
     if (c) return c[lang].label;
     if (key === "calendar") return t.goCalendar;
-    if (key === "tools") return lang === "fr" ? "Outils gratuits" : "Free tools";
+    if (key === "booking") return lang === "fr" ? "Prendre rendez-vous" : "Book an appointment";
+    if (key === "services") return lang === "fr" ? "Nos services" : "Our services";
     return t.goContact;
   };
 
@@ -159,7 +160,7 @@ export function Clara({ lang, context, raised = false }: { lang: Lang; context?:
   const choose = (key: RouteKey) =>
     setMsgs((m) => [...m, { from: "me", text: labelFor(key) }, { from: "clara", text: t.found, link: { key, label: labelFor(key) } }]);
 
-  const chips: RouteKey[] = ["personalTaxes", "taxLetter", "selfEmployed", "salesTax", "startBusiness", "calendar", "tools"];
+  const chips: RouteKey[] = ["personalTaxes", "taxLetter", "selfEmployed", "salesTax", "startBusiness", "services", "calendar", "booking"];
 
   return (
     <div className="clara-root">

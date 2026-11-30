@@ -9,7 +9,10 @@ export const routes = {
   about: { fr: "/a-propos/", en: "/en/about/" },
   contact: { fr: "/contact/", en: "/en/contact/" },
   privacy: { fr: "/confidentialite/", en: "/en/privacy/" },
-  tools: { fr: "/outils/", en: "/en/tools/" },
+  services: { fr: "/services/", en: "/en/services/" },
+  insights: { fr: "/perspectives/", en: "/en/insights/" },
+  careers: { fr: "/carrieres/", en: "/en/careers/" },
+  booking: { fr: "/rendez-vous/", en: "/en/book-appointment/" },
   // Préoccupations
   personalTaxes: { fr: "/impots-particuliers/", en: "/en/personal-taxes/" },
   taxLetter: { fr: "/lettre-impot/", en: "/en/tax-letter/" },

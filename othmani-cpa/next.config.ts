@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   experimental: { globalNotFound: true },
+  /** Le menu « Outils » est retiré : les anciennes adresses mènent au service Démarrage d'entreprise et inscription TPS/TVQ. */
+  async redirects() {
+    return [
+      { source: "/outils", destination: "/services/#demarrage-tps-tvq", statusCode: 301 as const },
+      { source: "/en/tools", destination: "/en/services/#demarrage-tps-tvq", statusCode: 301 as const },
+    ];
+  },
   async headers() {
     const sb = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "");
     const csp = [

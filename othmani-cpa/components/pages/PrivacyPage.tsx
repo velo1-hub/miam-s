@@ -8,7 +8,7 @@ import { Shell } from "../Shell";
 
 type Block = { id?: string; h2: string; p?: string[]; list?: string[] };
 
-const UPDATED = "2026-11-21";
+const UPDATED = "2026-11-30";
 
 const fr: Block[] = [
   {
@@ -20,12 +20,14 @@ const fr: Block[] = [
   },
   {
     h2: "Responsable de la protection des renseignements personnels",
-    p: ["Zouhaier Othmani, CPA auditeur, est responsable de la protection des renseignements personnels du cabinet. Vous pouvez le joindre aux coordonnées indiquées au bas de cette page."],
+    p: ["Zouhaier Othmani, CPA – Associé, est responsable de la protection des renseignements personnels du cabinet. Vous pouvez le joindre aux coordonnées indiquées au bas de cette page."],
   },
   {
     h2: "Les renseignements que nous recueillons",
     list: [
       "Par le formulaire de contact : votre nom, votre courriel, votre téléphone (facultatif) et votre message",
+      "Par la demande de rendez-vous en ligne : les mêmes coordonnées, le type et le format de rencontre, le moment souhaité, votre besoin en quelques mots et si vos documents sont prêts",
+      "Si vous posez votre candidature (page Carrières) : votre curriculum vitæ et votre message, utilisés seulement pour évaluer votre candidature et conservés au plus deux ans, sauf si vous demandez leur suppression",
       "Par l'inscription aux rappels : votre courriel",
       "Dans le cadre d'un mandat : les documents et renseignements nécessaires à vos déclarations ou à votre mission (feuillets, numéro d'assurance sociale, renseignements financiers), transmis de façon sécuritaire",
       "Lors de votre visite du site : seulement les données techniques nécessaires à son fonctionnement et, avec votre consentement, des statistiques anonymes",
@@ -46,7 +48,7 @@ const fr: Block[] = [
     p: [
       "Seuls les membres de l'équipe qui en ont besoin pour vous servir. Nous sommes tenus au secret professionnel.",
       "Nous pouvons faire appel à des fournisseurs (hébergement du site, réception des formulaires, transfert sécurisé de documents, logiciels fiscaux). Ils sont liés par contrat et ne peuvent utiliser vos renseignements que pour nous rendre service. Certains peuvent conserver des données à l'extérieur du Québec ; nous évaluons alors les risques avant de leur communiquer des renseignements, comme l'exige la loi.",
-      "Les demandes envoyées par le formulaire de contact et les inscriptions aux rappels fiscaux sont enregistrées dans une base de données hébergée au Canada (fournisseur : Supabase), accessible seulement à l'équipe du cabinet.",
+      "Les demandes envoyées par le formulaire de contact, les demandes de rendez-vous et les inscriptions aux rappels fiscaux sont enregistrées dans une base de données hébergée au Canada (fournisseur : Supabase), accessible seulement à l'équipe du cabinet.",
       "Avec votre autorisation, nous transmettons des renseignements à Revenu Québec et à l'Agence du revenu du Canada.",
     ],
   },
@@ -95,12 +97,14 @@ const en: Block[] = [
   },
   {
     h2: "Person in charge of the protection of personal information",
-    p: ["Zouhaier Othmani, CPA auditor, is responsible for the protection of personal information at the firm. You can reach him using the contact details at the bottom of this page."],
+    p: ["Zouhaier Othmani, CPA – Partner, is responsible for the protection of personal information at the firm. You can reach him using the contact details at the bottom of this page."],
   },
   {
     h2: "Information we collect",
     list: [
       "Through the contact form: your name, email, phone (optional) and message",
+      "Through the online appointment request: the same contact details, the type and format of meeting, your preferred time, your need in a few words and whether your documents are ready",
+      "If you apply for a job (Careers page): your résumé and message, used only to assess your application and kept for no more than two years, unless you ask us to delete them",
       "Through the reminder sign-up: your email",
       "During an engagement: the documents and information needed for your returns or engagement (slips, social insurance number, financial information), sent to us securely",
       "When you visit the site: only the technical data needed for it to work and, with your consent, anonymous statistics",
@@ -121,7 +125,7 @@ const en: Block[] = [
     p: [
       "Only team members who need it to serve you. We are bound by professional secrecy.",
       "We may use service providers (website hosting, form handling, secure document transfer, tax software). They are bound by contract and may only use your information to provide services to us. Some may store data outside Quebec; we assess the risks before sharing information with them, as the law requires.",
-      "Requests sent through the contact form and tax reminder sign-ups are stored in a database hosted in Canada (provider: Supabase), accessible only to the firm's team.",
+      "Requests sent through the contact form, appointment requests and tax reminder sign-ups are stored in a database hosted in Canada (provider: Supabase), accessible only to the firm's team.",
       "With your authorization, we send information to Revenu Québec and the Canada Revenue Agency.",
     ],
   },

@@ -25,7 +25,12 @@ async function rows<R>(q: PromiseLike<{ data: unknown; error: unknown }>): Promi
 
 function View({ lang, email }: { lang: Lang; email: string }) {
   const t = tx[lang];
-  const [tab, setTab] = useState<Tab>("home");
+  // Lien direct du site : ?ecran=documents (bouton « Dépôt de documents ») ou ?ecran=paiement
+  const [tab, setTab] = useState<Tab>(() => {
+    if (typeof window === "undefined") return "home";
+    const e = new URLSearchParams(window.location.search).get("ecran");
+    return e === "documents" ? "docs" : e === "paiement" ? "pay" : "home";
+  });
   const [dossiers, setDossiers] = useState<Dossier[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);

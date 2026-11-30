@@ -10,13 +10,29 @@ function wish(b: Record<string, string>) {
   return `\n\n[Rendez-vous souhaité : ${day}, ${part}. À confirmer par le cabinet.]`;
 }
 
-/** Réception du formulaire de contact. */
+/** Demande de rendez-vous en ligne : type, format et documents, à partir de listes fermées. */
+const RDV = {
+  type: { consultation: "Consultation initiale (30 min)", declaration: "Rencontre pour la déclaration de revenus", suivi: "Suivi d'entreprise" },
+  format: { personne: "en personne", telephone: "au téléphone", visio: "en visioconférence" },
+  docs: { oui: "documents prêts", partie: "documents prêts en partie", non: "documents pas encore prêts" },
+} as const;
+const pick = <T extends Record<string, string>>(m: T, k: string | undefined) => (k && Object.hasOwn(m, k) ? m[k as keyof T] : "");
+
+function booking(b: Record<string, string>) {
+  if (b.type !== "rendez-vous") return null;
+  const type = pick(RDV.type, b.rdv_type) || RDV.type.consultation;
+  const bits = [pick(RDV.format, b.rdv_format), pick(RDV.docs, b.rdv_documents)].filter(Boolean).join(", ");
+  return { topic: `Rendez-vous : ${type}`, head: `[Demande de rendez-vous : ${type}${bits ? `, ${bits}` : ""}.]\n\n` };
+}
+
+/** Réception du formulaire de contact et des demandes de rendez-vous. */
 export async function POST(req: Request) {
   if (foreignOrigin(req)) return Response.json({ ok: false, code: "forbidden" }, { status: 403 });
   if (tooMany(req, 8)) return Response.json({ ok: false, code: "rate_limited" }, { status: 429 });
   const b = await readBody(req);
   if (b._gotcha) return Response.json({ ok: true }); // piège à robots : on ne dit rien
   if (b.consentement !== "oui") return Response.json({ ok: false, code: "consent_required" }, { status: 400 });
-  const r = await saveLead({ source: "contact", lang: b.langue, name: b.nom, email: b.courriel, phone: b.telephone, audience: b.pour, message: b.message + wish(b) });
+  const rdv = booking(b);
+  const r = await saveLead({ source: "contact", lang: b.langue, name: b.nom, email: b.courriel, phone: b.telephone, audience: b.pour, topic: rdv?.topic, message: (rdv?.head ?? "") + b.message + wish(b) });
   return Response.json({ ok: r.ok, code: r.ok ? undefined : r.code }, { status: r.ok ? 200 : errorStatus(r.code) });
 }

@@ -47,7 +47,7 @@ export const pagesText = {
   businesses: {
     fr: {
       title: "Comptable pour entreprises à Saint-Léonard | CPA",
-      description: "Démarrage, TPS/TVQ, états financiers, audit, plusieurs sociétés : un CPA auditeur à Saint-Léonard accompagne votre entreprise.",
+      description: "Démarrage, TPS/TVQ, états financiers, audit, plusieurs sociétés : un cabinet de CPA à Saint-Léonard accompagne votre entreprise.",
       h1: "Pour votre entreprise",
       intro: "Vous avez une entreprise à faire grandir. Nous nous occupons des chiffres, des déclarations et des échéances, pour que vous puissiez vous concentrer sur l'essentiel.",
       doH2: "Ce que nous faisons pour vous",
@@ -63,7 +63,7 @@ export const pagesText = {
     },
     en: {
       title: "Accountant for businesses in Saint-Léonard | CPA",
-      description: "Start-up, GST/QST, financial statements, audit, multiple companies: a CPA auditor in Saint-Léonard supports your business.",
+      description: "Start-up, GST/QST, financial statements, audit, multiple companies: a CPA firm in Saint-Léonard supports your business.",
       h1: "For your business",
       intro: "You have a business to grow. We take care of the numbers, the returns and the deadlines, so you can focus on what matters.",
       doH2: "What we do for you",
@@ -116,11 +116,11 @@ export const pagesText = {
   },
   about: {
     fr: {
-      title: "À propos de Zouhaier Othmani, CPA auditeur",
-      description: "Zouhaier Othmani, CPA auditeur et membre de l'Ordre des CPA du Québec, dirige Othmani CPA à Saint-Léonard. Service en français et en anglais.",
+      title: "À propos | Zouhaier Othmani, CPA – Associé",
+      description: "Zouhaier Othmani, CPA – Associé et membre de l'Ordre des CPA du Québec, dirige Othmani CPA à Saint-Léonard. Service en français et en anglais.",
       h1: "Un cabinet montréalais, rigoureux et humain",
       intro: "Othmani CPA accompagne plus de 1 000 clients, dont plus de 300 entreprises, à Montréal et partout au Canada, depuis son bureau de Saint-Léonard.",
-      approachH2: "Notre façon de travailler",
+      approachH2: "Nos valeurs",
       approach: [
         ["On écoute d'abord", "Vous nous dites ce qui vous préoccupe, avec vos mots. On part de là."],
         ["On explique simplement", "Pas de jargon. Vous comprenez votre situation et vos options."],
@@ -129,7 +129,7 @@ export const pagesText = {
       ],
       credH2: "Titres et engagements",
       creds: [
-        "CPA auditeur : titulaire du permis de comptabilité publique, ce qui permet de réaliser des missions d'examen et des audits",
+        "Missions de certification : compilation, mission d'examen et audit",
         "Membre de l'Ordre des comptables professionnels agréés du Québec",
         "Soumis au Code de déontologie des CPA et à l'inspection professionnelle",
         "Mandats réalisés auprès d'organismes publics",
@@ -137,11 +137,11 @@ export const pagesText = {
       ],
     },
     en: {
-      title: "About Zouhaier Othmani, CPA auditor",
-      description: "Zouhaier Othmani, CPA auditor and member of the Ordre des CPA du Québec, leads Othmani CPA in Saint-Léonard. Service in French and English.",
+      title: "About | Zouhaier Othmani, CPA – Partner",
+      description: "Zouhaier Othmani, CPA – Partner and member of the Ordre des CPA du Québec, leads Othmani CPA in Saint-Léonard. Service in French and English.",
       h1: "A Montreal firm, rigorous and human",
       intro: "Othmani CPA serves more than 1,000 clients, including more than 300 businesses, in Montreal and across Canada, from its Saint-Léonard office.",
-      approachH2: "How we work",
+      approachH2: "Our values",
       approach: [
         ["We listen first", "You tell us what's on your mind, in your own words. We start there."],
         ["We explain simply", "No jargon. You understand your situation and your options."],
@@ -150,7 +150,7 @@ export const pagesText = {
       ],
       credH2: "Credentials and commitments",
       creds: [
-        "CPA auditor: holder of a public accountancy permit, which allows review engagements and audits",
+        "Assurance engagements: compilation, review engagement and audit",
         "Member of the Ordre des comptables professionnels agréés du Québec",
         "Bound by the CPA Code of Ethics and professional inspection",
         "Mandates carried out for public bodies",

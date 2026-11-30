@@ -20,42 +20,30 @@ import { NextDeadline } from "./NextDeadline";
  * site.heroVideo est renseigné), grandes cartes photo, bandeau de chiffres sur image, équipe.
  */
 
-const HERO = [
-  { src: "saint-leonard", w: [800, 1000, 1600], pos: "object-[60%_center]" },
-  { src: "boulevard", w: [900, 1600], pos: "object-center" },
-];
-const srcset = (h: (typeof HERO)[number]) => h.w.map((w) => `/images/${h.src}-${w}.webp ${w === 800 ? 720 : w}w`).join(", ");
+/**
+ * Image d'arrière-plan du héros : sobre, liée au métier, tons bleutés, sans visage ni chiffre lisible.
+ * ⚠️ Image provisoire (architecture de bureaux, dessinée pour le site) : le choix final revient au cabinet.
+ * Pour la remplacer : déposer `accueil-900.webp` et `accueil-1600.webp` dans /public/images.
+ * Pour une vidéo (10 à 20 s, sans son, moins de 5 Mo) : renseigner `site.heroVideo` ; l'image reste sur cellulaire.
+ */
+const HERO_SRCSET = "/images/accueil-900.webp 900w, /images/accueil-1600.webp 1600w";
 
 /* ───────────── Héros plein écran ───────────── */
 export function LandingHero({ lang }: { lang: Lang }) {
   const t = dict(lang);
   const L = landing[lang];
   const fr = lang === "fr";
-  preload("/images/saint-leonard-1600.webp", { as: "image", fetchPriority: "high", imageSrcSet: srcset(HERO[0]), imageSizes: "100vw" });
+  preload("/images/accueil-1600.webp", { as: "image", fetchPriority: "high", imageSrcSet: HERO_SRCSET, imageSizes: "100vw" });
   return (
     <section id="hero-track" className="hero-track relative bg-navy-950" aria-labelledby="hero-title">
       <div className="on-dark sticky top-0 flex min-h-[100svh] flex-col overflow-hidden lg:h-[100svh]">
         {/* Médias : diaporama animé ; la vidéo vient se poser par-dessus quand elle est configurée */}
         <div id="hero-media" className="kb absolute inset-0">
-          {HERO.map((h, i) => (
-            <img
-              key={h.src}
-              src={`/images/${h.src}-1600.webp`}
-              srcSet={srcset(h)}
-              sizes="100vw"
-              alt={i === 0 ? t.hero.imgAlt : (fr ? "Boulevard commerçant de Montréal bordé d'érables" : "Montreal commercial boulevard lined with maples")}
-              width={1600}
-              height={895}
-              fetchPriority={i === 0 ? "high" : "low"}
-              loading={i === 0 ? "eager" : "lazy"}
-              decoding="async"
-              className={h.pos}
-            />
-          ))}
+          <img src="/images/accueil-1600.webp" srcSet={HERO_SRCSET} sizes="100vw" alt={t.hero.imgAlt} width={1600} height={900} fetchPriority="high" loading="eager" decoding="async" />
         </div>
         {/* Voile marine : lisibilité du texte (contraste AA) */}
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/45 to-navy-950/25" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/75 via-navy-950/25 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 bg-navy-950/55" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-navy-950/40" aria-hidden="true" />
 
         <div className="container-site relative flex flex-1 flex-col justify-end pt-28 pb-8 sm:pb-10">
           <p className="glass-dark inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 text-[0.8rem] font-medium text-white/90">
@@ -72,11 +60,11 @@ export function LandingHero({ lang }: { lang: Lang }) {
             <div>
               <p className="max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{t.hero.sub}</p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href={href("contact", lang)} className="btn-light whitespace-nowrap">
-                  {t.cta.talk} <Icon name="arrow" className="h-5 w-5" />
+                <Link href={href("booking", lang)} className="btn-light whitespace-nowrap">
+                  {t.cta.book} <Icon name="arrow" className="h-5 w-5" />
                 </Link>
-                <a href="#preoccupations" className="btn glass-dark whitespace-nowrap text-white hover:bg-white/15">
-                  {fr ? "Qu'est-ce qui vous préoccupe ?" : "What's on your mind?"} <Icon name="arrow" className="h-4 w-4 rotate-90" />
+                <a href="#services" className="btn glass-dark whitespace-nowrap text-white hover:bg-white/15">
+                  {fr ? "Nos services" : "Our services"} <Icon name="arrow" className="h-4 w-4 rotate-90" />
                 </a>
               </div>
             </div>
@@ -97,12 +85,6 @@ export function LandingHero({ lang }: { lang: Lang }) {
             </ul>
           </div>
 
-          {/* Progression du diaporama */}
-          <div className="mt-8 hidden items-center gap-2 sm:flex" aria-hidden="true">
-            {HERO.map((h) => (
-              <span key={h.src} className="kb-bar h-0.5 w-14 overflow-hidden rounded-full bg-white/25"><span /></span>
-            ))}
-          </div>
         </div>
       </div>
       <HeroEnhance titleId="hero-title" trackId="hero-track" mediaId="hero-media" />
@@ -311,7 +293,7 @@ export function StatsBand({ lang }: { lang: Lang }) {
   );
 }
 
-/* ───────────── L'équipe, en grands portraits ───────────── */
+/* ───────────── L'équipe (noms et titres, sans photo) ───────────── */
 export function TeamShowcase({ lang }: { lang: Lang }) {
   const t = dict(lang);
   const fr = lang === "fr";
@@ -335,13 +317,11 @@ export function TeamShowcase({ lang }: { lang: Lang }) {
         </div>
         <ul className="grid gap-5 sm:grid-cols-2">
           {team.map((m, i) => (
-            <li key={m.id} className={`media-card reveal relative overflow-hidden rounded-[2rem] ${i === 1 ? "sm:mt-14" : ""}`} data-delay={String(i + 1)}>
-              <img src={m.photo} alt={`${m.name}, ${m[lang].role}, Othmani CPA`} width={800} height={1000} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent p-6 pt-20">
-                <h3 className="font-display text-2xl font-semibold text-white">{m.name}</h3>
-                <p className="text-sky">{m[lang].role}</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/80">{m[lang].text}</p>
-              </div>
+            <li key={m.id} className="glass-dark reveal rounded-[2rem] p-7 sm:p-8" data-delay={String(i + 1)}>
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 font-display text-lg font-semibold text-sky" aria-hidden="true">{m.name.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase()}</span>
+              <h3 className="mt-6 font-display text-2xl font-semibold text-white">{m.name}</h3>
+              <p className="text-sky">{m[lang].role}</p>
+              <p className="mt-3 leading-relaxed text-white/80">{m[lang].text}</p>
             </li>
           ))}
         </ul>

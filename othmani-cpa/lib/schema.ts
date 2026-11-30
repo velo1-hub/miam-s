@@ -21,7 +21,7 @@ export function businessSchema(lang: Lang) {
         ? "Cabinet de CPA à Montréal (bureau à Saint-Léonard) pour particuliers et entreprises, partout au Canada : impôts, TPS/TVQ, états financiers, audit."
         : "Montreal CPA firm (office in Saint-Léonard) for individuals and businesses across Canada: taxes, GST/QST, financial statements, audit.",
     founder: { "@type": "Person", name: site.owner, jobTitle: site.ownerTitle[lang] },
-    employee: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m[lang].role, image: abs(m.photo) })),
+    employee: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m[lang].role })),
     address: {
       "@type": "PostalAddress",
       streetAddress: lang === "fr" ? a.street : a.streetEn,
@@ -82,7 +82,6 @@ export function personSchema(lang: Lang) {
     "@type": "Person",
     name: site.owner,
     jobTitle: site.ownerTitle[lang],
-    image: abs("/images/zouhaier-othmani.webp"),
     worksFor: { "@id": BUSINESS_ID },
     memberOf: { "@type": "Organization", name: "Ordre des comptables professionnels agréés du Québec", url: "https://cpaquebec.ca" },
     knowsLanguage: ["fr", "en"],

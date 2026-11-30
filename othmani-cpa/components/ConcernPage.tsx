@@ -10,8 +10,6 @@ import { JsonLd } from "./JsonLd";
 import { Shell } from "./Shell";
 import { PrintButton, ReadingProgress, TocSpy } from "./ReadingTools";
 import { DocChecklist } from "./tools/DocChecklist";
-import { TaxCalculator } from "./tools/TaxCalculator";
-import { ThresholdCheck } from "./tools/ThresholdCheck";
 import { toolsText } from "@/content/tools";
 
 /** Date de dernière révision du contenu fiscal (à mettre à jour après relecture). */
@@ -26,11 +24,11 @@ export function ConcernPage({ lang, routeKey }: { lang: Lang; routeKey: RouteKey
   const t = dict(lang);
   const hub = c.audience;
   const hubLabel = hub === "individuals" ? t.nav.individuals : t.nav.businesses;
-  const tool = routeKey === "salesTax" ? "sales" : routeKey === "personalTaxes" || routeKey === "selfEmployed" || routeKey === "lifeChanges" ? "docs" : null;
+  const tool = routeKey === "personalTaxes" || routeKey === "selfEmployed" || routeKey === "lifeChanges" ? "docs" : null;
   const tt = toolsText[lang];
   const toc = [
     ...x.sections.map((s) => ({ id: slug(s.h2), label: s.h2 })),
-    ...(tool ? [{ id: "outil", label: tool === "sales" ? tt.calc.h2 : tt.checklist.h2 }] : []),
+    ...(tool ? [{ id: "outil", label: tt.checklist.h2 }] : []),
     { id: "faq", label: t.concern.faq },
   ];
   const fr = lang === "fr";
@@ -78,21 +76,20 @@ export function ConcernPage({ lang, routeKey }: { lang: Lang; routeKey: RouteKey
 
             {tool && (
               <section id="outil" aria-labelledby="outil-title" className="mt-16">
-                <p className="eyebrow">{fr ? "Outil gratuit" : "Free tool"}</p>
-                <h2 id="outil-title" className="h2">{tool === "sales" ? tt.calc.h2 : tt.checklist.h2}</h2>
-                <p className="lead mt-3">{tool === "sales" ? tt.calc.intro : tt.checklist.intro}</p>
+                <p className="eyebrow">{fr ? "Aide-mémoire" : "Checklist"}</p>
+                <h2 id="outil-title" className="h2">{tt.checklist.h2}</h2>
+                <p className="lead mt-3">{tt.checklist.intro}</p>
                 <div className="mt-8">
-                  {tool === "sales" ? (
-                    <div className="grid gap-6 xl:grid-cols-2"><TaxCalculator lang={lang} /><ThresholdCheck lang={lang} /></div>
-                  ) : (
-                    <DocChecklist lang={lang} preset={routeKey === "selfEmployed" ? ["selfEmployed"] : routeKey === "lifeChanges" ? ["homebuyer", "parent"] : ["employee"]} />
-                  )}
+                  <DocChecklist lang={lang} preset={routeKey === "selfEmployed" ? ["selfEmployed"] : routeKey === "lifeChanges" ? ["homebuyer", "parent"] : ["employee"]} />
                 </div>
               </section>
             )}
 
             <Faq items={x.faq} title={t.concern.faq} />
-            <p className="mt-8 rounded-2xl bg-paper p-5 text-sm leading-relaxed text-muted">{t.concern.disclaimer}</p>
+            <div className="mt-8 rounded-2xl bg-paper p-5">
+              <p className="text-sm leading-relaxed text-muted"><strong className="font-semibold text-ink">{fr ? "Information générale, ne remplace pas un conseil professionnel." : "General information, not a substitute for professional advice."}</strong> {t.concern.disclaimer}</p>
+              <Link href={href("booking", lang)} className="btn-primary mt-4">{t.cta.book} <Icon name="arrow" className="h-5 w-5" /></Link>
+            </div>
           </div>
 
           {/* Liens internes entre préoccupations */}

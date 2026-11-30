@@ -40,7 +40,7 @@ export function CtaBand({ lang, title, text }: { lang: Lang; title?: string; tex
             <h2 id="cta-band-title" className="text-3xl font-semibold text-white">{title ?? t.concern.ctaTitle}</h2>
             <p className="mt-3 text-lg text-white/85">{text ?? t.concern.ctaText}</p>
           </div>
-          <Link href={href("contact", lang)} className="btn-light shrink-0">{t.cta.talk} <Icon name="arrow" className="h-5 w-5" /></Link>
+          <Link href={href("booking", lang)} className="btn-light shrink-0">{t.cta.book} <Icon name="arrow" className="h-5 w-5" /></Link>
         </div>
       </div>
     </section>
