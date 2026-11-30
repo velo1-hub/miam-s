@@ -26,24 +26,28 @@ import { NextDeadline } from "./NextDeadline";
  * Pour la remplacer : déposer `accueil-900.webp` et `accueil-1600.webp` dans /public/images.
  * Pour une vidéo (10 à 20 s, sans son, moins de 5 Mo) : renseigner `site.heroVideo` ; l'image reste sur cellulaire.
  */
-const HERO_SRCSET = "/images/accueil-900.webp 900w, /images/accueil-1600.webp 1600w";
+
 
 /* ───────────── Héros plein écran ───────────── */
 export function LandingHero({ lang }: { lang: Lang }) {
   const t = dict(lang);
   const L = landing[lang];
   const fr = lang === "fr";
-  preload("/images/accueil-1600.webp", { as: "image", fetchPriority: "high", imageSrcSet: HERO_SRCSET, imageSizes: "100vw" });
+  preload("/images/accueil-1600.webp", { as: "image", fetchPriority: "high", media: "(min-width: 768px)" });
+  preload("/images/accueil-900.webp", { as: "image", fetchPriority: "high", media: "(max-width: 767px)" });
   return (
     <section id="hero-track" className="relative bg-navy-950" aria-labelledby="hero-title">
       <div className="on-dark relative flex min-h-[92svh] flex-col overflow-hidden">
         {/* Médias : diaporama animé ; la vidéo vient se poser par-dessus quand elle est configurée */}
         <div id="hero-media" className="kb absolute inset-0">
-          <img src="/images/accueil-1600.webp" srcSet={HERO_SRCSET} sizes="100vw" alt={t.hero.imgAlt} width={1600} height={900} fetchPriority="high" loading="eager" decoding="async" />
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/images/accueil-900.webp" />
+            <img src="/images/accueil-1600.webp" alt={t.hero.imgAlt} width={1920} height={1080} fetchPriority="high" loading="eager" decoding="async" />
+          </picture>
         </div>
         {/* Voile marine : lisibilité du texte (contraste AA) */}
-        <div className="absolute inset-0 bg-navy-950/55" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-navy-950/40" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/55 to-navy-950/15" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-navy-950/45" aria-hidden="true" />
 
         <div className="container-site relative flex flex-1 flex-col justify-end pt-28 pb-8 sm:pb-10">
           <p className="glass-dark inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 text-[0.8rem] font-medium text-white/90">
@@ -183,10 +187,10 @@ export function Manifesto({ lang }: { lang: Lang }) {
           <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-sky/40 to-navy/10 blur-2xl" aria-hidden="true" />
           <div className="media-card relative overflow-hidden rounded-[2rem]">
             <img
-              src="/images/signature-1070.webp"
-              srcSet="/images/signature-700.webp 700w, /images/signature-1070.webp 1070w"
+              src="/images/bureau-1070.webp"
+              srcSet="/images/bureau-700.webp 700w, /images/bureau-1070.webp 1070w"
               sizes="(max-width: 1023px) 92vw, 44vw"
-              alt={fr ? "Une main signe un document posé sur un bureau" : "A hand signing a document on a desk"}
+              alt={fr ? "Bureau moderne et lumineux, avec de grandes fenêtres" : "Bright modern office with large windows"}
               width={1070} height={1338} loading="lazy" decoding="async"
               className="aspect-[4/5] w-full object-cover"
             />
