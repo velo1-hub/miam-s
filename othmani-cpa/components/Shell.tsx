@@ -6,6 +6,7 @@ import { Footer } from "./Footer";
 import { CookieBanner } from "./CookieBanner";
 import { Clara } from "./Clara";
 import { Reveal } from "./Reveal";
+import { Fx } from "./Fx";
 
 export function Shell({ lang, routeKey, children, overlayHeader = false }: { lang: Lang; routeKey: RouteKey; children: ReactNode; overlayHeader?: boolean }) {
   return (
@@ -16,6 +17,7 @@ export function Shell({ lang, routeKey, children, overlayHeader = false }: { lan
       <Clara lang={lang} />
       <CookieBanner lang={lang} />
       <Reveal />
+      <Fx />
     </div>
   );
 }
