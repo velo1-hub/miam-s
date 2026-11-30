@@ -33,8 +33,8 @@ export const landing = {
       ],
     },
     manifesto: {
-      eyebrow: "Notre philosophie",
-      big: "Vous ne cherchez pas un comptable. Vous voulez vous débarrasser d'un stress.",
+      eyebrow: "Notre approche",
+      big: "Rigueur, clarté et proximité.",
       pre: "Vous ne cherchez pas un ",
       struck: "comptable",
       post: ". Vous voulez vous débarrasser d'un stress.",
@@ -95,8 +95,8 @@ export const landing = {
       ],
     },
     manifesto: {
-      eyebrow: "Our philosophy",
-      big: "You're not looking for an accountant. You want to get rid of a worry.",
+      eyebrow: "Our approach",
+      big: "Rigour, clarity and proximity.",
       pre: "You're not looking for an ",
       struck: "accountant",
       post: ". You want to get rid of a worry.",

@@ -30,10 +30,10 @@ const fr = {
   breadcrumbHome: "Accueil",
   breadcrumbLabel: "Fil d'Ariane",
   hero: {
-    h1: "Votre cabinet CPA à Montréal, sans le stress.",
-    sub: "Particuliers et entreprises, à Montréal et partout au Canada. On s'occupe de vos chiffres, vous avancez.",
+    h1: "Comptabilité, fiscalité et certification.",
+    sub: "Othmani CPA accompagne les particuliers et les entreprises, à Montréal et partout au Canada, avec rigueur et clarté.",
     scroll: "Défiler",
-    imgAlt: "Façade vitrée d'un immeuble de bureaux, dans des tons bleutés",
+    imgAlt: "Tours de bureaux vitrées vues d'en bas, dans des tons bleutés",
   },
   doors: {
     h2: "Qu'est-ce qui vous préoccupe ?",
@@ -222,10 +222,10 @@ const en: Dict = {
   breadcrumbHome: "Home",
   breadcrumbLabel: "Breadcrumb",
   hero: {
-    h1: "Your Montreal CPA firm, without the stress.",
-    sub: "Individuals and businesses, in Montreal and across Canada. We take care of your numbers, you move forward.",
+    h1: "Accounting, tax and assurance.",
+    sub: "Othmani CPA serves individuals and businesses, in Montreal and across Canada, with rigour and clarity.",
     scroll: "Scroll",
-    imgAlt: "Glass facade of an office building, in blue tones",
+    imgAlt: "Glass office towers seen from below, in blue tones",
   },
   doors: {
     h2: "What's on your mind?",

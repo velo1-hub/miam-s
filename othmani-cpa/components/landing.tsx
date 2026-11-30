@@ -22,7 +22,7 @@ import { NextDeadline } from "./NextDeadline";
 
 /**
  * Image d'arrière-plan du héros : sobre, liée au métier, tons bleutés, sans visage ni chiffre lisible.
- * ⚠️ Image provisoire (architecture de bureaux, dessinée pour le site) : le choix final revient au cabinet.
+ * Photo d'architecture de bureaux (Unsplash, licence gratuite pour usage commercial ; voir README) : le choix final revient au cabinet.
  * Pour la remplacer : déposer `accueil-900.webp` et `accueil-1600.webp` dans /public/images.
  * Pour une vidéo (10 à 20 s, sans son, moins de 5 Mo) : renseigner `site.heroVideo` ; l'image reste sur cellulaire.
  */
@@ -35,8 +35,8 @@ export function LandingHero({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   preload("/images/accueil-1600.webp", { as: "image", fetchPriority: "high", imageSrcSet: HERO_SRCSET, imageSizes: "100vw" });
   return (
-    <section id="hero-track" className="hero-track relative bg-navy-950" aria-labelledby="hero-title">
-      <div className="on-dark sticky top-0 flex min-h-[100svh] flex-col overflow-hidden lg:h-[100svh]">
+    <section id="hero-track" className="relative bg-navy-950" aria-labelledby="hero-title">
+      <div className="on-dark relative flex min-h-[92svh] flex-col overflow-hidden">
         {/* Médias : diaporama animé ; la vidéo vient se poser par-dessus quand elle est configurée */}
         <div id="hero-media" className="kb absolute inset-0">
           <img src="/images/accueil-1600.webp" srcSet={HERO_SRCSET} sizes="100vw" alt={t.hero.imgAlt} width={1600} height={900} fetchPriority="high" loading="eager" decoding="async" />
@@ -47,13 +47,9 @@ export function LandingHero({ lang }: { lang: Lang }) {
 
         <div className="container-site relative flex flex-1 flex-col justify-end pt-28 pb-8 sm:pb-10">
           <p className="glass-dark inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 text-[0.8rem] font-medium text-white/90">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-sky" />
-            </span>
             {L.eyebrow}
           </p>
-          <h1 id="hero-title" className="mt-6 max-w-5xl text-[2.7rem] leading-[1.02] font-semibold tracking-[-0.04em] text-white sm:text-7xl xl:text-[6rem]">
+          <h1 id="hero-title" className="mt-6 max-w-4xl text-[2.4rem] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-6xl xl:text-[4.5rem]">
             {t.hero.h1}
           </h1>
           <div className="mt-7 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -87,7 +83,7 @@ export function LandingHero({ lang }: { lang: Lang }) {
 
         </div>
       </div>
-      <HeroEnhance titleId="hero-title" trackId="hero-track" mediaId="hero-media" />
+      <HeroEnhance mediaId="hero-media" />
     </section>
   );
 }
@@ -187,12 +183,12 @@ export function Manifesto({ lang }: { lang: Lang }) {
           <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-sky/40 to-navy/10 blur-2xl" aria-hidden="true" />
           <div className="media-card relative overflow-hidden rounded-[2rem]">
             <img
-              src="/images/consultation-1070.webp"
-              srcSet="/images/consultation-700.webp 700w, /images/consultation-1070.webp 1070w"
+              src="/images/signature-1070.webp"
+              srcSet="/images/signature-700.webp 700w, /images/signature-1070.webp 1070w"
               sizes="(max-width: 1023px) 92vw, 44vw"
-              alt={fr ? "Un CPA explique un dossier à un client, assis à une table dans un bureau lumineux" : "A CPA explains a file to a client, seated at a table in a bright office"}
-              width={1070} height={1470} loading="lazy" decoding="async"
-              className="aspect-[4/5] w-full object-cover object-[35%_60%]"
+              alt={fr ? "Une main signe un document posé sur un bureau" : "A hand signing a document on a desk"}
+              width={1070} height={1338} loading="lazy" decoding="async"
+              className="aspect-[4/5] w-full object-cover"
             />
           </div>
           <ol className="relative mt-3 grid grid-cols-3 gap-3 rounded-2xl border border-line bg-white p-4 sm:absolute sm:inset-x-6 sm:bottom-6 sm:mt-0 sm:gap-4 sm:border-white/80 sm:bg-white/90 sm:p-5 sm:backdrop-blur-xl">
@@ -267,7 +263,7 @@ export function StatsBand({ lang }: { lang: Lang }) {
   const t = dict(lang);
   return (
     <section className="on-dark relative overflow-hidden bg-navy-950 py-24 text-white sm:py-32" aria-labelledby="stats-title">
-      <img src="/images/boulevard-1600.webp" srcSet="/images/boulevard-900.webp 900w, /images/boulevard-1600.webp 1600w" sizes="100vw" alt={fr ? "Boulevard de Montréal en fin de journée" : "Montreal boulevard in late afternoon"} width={1600} height={895} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      <img src="/images/montreal-1600.webp" srcSet="/images/montreal-900.webp 900w, /images/montreal-1600.webp 1600w" sizes="100vw" alt={fr ? "Centre-ville de Montréal au crépuscule" : "Downtown Montreal at dusk"} width={1600} height={895} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/75 to-navy-950/45" aria-hidden="true" />
       <div className="container-site relative">
         <p className="eyebrow reveal text-sky">{fr ? "Othmani CPA en chiffres" : "Othmani CPA in numbers"}</p>

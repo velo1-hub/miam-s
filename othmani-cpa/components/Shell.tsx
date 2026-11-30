@@ -9,13 +9,13 @@ import { Reveal } from "./Reveal";
 
 export function Shell({ lang, routeKey, children, overlayHeader = false }: { lang: Lang; routeKey: RouteKey; children: ReactNode; overlayHeader?: boolean }) {
   return (
-    <>
+    <div className="corp">
       <Header lang={lang} routeKey={routeKey} overlay={overlayHeader} />
       <main id="contenu" tabIndex={-1} className="outline-none">{children}</main>
       <Footer lang={lang} />
       <Clara lang={lang} />
       <CookieBanner lang={lang} />
       <Reveal />
-    </>
+    </div>
   );
 }

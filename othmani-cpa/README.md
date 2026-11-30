@@ -75,7 +75,8 @@ components/           gabarits et composants (Clara, bannière Loi 25, formulair
 
 - **Menu (rapport du cabinet, novembre 2026)** : À propos de nous · Services · Perspectives · Carrières · Nous contacter, boutons Portail client et Dépôt de documents (`content/menu.ts`). Les huit textes de services sont dans `content/services.ts` (repris tels quels du rapport). Le menu Outils est retiré : `/outils/` et `/en/tools/` redirigent (301) vers le service Démarrage et TPS/TVQ. La liste de documents reste intégrée à trois articles.
 - **Rendez-vous en ligne** (`/rendez-vous/`) : demande avec type, format, questionnaire et moment souhaité ; le cabinet confirme. Réservation de créneaux, rappels et synchronisation d'agenda : à brancher sur l'outil que le cabinet choisira.
-- **Image d'accueil** : provisoire, générée par `node scripts/make-hero.mjs` ; remplacer `public/images/accueil-900.webp` et `accueil-1600.webp`, ou renseigner `site.heroVideo`.
+- **Photos de l'accueil** (Unsplash, licence Unsplash : usage commercial gratuit, sans attribution obligatoire ; à revérifier sur la page de chaque photo avant le lancement) : `accueil-*.webp` = photo-1486406146926-c627a92ad1ab (tours de bureaux), `montreal-*.webp` = photo-1519178614-68673b201f36 (Montréal au crépuscule), `signature-*.webp` = photo-1450101499163-c8848c66ca85 (signature d'un document). Pour une vidéo : renseigner `site.heroVideo`.
+- **Style « grand cabinet »** : règles `.corp` à la fin de `app/globals.css` (angles nets, aplats, sans effets de verre).
 - **Ajouter à mon agenda** : fichier .ics par date ou pour tout le calendrier, avec rappel 3 jours avant.
 - **Clara** répond directement en cherchant dans les 40 questions fréquentes du site, puis renvoie vers la page complète ou l'équipe.
 - **Pages de préoccupation** : sommaire collant avec section active, barre de progression de lecture, temps de lecture, date de révision par un CPA (`REVIEWED` dans `components/ConcernPage.tsx`), bouton Imprimer.

@@ -307,3 +307,21 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
 
 /* Bandeau de témoins : masqué avant le premier rendu pour qui a déjà répondu (voir le script dans <head>). */
 .has-consent [data-cookie-banner] { display: none; }
+
+/* ═════════════ Site vitrine : allure « grand cabinet » (angles nets, aplats, sobriété) ═════════════ */
+.corp :is([class*="rounded-[2rem]"], [class*="rounded-[1.75rem]"], [class*="rounded-[1.5rem]"], [class*="rounded-[2.25rem]"], [class*="rounded-[2.5rem]"], [class*="rounded-[var(--radius-card)]"], .rounded-3xl, .rounded-2xl) { border-radius: 6px; }
+.corp :is(.rounded-xl, .field) { border-radius: 4px; }
+.corp :is(.btn-primary, .btn-secondary, .btn-light, .btn-ghost-light, .hdr-solid, .hdr-outline, .gbtn, .mega-panel, a.rounded-full, p.rounded-full, li.rounded-full, button.rounded-full:not(.clara-fab)) { border-radius: 4px; }
+.corp .btn.glass-dark { border-radius: 4px; }
+.corp .site-header[data-scrolled] .hdr-shell { border-radius: 6px; }
+.corp .menu-panel { border-radius: 8px; }
+.corp .mesh { background: #f5f7fa; }
+.corp .glass { background: #fff; border: 1px solid var(--color-line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.corp .gbtn { background: #fff; box-shadow: 0 0 0 1px rgba(42,42,92,.14); border-color: transparent; }
+.corp .ring-ico { border-width: 0; background: transparent; width: 2rem; height: 2rem; }
+.corp .ring-ico::after { display: none; }
+.corp .animate-ping { display: none; }
+.corp :is(h1, h2, .h2) { letter-spacing: -0.015em; }
+.corp .eyebrow { letter-spacing: .12em; font-size: .78rem; }
+.corp .media-card:hover img { transform: none; }
+.corp [class*="blur-2xl"], .corp [class*="blur-3xl"] { display: none; }
