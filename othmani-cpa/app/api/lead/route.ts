@@ -6,6 +6,9 @@ export const dynamic = "force-dynamic";
 function wish(b: Record<string, string>) {
   const day = /^\d{4}-\d{2}-\d{2}$/.test(b.jour_souhaite ?? "") ? b.jour_souhaite : "";
   if (!day) return "";
+  // Un jour passé (à un jour près, selon le fuseau) ou impossible n'est pas retenu
+  const t = Date.parse(`${day}T12:00:00Z`);
+  if (Number.isNaN(t) || t < Date.now() - 36 * 3600_000) return "";
   const part = b.moment_souhaite === "matin" ? "le matin" : b.moment_souhaite === "apres-midi" ? "l'après-midi" : "peu importe le moment";
   return `\n\n[Rendez-vous souhaité : ${day}, ${part}. À confirmer par le cabinet.]`;
 }
