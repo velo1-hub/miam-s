@@ -217,15 +217,17 @@ html:has(#mobile-menu[open]) { overflow: hidden; }
 .hdr-link:hover::after, .hdr-link[aria-current="page"]::after { left: .75rem; right: .75rem; }
 
 /* Grand menu déroulant (fond foncé) : s'ouvre au survol ou au clavier, sans JavaScript */
-.hdr-item > .mega { position: absolute; left: 0; right: 0; top: 100%; padding-top: .35rem; visibility: hidden; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.2,1), visibility 0s linear .25s; }
-.hdr-item:hover > .mega, .hdr-item:focus-within > .mega { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+.hdr-item > .mega { position: absolute; left: 0; right: 0; top: 100%; padding-top: .35rem; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .2s ease .2s, transform .25s cubic-bezier(.2,.8,.2,1) .2s, visibility 0s linear .45s; }
+/* Ouverture légèrement retardée au survol : traverser un autre intitulé en diagonale ne change pas de panneau */
+.hdr-item:hover > .mega { visibility: visible; opacity: 1; transform: none; transition-delay: .2s; z-index: 2; }
+.hdr-item:focus-within > .mega { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; z-index: 2; }
 .site-header[data-mega-off] .mega { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 .mega-panel { border-radius: 1.5rem; background: linear-gradient(135deg, #14143a 0%, #23234f 60%, #2b3d6b 100%); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 40px 90px -40px rgba(10,10,40,.8); }
 .hdr-caret { transition: transform .25s ease; }
 .hdr-item:hover .hdr-caret, .hdr-item:focus-within .hdr-caret { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .hdr-item > .mega, .hdr-caret { transition: none; transform: none; } }
 /* Pastille d'appel : masquée quand le menu complet occupe la largeur */
-@media (min-width: 1280px) and (max-width: 1699px) { .hdr-phone { display: none; } }
+@media (min-width: 1280px) { .hdr-phone { display: none; } }
 /* Boutons de l'en-tête : Portail client (couleur pleine) et Dépôt de documents (contour) */
 .hdr-solid, .hdr-outline { align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.05rem; border-radius: 9999px; font-size: .88rem; font-weight: 600; white-space: nowrap; transition: background-color .2s, color .2s, border-color .2s; }
 .hdr-solid { background: var(--color-navy); color: #fff; border: 1.5px solid var(--color-navy); }

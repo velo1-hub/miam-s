@@ -27,7 +27,7 @@ const fr: Block[] = [
     list: [
       "Par le formulaire de contact : votre nom, votre courriel, votre téléphone (facultatif) et votre message",
       "Par la demande de rendez-vous en ligne : les mêmes coordonnées, le type et le format de rencontre, le moment souhaité, votre besoin en quelques mots et si vos documents sont prêts",
-      "Si vous posez votre candidature (page Carrières) : votre curriculum vitæ et votre message, utilisés seulement pour évaluer votre candidature et conservés au plus deux ans, sauf si vous demandez leur suppression",
+      "Si vous posez votre candidature (page Carrières) : votre curriculum vitæ et votre message, utilisés seulement pour évaluer votre candidature, puis supprimés sur demande",
       "Par l'inscription aux rappels : votre courriel",
       "Dans le cadre d'un mandat : les documents et renseignements nécessaires à vos déclarations ou à votre mission (feuillets, numéro d'assurance sociale, renseignements financiers), transmis de façon sécuritaire",
       "Lors de votre visite du site : seulement les données techniques nécessaires à son fonctionnement et, avec votre consentement, des statistiques anonymes",
@@ -104,7 +104,7 @@ const en: Block[] = [
     list: [
       "Through the contact form: your name, email, phone (optional) and message",
       "Through the online appointment request: the same contact details, the type and format of meeting, your preferred time, your need in a few words and whether your documents are ready",
-      "If you apply for a job (Careers page): your résumé and message, used only to assess your application and kept for no more than two years, unless you ask us to delete them",
+      "If you apply for a job (Careers page): your résumé and message, used only to assess your application, then deleted on request",
       "Through the reminder sign-up: your email",
       "During an engagement: the documents and information needed for your returns or engagement (slips, social insurance number, financial information), sent to us securely",
       "When you visit the site: only the technical data needed for it to work and, with your consent, anonymous statistics",

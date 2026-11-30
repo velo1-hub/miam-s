@@ -8,7 +8,7 @@
 
 **et**
 
-**Othmani CPA Inc.** (« le Cabinet »), 8065, boulevard Viau, bureau 204, Saint-Léonard (Québec) H1R 2T2, représentée par Zouhaier Othmani, CPA auditeur
+**Othmani CPA Inc.** (« le Cabinet »), 8065, boulevard Viau, bureau 204, Saint-Léonard (Québec) H1R 2T2, représentée par Zouhaier Othmani, CPA – Associé
 
 Date d'entrée en vigueur : [date]
 

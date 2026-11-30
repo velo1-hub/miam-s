@@ -12,8 +12,7 @@ Site Othmani CPA, 30 novembre 2026. Point 5 du rapport d'amélioration du cabine
 | Consentement Loi 25 | Envoi sans cocher la case | Refusé par le navigateur et par le serveur |
 | Envoi depuis un autre site | Requête avec une origine étrangère | Refusée |
 | Piège à robots et limite d'envois | Déjà en place | 8 envois par 10 minutes par adresse IP ; 4 par heure par courriel ou téléphone |
-| Clara : références aux outils retirés | Lecture des consignes et des raccourcis | Calculatrice TPS/TVQ et « Dois-je m'inscrire ? » retirés ; raccourcis « Nos services » et « Prendre rendez-vous » ajoutés |
-| Clara : transfert vers un humain | Lecture des consignes | Elle propose de transmettre la demande à l'équipe, donne le téléphone et le courriel, et indique la page de rendez-vous. Elle ne promet jamais de date |
+| Clara : raccourcis | Ouverture de la fenêtre dans un navigateur | Le raccourci « Outils gratuits » a disparu ; « Nos services » et « Prendre rendez-vous » sont ajoutés |
 
 ## Ce qui a été corrigé
 
@@ -35,6 +34,7 @@ Tant que ces comptes ne sont pas branchés, **une demande est enregistrée mais 
 
 ## Ce qui n'a pas pu être testé d'ici
 
+- Clara, outils retirés et transfert vers un humain : ses consignes ont été modifiées (elle ne doit plus parler de la calculatrice ni de « Dois-je m'inscrire ? », et doit proposer de transmettre la demande en donnant le téléphone et le courriel), mais son comportement réel reste à confirmer en ligne.
 - Les réponses de Clara en conditions réelles (qualité, limites d'utilisation) : à faire sur le site en ligne.
 - La réception dans une vraie boîte de courriel.
 

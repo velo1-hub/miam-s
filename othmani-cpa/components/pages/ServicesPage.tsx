@@ -37,7 +37,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="reveal grid gap-5 py-10 first:pt-0 sm:grid-cols-[4.5rem_1fr] sm:gap-8 sm:py-12">
               <div className="flex items-start gap-4 sm:flex-col">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-white"><Icon name={s.icon} className="h-6 w-6" /></span>
-                <span className="font-display text-sm font-semibold text-navy/60" aria-hidden="true">0{i + 1}</span>
+                <span className="font-display text-sm font-semibold text-navy/85" aria-hidden="true">0{i + 1}</span>
               </div>
               <div>
                 <h2 id={`${s.id}-title`} className="text-2xl leading-tight font-semibold sm:text-[1.9rem]">{s[lang].title}</h2>
