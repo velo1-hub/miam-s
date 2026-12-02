@@ -204,7 +204,7 @@ function Bell({ role, lang }: { role: "cabinet" | "client"; lang: Lang }) {
 
   return (
     <div ref={box} className="relative">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={fr ? `Notifications${unread ? `, ${unread} nouvelle${unread > 1 ? "s" : ""}` : ""}` : `Notifications${unread ? `, ${unread} new` : ""}`} className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white bg-white/70 text-navy transition-shadow hover:shadow-[0_0_24px_-6px_rgba(111,193,216,.9)]">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={fr ? `Notifications${unread ? `, ${unread} nouvelle${unread > 1 ? "s" : ""}` : ""}` : `Notifications${unread ? `, ${unread} new` : ""}`} className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white bg-white/70 text-navy transition-shadow hover:shadow-[0_0_24px_-6px_rgba(86,191,220,.9)]">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z" /><path d="M10 20a2.2 2.2 0 0 0 4 0" /></svg>
         {unread > 0 && <span className="fx-dot absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c0392b] px-1 text-[0.68rem] font-bold text-white" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}
       </button>

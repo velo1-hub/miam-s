@@ -121,7 +121,7 @@ function Search({ store, to }: { store: Store | null; to: SearchTargets }) {
           else if (e.key === "Enter") { e.preventDefault(); pick(hits[at]); }
           else if (e.key === "Escape") { if (q) setQ(""); else input.current?.blur(); setOpen(false); }
         }}
-        className="block h-11 w-full rounded-xl border border-[#d5d8e6] bg-white pr-16 pl-10 text-[0.95rem] text-ink placeholder:text-muted focus:border-navy focus:shadow-[0_0_0_4px_rgba(111,193,216,.3)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+        className="block h-11 w-full rounded-xl border border-[#d5d8e6] bg-white pr-16 pl-10 text-[0.95rem] text-ink placeholder:text-muted focus:border-navy focus:shadow-[0_0_0_4px_rgba(86,191,220,.3)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
       />
       <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-md border border-[#d5d8e6] bg-[#f4f5fa] px-1.5 py-0.5 font-sans text-xs text-muted sm:block" aria-hidden="true">{mac ? "⌘K" : "Ctrl K"}</kbd>
       <div id={`${id}-list`} role="listbox" aria-label="Résultats de la recherche" className={shown ? "absolute inset-x-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-[#e6e8f2] bg-white p-2 shadow-[0_30px_70px_-30px_rgba(23,23,58,.55)]" : "hidden"}>

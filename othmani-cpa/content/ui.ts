@@ -30,7 +30,7 @@ const fr = {
   breadcrumbHome: "Accueil",
   breadcrumbLabel: "Fil d'Ariane",
   hero: {
-    h1: "Comptabilité, fiscalité et certification.",
+    h1: "La comptabilité intelligente, l'expertise humaine.",
     sub: "Othmani CPA accompagne les particuliers et les entreprises, à Montréal et partout au Canada, avec rigueur et clarté.",
     scroll: "Défiler",
     imgAlt: "Tours de bureaux vitrées vues d'en bas, dans des tons bleutés",
@@ -222,7 +222,7 @@ const en: Dict = {
   breadcrumbHome: "Home",
   breadcrumbLabel: "Breadcrumb",
   hero: {
-    h1: "Accounting, tax and assurance.",
+    h1: "Smart accounting, human expertise.",
     sub: "Othmani CPA serves individuals and businesses, in Montreal and across Canada, with rigour and clarity.",
     scroll: "Scroll",
     imgAlt: "Glass office towers seen from below, in blue tones",
