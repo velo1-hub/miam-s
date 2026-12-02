@@ -14,11 +14,11 @@ export function ServicesGrid({ lang }: { lang: Lang }) {
   const t = servicesText[lang];
   const base = href("services", lang);
   return (
-    <section id="services" className="section svc-section" aria-labelledby="services-title">
+    <section id="services" className="section svc-section on-dark" aria-labelledby="services-title">
       <div className="container-site">
         <SectionHead
-          id="services-title" eyebrow={t.eyebrow} title={t.homeH2} intro={t.homeIntro}
-          action={<Link href={base} className="btn-secondary">{t.all} <Icon name="arrow" className="h-4 w-4" /></Link>}
+          id="services-title" eyebrow={t.eyebrow} title={t.homeH2} intro={t.homeIntro} dark
+          action={<Link href={base} className="hero-ghost">{t.all} <Icon name="arrow" className="h-4 w-4" /></Link>}
         />
       </div>
       <div className="svc-wrap">

@@ -36,7 +36,7 @@ export function LandingHero({ lang }: { lang: Lang }) {
   preload("/images/hero-tours-900.webp", { as: "image", fetchPriority: "high", media: "(max-width: 767px)" });
   return (
     <section id="hero-track" className="relative bg-navy-950" aria-labelledby="hero-title">
-      <div className="on-dark relative flex min-h-[92svh] flex-col overflow-hidden">
+      <div className="on-dark relative flex min-h-[86svh] flex-col overflow-hidden">
         {/* Médias : diaporama animé ; la vidéo vient se poser par-dessus quand elle est configurée */}
         <div id="hero-media" className="kb absolute inset-0">
           <picture>
@@ -48,39 +48,50 @@ export function LandingHero({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/55 to-navy-950/15" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-navy-950/45" aria-hidden="true" />
 
-        <div className="container-site relative flex flex-1 flex-col justify-end pt-28 pb-8 sm:pb-10">
-          <p className="glass-dark inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 text-[0.8rem] font-medium text-white/90">
-            {L.eyebrow}
-          </p>
-          <h1 id="hero-title" className="mt-6 max-w-4xl text-[2.4rem] leading-[1.08] font-semibold tracking-[-0.02em] text-white sm:text-6xl xl:text-[4.5rem]">
-            {t.hero.h1}
-          </h1>
-          <div className="mt-7 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{t.hero.sub}</p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href={href("booking", lang)} className="btn-light whitespace-nowrap">
-                  {t.cta.book} <Icon name="arrow" className="h-5 w-5" />
-                </Link>
-                <a href="#services" className="btn glass-dark whitespace-nowrap text-white hover:bg-white/15">
-                  {fr ? "Nos services" : "Our services"} <Icon name="arrow" className="h-4 w-4 rotate-90" />
-                </a>
-              </div>
+        <div className="container-site relative grid flex-1 items-center gap-10 pt-28 pb-10 lg:grid-cols-[1.15fr_minmax(0,25rem)] lg:gap-14 lg:pt-32 lg:pb-14">
+          <div>
+            <p className="glass-dark inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 text-[0.8rem] font-medium text-white/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden="true" /> {L.eyebrow}
+            </p>
+            <h1 id="hero-title" className="mt-6 text-[2.4rem] leading-[1.06] font-semibold tracking-[-0.02em] text-white sm:text-5xl xl:text-[3.6rem]">
+              {t.hero.h1}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{t.hero.sub}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href={href("booking", lang)} className="hero-cta whitespace-nowrap">
+                {t.cta.book} <span className="hero-cta-ico"><Icon name="arrow" className="h-4 w-4" /></span>
+              </Link>
+              <a href="#services" className="hero-ghost whitespace-nowrap">
+                {fr ? "Nos services" : "Our services"} <Icon name="arrow" className="h-4 w-4 rotate-90" />
+              </a>
             </div>
-
-            {/* Chiffres clés en verre */}
-            <ul className="grid shrink-0 grid-cols-2 gap-3 sm:flex">
-              <li className="glass-dark rounded-2xl px-5 py-4">
-                <span className="block font-display text-3xl font-semibold text-white sm:text-4xl"><CountUp to={site.stats.clients} lang={lang} suffix="+" /></span>
-                <span className="mt-1 block text-sm text-white/80">{fr ? "clients accompagnés" : "clients served"}</span>
-              </li>
-              <li className="glass-dark rounded-2xl px-5 py-4">
-                <span className="block font-display text-3xl font-semibold text-white sm:text-4xl"><CountUp to={site.stats.businesses} lang={lang} suffix="+" /></span>
-                <span className="mt-1 block text-sm text-white/80">{fr ? "entreprises" : "businesses"}</span>
-              </li>
-            </ul>
           </div>
 
+          {/* Panneau vitré : accès rapides et chiffres clés */}
+          <aside className="hero-panel glass-dark rounded-[1.75rem] p-5 sm:p-6" aria-label={fr ? "Accès rapides" : "Quick links"}>
+            <p className="px-1 text-xs font-semibold tracking-[0.14em] text-white/90 uppercase">{fr ? "Comment pouvons-nous vous aider ?" : "How can we help?"}</p>
+            <ul className="mt-3 grid gap-2">
+              {services.filter((s) => ["impots-particuliers", "impots-entreprises", "tenue-de-livres", "certification"].includes(s.id)).map((s) => (
+                <li key={s.id}>
+                  <Link href={`${href("services", lang)}#${s.id}`} className="hero-row group">
+                    <span className="hero-row-ico"><Icon name={s.icon} className="h-[1.05rem] w-[1.05rem]" /></span>
+                    <span className="flex-1 font-display text-[0.98rem] leading-snug font-semibold text-white">{s[lang].menu}</span>
+                    <Icon name="arrow" className="h-4 w-4 shrink-0 text-white/60 transition-transform group-hover:translate-x-1 group-hover:text-sky" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-4 grid grid-cols-2 gap-2 border-t border-white/15 pt-4">
+              <li className="hero-stat">
+                <span className="block font-display text-3xl font-semibold text-white"><CountUp to={site.stats.clients} lang={lang} suffix="+" /></span>
+                <span className="mt-0.5 block text-sm text-white/80">{fr ? "clients accompagnés" : "clients served"}</span>
+              </li>
+              <li className="hero-stat">
+                <span className="block font-display text-3xl font-semibold text-white"><CountUp to={site.stats.businesses} lang={lang} suffix="+" /></span>
+                <span className="mt-0.5 block text-sm text-white/80">{fr ? "entreprises" : "businesses"}</span>
+              </li>
+            </ul>
+          </aside>
         </div>
       </div>
       <HeroEnhance mediaId="hero-media" />

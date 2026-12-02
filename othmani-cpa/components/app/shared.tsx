@@ -314,10 +314,10 @@ export function AppFrame({ lang, title, subtitle, demo, wide = false, children }
             <div className="mesh-dark on-dark relative flex flex-col justify-between gap-10 overflow-hidden p-7 text-white sm:p-10 lg:min-h-[36rem]">
               <img src="/images/consultation-700.webp" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-[35%_40%] opacity-25 mix-blend-luminosity" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/30" aria-hidden="true" />
-              <div className="relative flex items-center gap-3">
+              <a href={fr ? "/" : "/en/"} aria-label={`${site.name}, ${t.back}`} className="relative flex w-fit items-center gap-3 rounded-xl">
                 <LogoMark className="h-10 w-auto" light />
                 <span className="font-display text-lg font-bold tracking-tight">{site.name}</span>
-              </div>
+              </a>
               <div className="relative">
                 <p className="text-xs font-semibold tracking-[0.18em] text-sky uppercase">{subtitle}</p>
                 <h1 className="mt-3 font-display text-[2rem] leading-[1.08] font-semibold tracking-[-0.02em] !text-white sm:text-[2.6rem]">{title}</h1>

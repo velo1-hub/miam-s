@@ -17,6 +17,9 @@ export function CloseOnNav({ targetId }: { targetId: string }) {
     const onClick = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("[data-close-menu]") || (el.open && t.closest(".menu-panel a"))) el.open = false;
+      // Logo : toujours le haut de la page d'accueil, même si on y est déjà
+      const home = t.closest<HTMLAnchorElement>("a[data-home-link]");
+      if (home && new URL(home.href).pathname === window.location.pathname) window.scrollTo({ top: 0, behavior: "smooth" });
       // Grand menu déroulant : un clic sur un lien le referme jusqu'à ce que la souris quitte l'entrée
       const item = t.closest(".mega a")?.closest<HTMLElement>(".hdr-item");
       const header = item?.closest<HTMLElement>(".site-header");

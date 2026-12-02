@@ -38,7 +38,7 @@ export function Footer({ lang }: { lang: Lang }) {
       </div>
       <div className="container-site relative grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
-          <Logo light />
+          <Link href={href("home", lang)} data-home-link aria-label={fr ? "Othmani CPA Inc. : retour à l'accueil" : "Othmani CPA Inc.: back to home"} className="inline-flex rounded-xl"><Logo light /></Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/80">{t.footer.tagline}</p>
           <address className="mt-6 space-y-2 text-sm leading-relaxed not-italic text-white/85">
             <p><AddressLines lang={lang} /></p>
