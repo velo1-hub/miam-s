@@ -4,6 +4,7 @@ import { JsonLd } from "../JsonLd";
 import { HomeFaq } from "../homeExtra";
 import { ServicesGrid } from "../ServicesGrid";
 import { LandingHero, Manifesto, Process, StatsBand, Ticker } from "../landing";
+import { Commitments } from "../Commitments";
 import { Shell } from "../Shell";
 import { ContactSection, Dates, Portal } from "../home";
 import { EconNews } from "../EconNews";
@@ -21,6 +22,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <Ticker lang={lang} />
       <ServicesGrid lang={lang} />
       <Manifesto lang={lang} />
+      <Commitments lang={lang} />
       <Process lang={lang} />
       {portalOn() && <Portal lang={lang} />}
       <StatsBand lang={lang} />

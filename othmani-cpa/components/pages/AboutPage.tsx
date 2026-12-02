@@ -5,6 +5,7 @@ import { site, type Lang } from "@/lib/site";
 import { CtaBand, PageHeader } from "../blocks";
 import { Icon } from "../Icon";
 import { JsonLd } from "../JsonLd";
+import { Commitments } from "../Commitments";
 import { Shell } from "../Shell";
 
 export function AboutPage({ lang }: { lang: Lang }) {
@@ -36,7 +37,8 @@ export function AboutPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
-      <section id="valeurs" className="section mesh" aria-labelledby="about-approach">
+      <Commitments lang={lang} />
+      <section id="valeurs" className="section" aria-labelledby="about-approach">
         <div className="container-site">
           <h2 id="about-approach" className="h2 reveal">{p.approachH2}</h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
