@@ -479,3 +479,6 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
 .crumbs-dark nav [aria-current="page"] { color: #fff; }
 .crumbs-dark nav a:hover { color: #56bfdc; }
 .crumbs-dark nav span[aria-hidden] { color: rgba(255,255,255,.4); }
+
+/* Barre défilante des services : fond blanc plein */
+.corp main .ticker-bar.bg-white { background-color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }

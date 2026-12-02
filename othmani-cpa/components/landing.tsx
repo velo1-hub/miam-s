@@ -106,8 +106,8 @@ export function Ticker({ lang }: { lang: Lang }) {
     <ul className="ticker-row flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
       {services.map((s) => (
         <li key={s.id} className="flex shrink-0 items-center gap-10">
-          <Link href={`${base}#${s.id}`} tabIndex={hidden ? -1 : undefined} className="flex items-center gap-3 font-display text-[1.05rem] font-medium whitespace-nowrap text-white/90 transition-colors hover:text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sky"><Icon name={s.icon} className="h-[1.05rem] w-[1.05rem]" /></span>
+          <Link href={`${base}#${s.id}`} tabIndex={hidden ? -1 : undefined} className="flex items-center gap-3 font-display text-[1.05rem] font-semibold whitespace-nowrap text-navy transition-colors hover:text-navy-700">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky text-navy-950"><Icon name={s.icon} className="h-[1.05rem] w-[1.05rem]" /></span>
             {s[lang].menu}
           </Link>
           <svg viewBox="0 0 46 23" className="h-3 w-6 shrink-0 text-sky" fill="currentColor" aria-hidden="true"><path d="M0 23h20L46 0H26Z" /></svg>
@@ -116,10 +116,10 @@ export function Ticker({ lang }: { lang: Lang }) {
     </ul>
   );
   return (
-    <div className="on-dark relative overflow-hidden bg-navy py-4" aria-label={lang === "fr" ? "Nos services" : "Our services"} role="region">
+    <div className="ticker-bar relative overflow-hidden border-b border-line bg-white py-4" aria-label={lang === "fr" ? "Nos services" : "Our services"} role="region">
       <div className="ticker flex w-max">{row(false)}{row(true)}</div>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-navy to-transparent" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-navy to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent" aria-hidden="true" />
     </div>
   );
 }
