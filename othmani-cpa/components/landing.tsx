@@ -3,7 +3,7 @@ import Link from "next/link";
 import { preload } from "react-dom";
 import { concernsFor, type Concern } from "@/content/concerns";
 import { homeText } from "@/content/home";
-import { serviceGroups, services } from "@/content/services";
+import { groupHref, serviceGroups } from "@/content/services";
 import { landing } from "@/content/landing";
 import { team } from "@/content/team";
 import { dict } from "@/content/ui";
@@ -73,7 +73,7 @@ export function LandingHero({ lang }: { lang: Lang }) {
             <ul className="mt-3 grid gap-2">
               {serviceGroups.map((s) => (
                 <li key={s.id}>
-                  <Link href={`${href("services", lang)}#${s.id}`} className="hero-row group">
+                  <Link href={groupHref(s.id, lang)} className="hero-row group">
                     <span className="hero-row-ico"><Icon name={s.icon} className="h-[1.05rem] w-[1.05rem]" /></span>
                     <span className="flex-1 font-display text-[0.98rem] leading-snug font-semibold text-white">{s[lang]}</span>
                     <Icon name="arrow" className="h-4 w-4 shrink-0 text-white/60 transition-transform group-hover:translate-x-1 group-hover:text-sky" />
@@ -102,13 +102,18 @@ export function LandingHero({ lang }: { lang: Lang }) {
 /* ───────────── Bandeau défilant ───────────── */
 export function Ticker({ lang }: { lang: Lang }) {
   const base = href("services", lang);
+  const fr = lang === "fr";
+  const extra: [string, string, string][] = fr
+    ? [["tenue-de-livres", "layers", "Tenue de livres"], ["services-comptables", "receipt", "Paie"], ["services-comptables", "percent", "TPS et TVQ"], ["services-comptables", "chart", "États financiers"], ["impots-particuliers", "user", "Impôts des particuliers"], ["impots-entreprises", "building", "Impôts des entreprises"]]
+    : [["tenue-de-livres", "layers", "Bookkeeping"], ["services-comptables", "receipt", "Payroll"], ["services-comptables", "percent", "GST and QST"], ["services-comptables", "chart", "Financial statements"], ["impots-particuliers", "user", "Personal taxes"], ["impots-entreprises", "building", "Corporate taxes"]];
+  const items: [string, string, string][] = [...serviceGroups.map((g): [string, string, string] => [g.id, g.icon, g[lang]]), ...extra];
   const row = (hidden: boolean) => (
     <ul className="ticker-row flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
-      {services.map((s) => (
-        <li key={s.id} className="flex shrink-0 items-center gap-10">
-          <Link href={`${base}#${s.id}`} tabIndex={hidden ? -1 : undefined} className="flex items-center gap-3 font-display text-[1.05rem] font-semibold whitespace-nowrap text-navy transition-colors hover:text-navy-700">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky text-navy-950"><Icon name={s.icon} className="h-[1.05rem] w-[1.05rem]" /></span>
-            {s[lang].menu}
+      {items.map(([id, icon, label]) => (
+        <li key={label} className="flex shrink-0 items-center gap-10">
+          <Link href={id === "certification" ? groupHref(id, lang) : `${base}#${id}`} tabIndex={hidden ? -1 : undefined} className="flex items-center gap-3 font-display text-[1.05rem] font-semibold whitespace-nowrap text-navy transition-colors hover:text-navy-700">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky text-navy-950"><Icon name={icon} className="h-[1.05rem] w-[1.05rem]" /></span>
+            {label}
           </Link>
           <svg viewBox="0 0 46 23" className="h-3 w-6 shrink-0 text-sky" fill="currentColor" aria-hidden="true"><path d="M0 23h20L46 0H26Z" /></svg>
         </li>

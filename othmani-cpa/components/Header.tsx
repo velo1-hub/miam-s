@@ -10,7 +10,7 @@ import { HeaderScroll } from "./HeaderScroll";
 
 /** Quelle entrée du menu est « courante » pour une page donnée. */
 const section = (k: RouteKey): RouteKey | null =>
-  k === "about" || k === "services" || k === "careers" || k === "contact" || k === "booking" ? (k === "booking" ? "contact" : k)
+  k === "certification" ? "services" : k === "about" || k === "services" || k === "careers" || k === "contact" || k === "booking" ? (k === "booking" ? "contact" : k)
     : k === "home" || k === "privacy" ? null : "insights";
 
 /**

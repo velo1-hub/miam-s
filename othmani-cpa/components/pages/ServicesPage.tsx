@@ -27,7 +27,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
 
       {/* Bannière courte */}
       <section className="on-dark relative overflow-hidden bg-navy-950" aria-labelledby="srv-h1">
-        <img src="/images/montreal-1600.webp" srcSet="/images/montreal-900.webp 900w, /images/montreal-1600.webp 1600w" sizes="100vw" alt={t.heroAlt} width={1600} height={895} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="kb absolute inset-0"><img src="/images/montreal-1600.webp" srcSet="/images/montreal-900.webp 900w, /images/montreal-1600.webp 1600w" sizes="100vw" alt={t.heroAlt} width={1600} height={895} fetchPriority="high" /></div>
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/75 to-navy-950/40" aria-hidden="true" />
         <div className="container-site relative pt-36 pb-16 sm:pt-44 sm:pb-20">
           <div className="crumbs-dark"><Breadcrumbs lang={lang} items={[{ name: d.nav.services, key: "services" }]} /></div>
@@ -85,7 +85,7 @@ export function ServicesPage({ lang }: { lang: Lang }) {
       {/* Certification et services-conseils */}
       <section className="section" aria-label={`${t.cert.t} · ${t.advisory.t}`}>
         <div className="container-site grid gap-5 lg:grid-cols-2">
-          {([["certification", "badge", t.cert, href("statements", lang)], ["services-conseils", "chart", t.advisory, book]] as const).map(([id, icon, x, to], i) => (
+          {([["certification", "badge", t.cert, href("certification", lang)], ["services-conseils", "chart", t.advisory, book]] as const).map(([id, icon, x, to], i) => (
             <article key={id} id={id} className="glass reveal flex flex-col rounded-[1.75rem] p-7 sm:p-9" data-delay={String(i + 1)}>
               {id === "services-conseils" && <><span id="conseil-fiscal" /><span id="accompagnement" /></>}
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-white"><Icon name={icon} className="h-5 w-5" /></span>

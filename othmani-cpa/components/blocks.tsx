@@ -7,19 +7,42 @@ import type { Lang } from "@/lib/site";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { Icon } from "./Icon";
 
+/** Photo d'arrière-plan des pages intérieures, selon la page (dernier élément du fil d'Ariane). */
+const PAGE_IMG: Partial<Record<string, string>> = {
+  about: "about", careers: "careers", booking: "booking", insights: "insights", calendar: "calendar",
+  individuals: "individuals", businesses: "businesses", privacy: "privacy", contact: "booking",
+};
+
+const PAGE_ALT: Record<string, { fr: string; en: string }> = {
+  about: { fr: "Bureau de direction lumineux, avec vue sur la ville", en: "Bright executive office with a city view" },
+  careers: { fr: "Salle de réunion lumineuse, longue table en bois", en: "Bright meeting room with a long wooden table" },
+  booking: { fr: "Hall d'accueil épuré, comptoir en bois clair", en: "Clean reception hall with a light wood counter" },
+  insights: { fr: "Graphique tracé sur papier, stylo et règle", en: "A chart drawn on paper, with a pen and ruler" },
+  calendar: { fr: "Bureau vu de haut : ordinateur portable, carnet et café", en: "Desk seen from above: laptop, notepad and coffee" },
+  individuals: { fr: "Calculatrice et documents fiscaux", en: "Calculator and tax documents" },
+  businesses: { fr: "Tours de bureaux vitrées vues du sol", en: "Glass office towers seen from the ground" },
+  article: { fr: "Mains sur le clavier d'un ordinateur portable", en: "Hands typing on a laptop keyboard" },
+  privacy: { fr: "Bureau moderne et lumineux, avec de grandes fenêtres", en: "Bright modern office with large windows" },
+};
+
+/**
+ * En-tête des pages intérieures : photo d'arrière-plan sous un voile marine, avec un mouvement lent
+ * (grand écran seulement ; image fixe sur cellulaire ou si l'utilisateur réduit les animations).
+ */
 export function PageHeader({ lang, crumbs, eyebrow, title, intro, children }: { lang: Lang; crumbs: Crumb[]; eyebrow?: string; title: string; intro?: ReactNode; children?: ReactNode }) {
+  const last = crumbs[crumbs.length - 1]?.key ?? "";
+  const first = crumbs[0]?.key ?? "";
+  const img = PAGE_IMG[last] ?? (crumbs.length > 1 ? (first === "businesses" ? "businesses" : "article") : "privacy");
   return (
-    <div className="mesh relative overflow-hidden border-b border-line">
-      <svg className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 text-sky/30" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <circle cx="100" cy="100" r="99" stroke="currentColor" />
-        <circle cx="100" cy="100" r="70" stroke="currentColor" />
-        <circle cx="100" cy="100" r="41" stroke="currentColor" />
-      </svg>
-      <div className="container-site relative pt-32 pb-12 sm:pt-36 sm:pb-16">
-        <Breadcrumbs lang={lang} items={crumbs} />
-        {eyebrow && <p className="eyebrow mt-8">{eyebrow}</p>}
-        <h1 className={`${eyebrow ? "" : "mt-8"} max-w-3xl text-[2.1rem] leading-[1.1] font-semibold sm:text-5xl`}>{title}</h1>
-        {intro && <div className="lead mt-5 max-w-2xl">{intro}</div>}
+    <div className="page-hero on-dark relative overflow-hidden bg-navy-950">
+      <div className="kb absolute inset-0"><img src={`/images/page-${img}.webp`} alt={PAGE_ALT[img]?.[lang] ?? PAGE_ALT.privacy[lang]} width={1600} height={800} fetchPriority="high" decoding="async" /></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/78 to-navy-950/45" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-navy-950/40" aria-hidden="true" />
+      <div className="container-site relative pt-32 pb-12 sm:pt-40 sm:pb-16">
+        <div className="crumbs-dark"><Breadcrumbs lang={lang} items={crumbs} /></div>
+        {eyebrow && <p className="mt-8 flex items-center gap-3 text-[0.78rem] font-semibold tracking-[0.16em] text-sky uppercase"><span className="h-0.5 w-8 rounded bg-sky" aria-hidden="true" /> {eyebrow}</p>}
+        <h1 className={`${eyebrow ? "mt-4" : "mt-8"} max-w-3xl text-[2.1rem] leading-[1.1] font-semibold text-white sm:text-5xl`}>{title}</h1>
+        {intro && <div className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{intro}</div>}
         {children}
       </div>
     </div>

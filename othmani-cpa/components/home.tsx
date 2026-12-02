@@ -179,19 +179,19 @@ export function ContactDetails({ lang, sub = "h3" }: { lang: Lang; sub?: "h2" | 
   );
 }
 
-export function ContactSection({ lang, headingLevel = 2 }: { lang: Lang; headingLevel?: 1 | 2 }) {
+export function ContactSection({ lang, headingLevel = 2, hideIntro = false }: { lang: Lang; headingLevel?: 1 | 2; hideIntro?: boolean }) {
   const t = dict(lang).contact;
   const H = headingLevel === 1 ? "h1" : "h2";
   return (
-    <section id="contact" className="section mesh relative overflow-hidden" aria-labelledby="contact-title">
+    <section id="contact" className="section mesh relative overflow-hidden" {...(hideIntro ? { "aria-label": t.h2 } : { "aria-labelledby": "contact-title" })}>
       <div className="container-site">
-        <div className="reveal max-w-2xl">
+        {!hideIntro && <div className="reveal max-w-2xl">
           <p className="eyebrow">{dict(lang).pro.eyebrows.contact}</p>
           <H id="contact-title" className={headingLevel === 1 ? "text-4xl leading-tight font-semibold sm:text-5xl" : "h2"}>{t.h2}</H>
           <p className="lead mt-4">{t.intro}</p>
           <Link href={href("booking", lang)} className="btn-primary mt-6">{dict(lang).cta.book} <Icon name="calendar" className="h-5 w-5" /></Link>
-        </div>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+        </div>}
+        <div className={`${hideIntro ? "" : "mt-12"} grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14`}>
           <div className="glass reveal relative rounded-[1.75rem] p-6 sm:p-9"><ContactForm lang={lang} /></div>
           <div className="reveal space-y-8" data-delay="2">
             <ContactDetails lang={lang} sub={headingLevel === 1 ? "h2" : "h3"} />

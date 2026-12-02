@@ -8,7 +8,7 @@ import { Clara } from "./Clara";
 import { Reveal } from "./Reveal";
 import { Fx } from "./Fx";
 
-export function Shell({ lang, routeKey, children, overlayHeader = false }: { lang: Lang; routeKey: RouteKey; children: ReactNode; overlayHeader?: boolean }) {
+export function Shell({ lang, routeKey, children, overlayHeader = true }: { lang: Lang; routeKey: RouteKey; children: ReactNode; overlayHeader?: boolean }) {
   return (
     <div className="corp">
       <Header lang={lang} routeKey={routeKey} overlay={overlayHeader} />

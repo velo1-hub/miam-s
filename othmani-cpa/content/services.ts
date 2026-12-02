@@ -1,4 +1,4 @@
-import type { RouteKey } from "@/lib/routes";
+import { href, type RouteKey } from "@/lib/routes";
 
 /**
  * Les huit services du cabinet.
@@ -164,6 +164,9 @@ export const serviceGroups: { id: string; icon: string; items: string[]; fr: str
   { id: "fiscalite", icon: "percent", items: ["impots-particuliers", "impots-entreprises", "verifications"], fr: "Fiscalité", en: "Taxation" },
   { id: "services-conseils", icon: "chart", items: ["conseil-fiscal", "accompagnement"], fr: "Services conseils", en: "Advisory services" },
 ];
+
+/** Lien d'une famille : la certification a sa propre page, les autres sont des sections de la page Services. */
+export const groupHref = (id: string, lang: "fr" | "en") => (id === "certification" ? href("certification", lang) : `${href("services", lang)}#${id}`);
 
 export const servicesText = {
   fr: {
