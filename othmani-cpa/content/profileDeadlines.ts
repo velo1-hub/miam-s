@@ -15,12 +15,6 @@ export type Rule = {
   en: { title: string; detail: string };
 };
 
-const instalments: Rule[] = [3, 6, 9, 12].map((m) => ({
-  month: m, day: 15,
-  fr: { title: "Acompte provisionnel", detail: "Si vous payez votre impôt par acomptes trimestriels" },
-  en: { title: "Tax instalment", detail: "If you pay your tax by quarterly instalments" },
-}));
-
 const gstQst: Rule[] = [[1, "4e", "4th"], [4, "1er", "1st"], [7, "2e", "2nd"], [10, "3e", "3rd"]].map(([m, f, e]) => ({
   month: m as number, day: "eom" as const,
   fr: { title: `TPS/TVQ : déclaration et paiement du ${f} trimestre`, detail: "Déclarant trimestriel, trimestres civils" },
@@ -39,7 +33,6 @@ export const profiles: { key: ProfileKey; fr: string; en: string; rules: Rule[] 
     rules: [
       { month: 3, day: 1, fr: { title: "Cotisation REER pour l'année précédente", detail: "60 jours après la fin de l'année" }, en: { title: "RRSP contribution for the previous year", detail: "60 days after year-end" } },
       { month: 4, day: 30, fr: { title: "Déclarations de revenus T1 et TP-1, et paiement du solde", detail: "Fédéral et Québec" }, en: { title: "T1 and TP-1 income tax returns, and balance owing", detail: "Federal and Quebec" } },
-      ...instalments,
     ],
   },
   {
@@ -47,7 +40,7 @@ export const profiles: { key: ProfileKey; fr: string; en: string; rules: Rule[] 
     rules: [
       { month: 4, day: 30, fr: { title: "Paiement du solde d'impôt", detail: "Le solde est dû le 30 avril, même si la déclaration est due en juin" }, en: { title: "Balance of tax owing", detail: "The balance is due April 30, even though the return is due in June" } },
       { month: 6, day: 15, fr: { title: "Déclarations de revenus T1 et TP-1", detail: "Travailleurs autonomes et leur conjoint" }, en: { title: "T1 and TP-1 income tax returns", detail: "Self-employed people and their spouses" } },
-      ...instalments, ...gstQst,
+      ...gstQst,
     ],
   },
   {

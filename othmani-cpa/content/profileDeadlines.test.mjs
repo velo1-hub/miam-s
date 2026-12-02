@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { daysBetween, nextFor } from "./profileDeadlines.ts";
 
-test("particulier, 2 décembre 2026 : acompte puis REER et déclarations", () => {
+test("particulier, 2 décembre 2026 : REER puis déclarations, sans acomptes", () => {
   const r = nextFor("individual", "2026-12-02");
-  assert.deepEqual(r.map((x) => x.date), ["2026-12-15", "2027-03-01", "2027-03-15", "2027-04-30"]);
+  assert.deepEqual(r.map((x) => x.date), ["2027-03-01", "2027-04-30"]);
   assert.equal(daysBetween("2026-12-02", "2027-03-01"), 89);
   assert.equal(daysBetween("2026-12-02", "2027-04-30"), 149);
 });
