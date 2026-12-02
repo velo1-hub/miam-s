@@ -154,6 +154,17 @@ export const services: Service[] = [
   },
 ];
 
+/**
+ * Les quatre familles de services du menu : Certification · Services comptables et impartition ·
+ * Fiscalité · Services conseils. Chaque famille regroupe les services détaillés ci-dessus.
+ */
+export const serviceGroups: { id: string; icon: string; items: string[]; fr: string; en: string }[] = [
+  { id: "certification", icon: "badge", items: ["certification"], fr: "Certification", en: "Assurance" },
+  { id: "services-comptables", icon: "layers", items: ["tenue-de-livres", "demarrage-tps-tvq"], fr: "Services comptables et impartition", en: "Accounting services and outsourcing" },
+  { id: "fiscalite", icon: "percent", items: ["impots-particuliers", "impots-entreprises", "verifications"], fr: "Fiscalité", en: "Taxation" },
+  { id: "services-conseils", icon: "chart", items: ["conseil-fiscal", "accompagnement"], fr: "Services conseils", en: "Advisory services" },
+];
+
 export const servicesText = {
   fr: {
     title: "Services comptables et fiscaux | Othmani CPA",

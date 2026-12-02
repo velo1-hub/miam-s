@@ -1,4 +1,4 @@
-import { services } from "@/content/services";
+import { serviceGroups } from "@/content/services";
 import { href, type RouteKey } from "@/lib/routes";
 import type { Lang } from "@/lib/site";
 
@@ -35,7 +35,7 @@ export function menu(lang: Lang): MenuItem[] {
       tagline: fr
         ? "De la tenue de livres à l'audit : un seul cabinet pour vos chiffres, vos impôts et vos décisions."
         : "From bookkeeping to audit: one firm for your numbers, your taxes and your decisions.",
-      children: services.map((s) => ({ label: s[lang].menu, href: `${srv}#${s.id}` })),
+      children: serviceGroups.map((g) => ({ label: g[lang], href: `${srv}#${g.id}` })),
     },
     {
       key: "insights",

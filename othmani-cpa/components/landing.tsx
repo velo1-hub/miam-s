@@ -3,7 +3,7 @@ import Link from "next/link";
 import { preload } from "react-dom";
 import { concernsFor, type Concern } from "@/content/concerns";
 import { homeText } from "@/content/home";
-import { services } from "@/content/services";
+import { serviceGroups, services } from "@/content/services";
 import { landing } from "@/content/landing";
 import { team } from "@/content/team";
 import { dict } from "@/content/ui";
@@ -71,11 +71,11 @@ export function LandingHero({ lang }: { lang: Lang }) {
           <aside className="hero-panel glass-dark rounded-[1.75rem] p-5 sm:p-6" aria-label={fr ? "Accès rapides" : "Quick links"}>
             <p className="px-1 text-xs font-semibold tracking-[0.14em] text-white/90 uppercase">{fr ? "Comment pouvons-nous vous aider ?" : "How can we help?"}</p>
             <ul className="mt-3 grid gap-2">
-              {services.filter((s) => ["impots-particuliers", "impots-entreprises", "tenue-de-livres", "certification"].includes(s.id)).map((s) => (
+              {serviceGroups.map((s) => (
                 <li key={s.id}>
                   <Link href={`${href("services", lang)}#${s.id}`} className="hero-row group">
                     <span className="hero-row-ico"><Icon name={s.icon} className="h-[1.05rem] w-[1.05rem]" /></span>
-                    <span className="flex-1 font-display text-[0.98rem] leading-snug font-semibold text-white">{s[lang].menu}</span>
+                    <span className="flex-1 font-display text-[0.98rem] leading-snug font-semibold text-white">{s[lang]}</span>
                     <Icon name="arrow" className="h-4 w-4 shrink-0 text-white/60 transition-transform group-hover:translate-x-1 group-hover:text-sky" />
                   </Link>
                 </li>
