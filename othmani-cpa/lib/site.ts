@@ -49,7 +49,7 @@ export const site = {
    * tant que `portalEnabled` vaut false, le site n'en parle nulle part (boutons, section, textes).
    * Passez à true le jour du lancement, une fois la base de données branchée (voir README).
    */
-  portalEnabled: true,
+  portalEnabled: false,
   /** Laisser vide pour l'espace client intégré au site ; sinon, lien vers un portail externe. */
   clientPortalUrl: "",
   /** Fiche Google Business : lien public et lien « Laisser un avis ». À COMPLÉTER. */
