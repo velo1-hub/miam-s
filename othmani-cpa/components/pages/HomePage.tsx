@@ -3,15 +3,14 @@ import { portalOn, type Lang } from "@/lib/site";
 import { JsonLd } from "../JsonLd";
 import { HomeFaq } from "../homeExtra";
 import { ServicesGrid } from "../ServicesGrid";
-import { LandingHero, Manifesto, MediaDoors, Process, StatsBand, TeamShowcase } from "../landing";
+import { LandingHero, Manifesto, Process, StatsBand, TeamShowcase } from "../landing";
 import { Shell } from "../Shell";
 import { ContactSection, Dates, Portal } from "../home";
 import { EconNews } from "../EconNews";
 import { Security } from "../Security";
 
 /**
- * Page d'accueil cinématique : héros plein écran (image sobre) → bandeau → les huit services → grandes cartes photo des
- * préoccupations → philosophie → étapes → chiffres sur photo → services → dates → équipe →
+ * Page d'accueil cinématique : héros plein écran (image sobre) → bandeau → les huit services → philosophie → étapes → chiffres sur photo → services → dates → équipe →
  * avis → FAQ → contact.
  */
 export function HomePage({ lang }: { lang: Lang }) {
@@ -20,7 +19,6 @@ export function HomePage({ lang }: { lang: Lang }) {
       <JsonLd data={businessSchema(lang)} />
       <LandingHero lang={lang} />
       <ServicesGrid lang={lang} />
-      <MediaDoors lang={lang} />
       <Manifesto lang={lang} />
       <Process lang={lang} />
       {portalOn() && <Portal lang={lang} />}
