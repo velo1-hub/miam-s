@@ -1,9 +1,9 @@
 /** Textes des pages Perspectives, Carrières et Rendez-vous (FR + EN). */
 export const insightsText = {
   fr: {
-    title: "Perspectives : actualités et conseils fiscaux | CPA",
+    title: "Actualités et conseils fiscaux | Othmani CPA",
     description: "Analyses, nouveautés fiscales et conseils pratiques pour les particuliers, les familles, les PME et les entrepreneurs du Québec.",
-    h1: "Perspectives",
+    h1: "Actualités",
     tagline: "Analyses, nouveautés fiscales et conseils pratiques pour prendre de meilleures décisions financières.",
     themes: {
       news: "Actualités fiscales",
@@ -23,9 +23,9 @@ export const insightsText = {
     note: "Information générale : elle ne remplace pas un conseil professionnel adapté à votre situation.",
   },
   en: {
-    title: "Insights: tax news and practical advice | CPA",
+    title: "Tax news and practical advice | Othmani CPA",
     description: "Analysis, tax news and practical advice for individuals, families, SMEs and entrepreneurs in Quebec.",
-    h1: "Insights",
+    h1: "News",
     tagline: "Analysis, tax news and practical advice to help you make better financial decisions.",
     themes: {
       news: "Tax news",

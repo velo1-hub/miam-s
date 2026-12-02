@@ -39,7 +39,7 @@ export function menu(lang: Lang): MenuItem[] {
     },
     {
       key: "insights",
-      label: fr ? "Perspectives" : "Insights",
+      label: fr ? "Actualités" : "News",
       tagline: fr
         ? "Analyses, nouveautés fiscales et conseils pratiques pour prendre de meilleures décisions financières."
         : "Analysis, tax news and practical advice to help you make better financial decisions.",
