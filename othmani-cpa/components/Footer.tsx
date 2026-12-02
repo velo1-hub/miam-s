@@ -107,7 +107,7 @@ export function Footer({ lang }: { lang: Lang }) {
               {fr ? "Les textes et images de ce site sont protégés par le droit d'auteur ; toute reproduction sans autorisation écrite est interdite." : "The text and images on this site are protected by copyright; any reproduction without written permission is prohibited."}
             </p>
             <div className="flex shrink-0 flex-wrap gap-x-5 gap-y-2">
-              <Link href={href("privacy", lang)} className={linkCls}>{t.footer.privacy}</Link>
+              <Link href={href("privacy", lang)} className={linkCls}>{fr ? "Loi 25 : confidentialité" : "Law 25: privacy"}</Link>
               <CookieSettingsButton label={t.footer.cookies} className={`${linkCls} cursor-pointer`} />
               <a href="/sitemap.xml" className={linkCls}>{fr ? "Plan du site" : "Sitemap"}</a>
             </div>

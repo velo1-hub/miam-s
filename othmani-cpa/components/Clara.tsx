@@ -72,6 +72,17 @@ export function Clara({ lang, context, raised = false }: { lang: Lang; context?:
   const base = dict(lang).clara;
   const t = AGENT ? { ...base, ...agentText[lang] } : { ...base, typing: "", sent: "" };
   const [open, setOpen] = useState(false);
+  // Invitation discrète à utiliser Clara, quelques secondes après l'arrivée (une fois par visite)
+  const [nudge, setNudge] = useState(false);
+  useEffect(() => {
+    let seen = false;
+    try { seen = sessionStorage.getItem("ocpa-clara-nudge") === "1"; } catch { /* stockage indisponible */ }
+    if (seen) return;
+    const id = window.setTimeout(() => setNudge(true), 6000);
+    return () => window.clearTimeout(id);
+  }, []);
+  const closeNudge = () => { setNudge(false); try { sessionStorage.setItem("ocpa-clara-nudge", "1"); } catch { /* rien */ } };
+  useEffect(() => { if (open && nudge) closeNudge(); }, [open, nudge]);
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "clara", text: t.hello }]);
   const [busy, setBusy] = useState(false);
   const leadSaved = useRef(false);
@@ -224,6 +235,16 @@ export function Clara({ lang, context, raised = false }: { lang: Lang; context?:
         </div>
       )}
 
+      {nudge && !open && (
+        <div className={`clara-nudge fixed right-4 ${raised ? "bottom-[calc(10rem+env(safe-area-inset-bottom))] lg:bottom-24" : "bottom-[5.25rem]"} z-[55] w-[min(19rem,calc(100vw-2rem))] sm:right-5 sm:bottom-24`}>
+          <button type="button" onClick={closeNudge} aria-label={lang === "fr" ? "Fermer la suggestion" : "Dismiss suggestion"} className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white shadow-md hover:bg-navy-700"><Icon name="close" className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => setOpen(true)} className="block w-full text-left">
+            <span className="block font-display text-[0.98rem] font-semibold text-navy">{lang === "fr" ? "Une question ? Demandez à Clara." : "A question? Ask Clara."}</span>
+            <span className="mt-1 block text-sm leading-snug text-ink/85">{lang === "fr" ? "Notre assistante virtuelle répond tout de suite à vos questions de comptabilité et d'impôt, et transmet votre demande à l'équipe." : "Our virtual assistant answers your accounting and tax questions right away, and passes your request on to the team."}</span>
+            <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-navy underline underline-offset-4">{lang === "fr" ? "Poser ma question" : "Ask my question"} <Icon name="arrow" className="h-4 w-4" /></span>
+          </button>
+        </div>
+      )}
       <button
         ref={fabRef}
         type="button"
