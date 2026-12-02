@@ -92,6 +92,8 @@ export function Header({ lang, routeKey, overlay = false }: { lang: Lang; routeK
               </>
             )}
 
+            <Link href={href("booking", lang)} className="hdr-book hidden md:inline-flex">{t.cta.book}</Link>
+
             {/* Langue */}
             <a
               href={routes[routeKey][other]}

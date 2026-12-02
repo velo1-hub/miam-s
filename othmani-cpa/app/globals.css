@@ -463,3 +463,14 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
 .corp .mesh { background: radial-gradient(46rem 26rem at 88% -8%, rgba(86,191,220,.30), transparent 62%), radial-gradient(40rem 26rem at -5% 105%, rgba(42,42,92,.16), transparent 62%), rgba(214,226,241,.55); }
 /* Section des services : fond marine */
 .corp .svc-section { background: radial-gradient(60rem 30rem at 90% 0%, rgba(86,191,220,.22), transparent 60%), linear-gradient(170deg, #17173a, #23234f 55%, #2a2a5c); }
+
+/* ═════════════ Couleurs du logo : boutons bleu clair, texte marine ═════════════ */
+.corp .btn-primary, .hero-cta, .hdr-book { background: #56bfdc; color: #1c1c4a; box-shadow: 0 14px 30px -14px rgba(86,191,220,.95); }
+.corp .btn-primary:hover, .hdr-book:hover { background: #6fcce5; }
+.hero-cta { background: #56bfdc; box-shadow: 0 18px 40px -16px rgba(86,191,220,.95); }
+.hero-cta:hover { box-shadow: 0 22px 50px -14px rgba(86,191,220,1); background: #6fcce5; }
+.hdr-book { align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 9999px; font-size: .9rem; font-weight: 700; white-space: nowrap; transition: background-color .2s, transform .2s, box-shadow .25s; }
+.hdr-book:hover { transform: translateY(-1px); }
+.hero-ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.75); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.hero-ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+.corp .btn-light { color: #1c1c4a; }

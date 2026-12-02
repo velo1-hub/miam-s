@@ -50,11 +50,11 @@ export function LandingHero({ lang }: { lang: Lang }) {
 
         <div className="container-site relative grid flex-1 items-center gap-10 pt-28 pb-10 lg:grid-cols-[1.15fr_minmax(0,25rem)] lg:gap-14 lg:pt-32 lg:pb-14">
           <div>
-            <p className="glass-dark inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 text-[0.8rem] font-medium text-white/90">
-              <span className="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden="true" /> {L.eyebrow}
+            <p className="flex items-center gap-3 text-[0.78rem] font-semibold tracking-[0.16em] text-sky uppercase">
+              <span className="h-0.5 w-8 rounded bg-sky" aria-hidden="true" /> {L.eyebrow}
             </p>
             <h1 id="hero-title" className="mt-6 text-[2.4rem] leading-[1.06] font-semibold tracking-[-0.02em] text-white sm:text-5xl xl:text-[3.6rem]">
-              {t.hero.h1}
+              {(() => { const i = t.hero.h1.lastIndexOf(", "); return i < 0 ? t.hero.h1 : <>{t.hero.h1.slice(0, i + 1)} <span className="text-sky">{t.hero.h1.slice(i + 2)}</span></>; })()}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{t.hero.sub}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -110,16 +110,16 @@ export function Ticker({ lang }: { lang: Lang }) {
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sky"><Icon name={s.icon} className="h-[1.05rem] w-[1.05rem]" /></span>
             {s[lang].menu}
           </Link>
-          <span className="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden="true" />
+          <svg viewBox="0 0 46 23" className="h-3 w-6 shrink-0 text-sky" fill="currentColor" aria-hidden="true"><path d="M0 23h20L46 0H26Z" /></svg>
         </li>
       ))}
     </ul>
   );
   return (
-    <div className="on-dark relative overflow-hidden border-y border-white/10 bg-navy-950 py-4" aria-label={lang === "fr" ? "Nos services" : "Our services"} role="region">
+    <div className="on-dark relative overflow-hidden bg-navy py-4" aria-label={lang === "fr" ? "Nos services" : "Our services"} role="region">
       <div className="ticker flex w-max">{row(false)}{row(true)}</div>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-navy-950 to-transparent" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-navy-950 to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-navy to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-navy to-transparent" aria-hidden="true" />
     </div>
   );
 }
