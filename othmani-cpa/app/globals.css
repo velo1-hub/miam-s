@@ -474,3 +474,8 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
 .hero-ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.75); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 .hero-ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
 .corp .btn-light { color: #1c1c4a; }
+/* Fil d'Ariane sur fond foncé (bannière de la page Services) */
+.crumbs-dark nav { color: rgba(255,255,255,.75); }
+.crumbs-dark nav [aria-current="page"] { color: #fff; }
+.crumbs-dark nav a:hover { color: #56bfdc; }
+.crumbs-dark nav span[aria-hidden] { color: rgba(255,255,255,.4); }

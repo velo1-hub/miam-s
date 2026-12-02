@@ -1,0 +1,128 @@
+/**
+ * Textes de la page Services (FR + EN), repris de la page d'aperçu approuvée par le cabinet
+ * (othmanicpa-apercu, décembre 2026). Ne pas reformuler sans l'accord du cabinet.
+ */
+export const servicesPage = {
+  fr: {
+    title: "Services comptables à votre mesure | Othmani CPA",
+    description: "Tenue de livres, paie, TPS et TVQ, états financiers, certification et services-conseils pour les PME, les OBNL et les travailleurs autonomes.",
+    eyebrow: "Services",
+    h1: ["Une comptabilité", "à votre mesure."],
+    lead: "Ponctuel, à court, moyen ou long terme : on s'occupe de vos livres, de votre paie, de vos taxes et de vos états financiers.",
+    book: "Prendre rendez-vous",
+    write: "Nous écrire",
+    acc: {
+      eyebrow: "Comptabilité et impartition",
+      h2: "Vos livres tenus, vos remises faites, vos états prêts.",
+      lead: "Que vos besoins soient ponctuels ou à long terme, peu importe le secteur d'activité, pour les PME, les OBNL et les travailleurs autonomes.",
+      included: "Ce qui est inclus",
+      list: [
+        "Tenue de livres partielle ou complète, mensuelle, trimestrielle ou annuelle",
+        "Examen de vos données comptables et fiscales, mensuel, trimestriel ou annuel",
+        "Préparation des paies, des remises des retenues à la source, CCQ, T4, Relevé 1 et CNESST",
+        "Préparation des rapports de TPS et de TVQ",
+        "États financiers mensuels ou trimestriels selon vos besoins",
+        "Correspondance avec les gouvernements",
+        "Formation sur le logiciel comptable",
+        "Soutien téléphonique",
+      ],
+    },
+    where: {
+      eyebrow: "Où et comment",
+      h2: "À vos bureaux, aux nôtres ou en ligne.",
+      items: [
+        { t: "À vos bureaux", d: "Sur place, avec votre équipe et vos dossiers." },
+        { t: "À nos bureaux", d: "Boulevard Viau, à Saint-Léonard." },
+        { t: "En ligne", d: "Par une plateforme sécurisée d'accès à distance." },
+      ],
+    },
+    cert: {
+      t: "Certification",
+      d: "Trois types de services portant sur les états financiers : l'audit, l'examen et la compilation.",
+      list: ["Audit : assurance raisonnable", "Mission d'examen : assurance modérée", "Compilation : états financiers sans assurance", "Le type de rapport influence la crédibilité et le coût"],
+      link: "Choisir le bon niveau",
+    },
+    advisory: {
+      t: "Services-conseils",
+      d: "Une assistance pour les grandes étapes de la vie de votre organisation.",
+      list: ["Création d'une PME", "Création d'un organisme à but non lucratif", "Conseil en redressement", "Évaluation d'entreprise", "Réorganisation, acquisition ou fusion d'entreprise"],
+      link: "Parler de votre projet",
+    },
+    tax: { eyebrow: "Fiscalité", h2: "Vos impôts, préparés et défendus." },
+    clients: {
+      eyebrow: "Notre clientèle",
+      h2: "PME, OBNL, CPE, copropriétés et professionnels.",
+      items: [
+        { t: "PME", d: "Commerces, services, entreprises en croissance" },
+        { t: "OBNL", d: "Organismes à but non lucratif" },
+        { t: "Garderies et CPE", d: "Garderies privées subventionnées et CPE" },
+        { t: "Copropriétés", d: "Syndicats de copropriété" },
+        { t: "Corporations professionnelles", d: "Notaires, médecins et autres" },
+        { t: "Travailleurs autonomes", d: "Et particuliers pour leurs impôts" },
+      ],
+    },
+    cta: { h2: "Parlons de vos chiffres.", d: "Un premier appel pour comprendre votre situation et vous dire comment on peut vous aider. Sans engagement." },
+    heroAlt: "Centre-ville de Montréal au crépuscule",
+  },
+  en: {
+    title: "Accounting services that fit you | Othmani CPA",
+    description: "Bookkeeping, payroll, GST and QST, financial statements, assurance and consulting for SMEs, non-profits and the self-employed.",
+    eyebrow: "Services",
+    h1: ["Accounting", "that fits you."],
+    lead: "One-off, short, medium or long term: we handle your books, payroll, sales taxes and financial statements.",
+    book: "Book a meeting",
+    write: "Write to us",
+    acc: {
+      eyebrow: "Accounting and outsourcing",
+      h2: "Your books kept, remittances made, statements ready.",
+      lead: "Whether your needs are one-off or long term, whatever the sector, for SMEs, non-profits and the self-employed.",
+      included: "What's included",
+      list: [
+        "Partial or complete bookkeeping, monthly, quarterly or annual",
+        "Review of your accounting and tax data, monthly, quarterly or annual",
+        "Payroll, source deduction remittances, CCQ, T4, RL-1 and CNESST",
+        "GST and QST returns",
+        "Monthly or quarterly financial statements",
+        "Correspondence with governments",
+        "Accounting software training",
+        "Phone support",
+      ],
+    },
+    where: {
+      eyebrow: "Where and how",
+      h2: "At your office, at ours or online.",
+      items: [
+        { t: "At your office", d: "On site, with your team and your files." },
+        { t: "At our office", d: "Viau Boulevard, in Saint-Léonard." },
+        { t: "Online", d: "Through a secure remote access platform." },
+      ],
+    },
+    cert: {
+      t: "Assurance",
+      d: "Three types of services on financial statements: audit, review and compilation.",
+      list: ["Audit: reasonable assurance", "Review: limited assurance", "Compilation: no assurance", "The type of report affects credibility and cost"],
+      link: "Choose the right level",
+    },
+    advisory: {
+      t: "Consulting",
+      d: "Help for the big milestones of your organization.",
+      list: ["Setting up an SME", "Setting up a non-profit", "Turnaround advice", "Business valuation", "Reorganization, acquisition or merger"],
+      link: "Talk about your project",
+    },
+    tax: { eyebrow: "Taxation", h2: "Your taxes, prepared and defended." },
+    clients: {
+      eyebrow: "Who we serve",
+      h2: "SMEs, non-profits, daycares, condos and professionals.",
+      items: [
+        { t: "SMEs", d: "Shops, services, growing businesses" },
+        { t: "Non-profits", d: "Non-profit organizations" },
+        { t: "Daycares", d: "Subsidized private daycares and CPEs" },
+        { t: "Condos", d: "Condominium syndicates" },
+        { t: "Professional corporations", d: "Notaries, doctors and others" },
+        { t: "Self-employed", d: "And individuals for their taxes" },
+      ],
+    },
+    cta: { h2: "Let's talk about your numbers.", d: "A first call to understand your situation and tell you how we can help. No commitment." },
+    heroAlt: "Downtown Montreal at dusk",
+  },
+} as const;
