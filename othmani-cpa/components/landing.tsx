@@ -6,14 +6,12 @@ import { homeText } from "@/content/home";
 import { landing } from "@/content/landing";
 import { team } from "@/content/team";
 import { dict } from "@/content/ui";
-import { buildDate } from "@/lib/dates";
 import { href } from "@/lib/routes";
 import { site, type Lang } from "@/lib/site";
 import { SectionHead } from "./blocks";
 import { CountUp } from "./CountUp";
 import { HeroEnhance } from "./HeroEnhance";
 import { Icon } from "./Icon";
-import { NextDeadline } from "./NextDeadline";
 
 /**
  * Page d'accueil « cinématique » : héros plein écran animé (diaporama, puis vidéo quand
@@ -78,9 +76,6 @@ export function LandingHero({ lang }: { lang: Lang }) {
               <li className="glass-dark rounded-2xl px-5 py-4">
                 <span className="block font-display text-3xl font-semibold text-white sm:text-4xl"><CountUp to={site.stats.businesses} lang={lang} suffix="+" /></span>
                 <span className="mt-1 block text-sm text-white/80">{fr ? "entreprises" : "businesses"}</span>
-              </li>
-              <li className="glass-dark col-span-2 hidden max-w-[17rem] rounded-2xl px-5 py-4 xl:block">
-                <NextDeadline lang={lang} buildDate={buildDate()} />
               </li>
             </ul>
           </div>
