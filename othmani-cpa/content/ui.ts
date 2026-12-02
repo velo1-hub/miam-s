@@ -67,7 +67,7 @@ const fr = {
   },
   dates: {
     h2: "Les dates à ne pas manquer",
-    intro: "Les trois prochaines échéances fiscales.",
+    intro: "Choisissez votre profil pour voir vos prochaines échéances fiscales.",
     all: "Voir le calendrier complet",
     remind: "Recevez un rappel",
     remindHelp: "Un courriel quelques jours avant chaque date importante. Rien d'autre.",
@@ -259,7 +259,7 @@ const en: Dict = {
   },
   dates: {
     h2: "Dates not to miss",
-    intro: "The next three tax deadlines.",
+    intro: "Choose your profile to see your next tax deadlines.",
     all: "See the full calendar",
     remind: "Get a reminder",
     remindHelp: "One email a few days before each key date. Nothing else.",

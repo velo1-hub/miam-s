@@ -382,3 +382,14 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
   .corp li.glass-dark:hover, .corp a.glass-dark:hover, .corp li.glass:hover, .corp a.glass:hover, .corp .media-card:hover, .clara-fab:hover { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) { .clara-panel { background: #fff !important; } .clara-fab { background: #23234f !important; } }
+
+/* Échéances par profil (accueil) */
+.pdl { background: radial-gradient(50rem 26rem at 90% -20%, rgba(111,193,216,.28), transparent 60%), linear-gradient(160deg, #17173a, #2a2a5c 60%, #2f3f73); border-radius: 1.5rem !important; }
+.pdl-tab { color: #fff; border: 1.5px solid rgba(255,255,255,.4); background: rgba(255,255,255,.04); transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.pdl-tab:hover { border-color: #fff; transform: translateY(-1px); }
+.pdl-tab[aria-selected="true"] { background: #6fc1d8; border-color: #6fc1d8; color: #17173a; }
+.pdl-left { background: #6fc1d8; color: #17173a; white-space: nowrap; }
+.pdl .pdl-row { border-radius: 1rem; animation: pdlIn .4s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes pdlIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pdl .pdl-row { animation: none; } }
+.corp .pdl-tab, .corp .pdl-left { border-radius: 9999px; }

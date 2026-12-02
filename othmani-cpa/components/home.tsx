@@ -4,7 +4,7 @@ import { buildDate, formatDate } from "@/lib/dates";
 import { href } from "@/lib/routes";
 import { portalHref, site, type Lang } from "@/lib/site";
 import { Icon } from "./Icon";
-import { DeadlineList } from "./DeadlineList";
+import { ProfileDeadlines } from "./ProfileDeadlines";
 import { ContactForm, ReminderForm } from "./forms";
 import { MapEmbed } from "./MapEmbed";
 import { AddressLines, EmailLink, PhoneLink } from "./ContactInfo";
@@ -129,8 +129,7 @@ export function Dates({ lang }: { lang: Lang }) {
             </Link>
           }
         />
-        <div className="mt-10"><DeadlineList lang={lang} buildDate={buildDate()} /></div>
-        <p className="mt-4 text-sm text-muted">{d.note}</p>
+        <div className="reveal mt-10"><ProfileDeadlines lang={lang} buildDate={buildDate()} /></div>
         <div className="reveal on-dark relative mt-10 overflow-hidden rounded-[1.75rem] bg-navy p-7 text-white sm:p-10">
           <div className="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-sky/35 blur-3xl" aria-hidden="true" />
           <div className="relative grid gap-6 lg:grid-cols-2 lg:items-center">
