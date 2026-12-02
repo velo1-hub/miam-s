@@ -26,7 +26,6 @@ export function menu(lang: Lang): MenuItem[] {
       tagline: fr ? "Un cabinet de CPA montréalais, rigoureux et humain." : "A Montreal CPA firm, rigorous and human.",
       children: [
         { label: fr ? "Notre cabinet" : "Our firm", href: `${about}#cabinet` },
-        { label: fr ? "Notre équipe" : "Our team", href: `${about}#equipe` },
         { label: fr ? "Nos valeurs" : "Our values", href: `${about}#valeurs` },
       ],
     },

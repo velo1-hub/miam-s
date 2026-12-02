@@ -6,7 +6,6 @@ import { CtaBand, PageHeader } from "../blocks";
 import { Icon } from "../Icon";
 import { JsonLd } from "../JsonLd";
 import { Shell } from "../Shell";
-import { Team } from "../Team";
 
 export function AboutPage({ lang }: { lang: Lang }) {
   const p = pagesText.about[lang];
@@ -37,7 +36,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
-      <Team lang={lang} />
       <section id="valeurs" className="section mesh" aria-labelledby="about-approach">
         <div className="container-site">
           <h2 id="about-approach" className="h2 reveal">{p.approachH2}</h2>

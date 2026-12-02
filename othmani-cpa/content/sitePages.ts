@@ -49,13 +49,13 @@ export const insightsText = {
 export const careersText = {
   fr: {
     title: "Carrières | Othmani CPA, cabinet à Saint-Léonard",
-    description: "Envie de travailler dans un cabinet de CPA à taille humaine, à Saint-Léonard ? Envoyez-nous votre candidature.",
+    description: "Envie de travailler dans un cabinet de CPA en croissance, à Saint-Léonard ? Envoyez-nous votre candidature.",
     h1: "Carrières",
-    intro: "Othmani CPA est un cabinet à taille humaine. Ici, on connaît chaque dossier et chaque client, et on apprend au contact direct de l'associé.",
+    intro: "Othmani CPA accompagne plus de 1 000 clients, dont plus de 300 entreprises. Ici, on connaît chaque dossier et on apprend au contact direct de l'associé.",
     whyH2: "Travailler avec nous",
     why: [
       { t: "Des dossiers variés", d: "Particuliers, travailleurs autonomes, PME et groupes de sociétés : impôts, tenue de livres et missions de certification." },
-      { t: "Une petite équipe", d: "Vous travaillez directement avec l'associé et vous voyez le résultat de votre travail." },
+      { t: "Un accès direct à l'associé", d: "Vous travaillez directement avec l'associé et vous voyez le résultat de votre travail." },
       { t: "Des outils modernes", d: "Portail client, dépôt de documents numérique et automatisation des tâches répétitives." },
       { t: "Deux langues", d: "Nos clients sont servis en français et en anglais." },
     ],
@@ -67,13 +67,13 @@ export const careersText = {
   },
   en: {
     title: "Careers | Othmani CPA, firm in Saint-Léonard",
-    description: "Want to work in a people-sized CPA firm in Saint-Léonard? Send us your application.",
+    description: "Want to work in a growing CPA firm in Saint-Léonard? Send us your application.",
     h1: "Careers",
-    intro: "Othmani CPA is a people-sized firm. Here, we know every file and every client, and you learn working directly with the partner.",
+    intro: "Othmani CPA serves more than 1,000 clients, including more than 300 businesses. Here, we know every file and you learn working directly with the partner.",
     whyH2: "Working with us",
     why: [
       { t: "Varied files", d: "Individuals, self-employed workers, SMEs and groups of companies: taxes, bookkeeping and assurance engagements." },
-      { t: "A small team", d: "You work directly with the partner and you see the result of your work." },
+      { t: "Direct access to the partner", d: "You work directly with the partner and you see the result of your work." },
       { t: "Modern tools", d: "Client portal, digital document drop-off and automation of repetitive tasks." },
       { t: "Two languages", d: "Our clients are served in French and English." },
     ],
