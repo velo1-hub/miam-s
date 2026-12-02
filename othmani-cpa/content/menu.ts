@@ -37,6 +37,7 @@ export function menu(lang: Lang): MenuItem[] {
         : "From bookkeeping to audit: one firm for your numbers, your taxes and your decisions.",
       children: serviceGroups.map((g) => ({ label: g[lang], href: groupHref(g.id, lang) })),
     },
+    { key: "taxes", label: fr ? "Impôts" : "Taxes" },
     {
       key: "insights",
       label: fr ? "Actualités" : "News",

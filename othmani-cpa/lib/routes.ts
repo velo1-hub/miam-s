@@ -11,6 +11,7 @@ export const routes = {
   privacy: { fr: "/confidentialite/", en: "/en/privacy/" },
   services: { fr: "/services/", en: "/en/services/" },
   certification: { fr: "/certification/", en: "/en/certification/" },
+  taxes: { fr: "/impots/", en: "/en/taxes/" },
   insights: { fr: "/perspectives/", en: "/en/insights/" },
   careers: { fr: "/carrieres/", en: "/en/careers/" },
   booking: { fr: "/rendez-vous/", en: "/en/book-appointment/" },
