@@ -3,7 +3,7 @@ import { portalOn, type Lang } from "@/lib/site";
 import { JsonLd } from "../JsonLd";
 import { HomeFaq } from "../homeExtra";
 import { ServicesGrid } from "../ServicesGrid";
-import { LandingHero, Manifesto, Process, StatsBand, TeamShowcase } from "../landing";
+import { LandingHero, Manifesto, Process, StatsBand, TeamShowcase, Ticker } from "../landing";
 import { Shell } from "../Shell";
 import { ContactSection, Dates, Portal } from "../home";
 import { EconNews } from "../EconNews";
@@ -18,6 +18,7 @@ export function HomePage({ lang }: { lang: Lang }) {
     <Shell lang={lang} routeKey="home" overlayHeader>
       <JsonLd data={businessSchema(lang)} />
       <LandingHero lang={lang} />
+      <Ticker lang={lang} />
       <ServicesGrid lang={lang} />
       <Manifesto lang={lang} />
       <Process lang={lang} />

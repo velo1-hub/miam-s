@@ -3,6 +3,7 @@ import Link from "next/link";
 import { preload } from "react-dom";
 import { concernsFor, type Concern } from "@/content/concerns";
 import { homeText } from "@/content/home";
+import { services } from "@/content/services";
 import { landing } from "@/content/landing";
 import { team } from "@/content/team";
 import { dict } from "@/content/ui";
@@ -89,22 +90,25 @@ export function LandingHero({ lang }: { lang: Lang }) {
 
 /* ───────────── Bandeau défilant ───────────── */
 export function Ticker({ lang }: { lang: Lang }) {
-  const items = landing[lang].ticker;
+  const base = href("services", lang);
   const row = (hidden: boolean) => (
     <ul className="ticker-row flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
-      {items.map((x) => (
-        <li key={x} className="flex shrink-0 items-center gap-10 font-display text-[1.05rem] font-medium whitespace-nowrap text-navy">
-          {x}
+      {services.map((s) => (
+        <li key={s.id} className="flex shrink-0 items-center gap-10">
+          <Link href={`${base}#${s.id}`} tabIndex={hidden ? -1 : undefined} className="flex items-center gap-3 font-display text-[1.05rem] font-medium whitespace-nowrap text-white/90 transition-colors hover:text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sky"><Icon name={s.icon} className="h-[1.05rem] w-[1.05rem]" /></span>
+            {s[lang].menu}
+          </Link>
           <span className="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden="true" />
         </li>
       ))}
     </ul>
   );
   return (
-    <div className="relative overflow-hidden border-b border-line bg-white py-5" aria-label={lang === "fr" ? "Titres et secteurs desservis" : "Credentials and areas served"} role="region">
+    <div className="on-dark relative overflow-hidden border-y border-white/10 bg-navy-950 py-4" aria-label={lang === "fr" ? "Nos services" : "Our services"} role="region">
       <div className="ticker flex w-max">{row(false)}{row(true)}</div>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-navy-950 to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-navy-950 to-transparent" aria-hidden="true" />
     </div>
   );
 }
