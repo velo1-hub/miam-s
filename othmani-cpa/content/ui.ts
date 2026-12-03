@@ -26,7 +26,7 @@ const fr = {
     whyLead: "La rigueur d'un cabinet d'audit, la proximité d'une équipe qui connaît votre dossier.",
     readAnswer: "Lire la réponse",
   },
-  cta: { talk: "Parler à un CPA", portal: "Portail client", deposit: "Dépôt de documents", book: "Prendre rendez-vous", pay: "Payer une facture", explore: "Explorez", call: "Appeler" },
+  cta: { talk: "Parler à un CPA", portal: "Portail client", deposit: "Dépôt de documents", book: "Prendre rendez-vous", pay: "Payer une facture", explore: "Explorez", call: "Appeler", callFirm: "Appeler le cabinet" },
   breadcrumbHome: "Accueil",
   breadcrumbLabel: "Fil d'Ariane",
   hero: {
@@ -220,7 +220,7 @@ const en: Dict = {
     whyLead: "The rigour of an audit firm, the closeness of a team that knows your file.",
     readAnswer: "Read the answer",
   },
-  cta: { talk: "Talk to a CPA", portal: "Client portal", deposit: "Document drop-off", book: "Book an appointment", pay: "Pay an invoice", explore: "Explore", call: "Call" },
+  cta: { talk: "Talk to a CPA", portal: "Client portal", deposit: "Document drop-off", book: "Book an appointment", pay: "Pay an invoice", explore: "Explore", call: "Call", callFirm: "Call the firm" },
   breadcrumbHome: "Home",
   breadcrumbLabel: "Breadcrumb",
   hero: {

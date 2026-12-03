@@ -518,3 +518,19 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
 html:has(#mobile-menu[open]) .clara-nudge { display: none; }
 @media print { .clara-nudge { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .clara-nudge { animation: none; } }
+
+/* En-tête : bouton « Appeler le cabinet » (contour), à côté de « Prendre rendez-vous » */
+.hdr-call { align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 9999px; font-size: .9rem; font-weight: 700; white-space: nowrap; color: var(--color-navy); border: 1.5px solid var(--color-navy); background: rgba(255,255,255,.6); transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.hdr-call:hover { background: #fff; transform: translateY(-1px); }
+html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolled]) .hdr-call { color: #fff; border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolled]) .hdr-call:hover { background: rgba(255,255,255,.18); }
+/* Sur écran moyen ou étroit, le bouton remplace la pastille téléphone ; là où la place manque, il garde seulement l'icône */
+@media (min-width: 768px) { .hdr-phone { display: none; } }
+@media (min-width: 768px) and (max-width: 899px) { .hdr-call { padding: 0; width: 2.75rem; } .hdr-call-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+/* Menu complet affiché : on resserre les liens pour loger le bouton d'appel avec son libellé */
+@media (min-width: 1280px) and (max-width: 1699px) {
+  .site-header .hdr-link { padding-left: .38rem; padding-right: .38rem; font-size: .86rem; }
+  .hdr-call { padding: 0 .8rem; font-size: .86rem; } .hdr-book { padding: 0 .9rem; font-size: .86rem; }
+  .hdr-link:hover::after, .hdr-link[aria-current="page"]::after { left: .38rem; right: .38rem; }
+}
+@media (min-width: 1280px) and (max-width: 1699px) { .corp .site-header[data-scrolled] .hdr-shell { max-width: 80rem; } }

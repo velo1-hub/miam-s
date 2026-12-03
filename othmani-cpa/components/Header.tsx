@@ -92,6 +92,12 @@ export function Header({ lang, routeKey, overlay = false }: { lang: Lang; routeK
               </>
             )}
 
+            {phone && (
+              <a href={`tel:${site.phone.tel}`} className="hdr-call hidden md:inline-flex" aria-label={`${t.cta.callFirm} : ${site.phone.display}`}>
+                <Icon name="phone" className="h-4 w-4 shrink-0" />
+                <span className="hdr-call-label">{t.cta.callFirm}</span>
+              </a>
+            )}
             <Link href={href("booking", lang)} className="hdr-book hidden md:inline-flex">{t.cta.book}</Link>
 
             {/* Langue */}
