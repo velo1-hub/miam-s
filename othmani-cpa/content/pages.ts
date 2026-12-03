@@ -118,7 +118,7 @@ export const pagesText = {
     fr: {
       title: "À propos | Zouhaier Othmani, CPA – Associé",
       description: "Zouhaier Othmani, CPA – Associé et membre de l'Ordre des CPA du Québec, dirige Othmani CPA à Saint-Léonard. Service en français et en anglais.",
-      h1: "Un cabinet montréalais, rigoureux et humain",
+      h1: "Un cabinet canadien, rigoureux et humain",
       intro: "Depuis plus de 15 ans, nous servons des clients à Montréal et partout au Canada. Notre plus grande fierté : des clients qui nous font confiance depuis des années et qui nous recommandent à leurs proches.",
       bio: [
         "Derrière Othmani CPA, il y a une conviction simple : chaque client mérite d'être compris, pas seulement servi.",
@@ -145,7 +145,7 @@ export const pagesText = {
     en: {
       title: "About | Zouhaier Othmani, CPA – Partner",
       description: "Zouhaier Othmani, CPA – Partner and member of the Ordre des CPA du Québec, leads Othmani CPA in Saint-Léonard. Service in French and English.",
-      h1: "A Montreal firm, rigorous and human",
+      h1: "A Canadian firm, rigorous and human",
       intro: "For more than 15 years, we have served clients in Montreal and across Canada. Our greatest pride: clients who have trusted us for years and who recommend us to those close to them.",
       bio: [
         "Behind Othmani CPA is a simple conviction: every client deserves to be understood, not just served.",
