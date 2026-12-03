@@ -120,6 +120,12 @@ export const pagesText = {
       description: "Zouhaier Othmani, CPA – Associé et membre de l'Ordre des CPA du Québec, dirige Othmani CPA à Saint-Léonard. Service en français et en anglais.",
       h1: "Un cabinet montréalais, rigoureux et humain",
       intro: "Othmani CPA accompagne plus de 2 000 clients, dont plus de 400 entreprises, à Montréal et partout au Canada, depuis son bureau de Saint-Léonard.",
+      bio: [
+        "Derrière Othmani CPA, il y a une conviction simple : chaque client mérite d'être compris, pas seulement servi.",
+        "Membre de l'Ordre des CPA du Québec, Zouhaier Othmani cumule 20 années d'expérience en comptabilité, fiscalité et certification. Il a fondé son cabinet pour offrir aux familles, aux travailleurs autonomes et aux entreprises un accompagnement à la fois rigoureux et humain, à Montréal comme partout au Canada.",
+        "Sa force : rendre clair ce qui semble compliqué. Il prend le temps d'écouter, d'expliquer chaque étape et de proposer des solutions concrètes, en français ou en anglais.",
+        "Aujourd'hui, plus de 2 000 clients et 400 entreprises lui font confiance pour garder leurs finances en ordre et leur esprit tranquille.",
+      ],
       approachH2: "Nos valeurs",
       approach: [
         ["On écoute d'abord", "Vous nous dites ce qui vous préoccupe, avec vos mots. On part de là."],
@@ -141,6 +147,12 @@ export const pagesText = {
       description: "Zouhaier Othmani, CPA – Partner and member of the Ordre des CPA du Québec, leads Othmani CPA in Saint-Léonard. Service in French and English.",
       h1: "A Montreal firm, rigorous and human",
       intro: "Othmani CPA serves more than 2,000 clients, including more than 400 businesses, in Montreal and across Canada, from its Saint-Léonard office.",
+      bio: [
+        "Behind Othmani CPA is a simple conviction: every client deserves to be understood, not just served.",
+        "A member of the Ordre des CPA du Québec, Zouhaier Othmani has 20 years of experience in accounting, taxation and assurance. He founded his firm to offer families, the self-employed and businesses support that is both rigorous and human, in Montreal and across Canada.",
+        "His strength: making what seems complicated clear. He takes the time to listen, explain each step and propose concrete solutions, in French or English.",
+        "Today, more than 2,000 clients and 400 businesses trust him to keep their finances in order and their minds at ease.",
+      ],
       approachH2: "Our values",
       approach: [
         ["We listen first", "You tell us what's on your mind, in your own words. We start there."],

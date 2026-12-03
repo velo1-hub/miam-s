@@ -23,7 +23,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <p className="eyebrow">{lang === "fr" ? "Notre cabinet" : "Our firm"}</p>
             <h2 id="about-zo" className="h2">{site.owner}, {site.ownerTitle[lang]}</h2>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/90">
-              {t.zouhaier.lines.map((l) => <p key={l}>{l}</p>)}
+              {p.bio.map((l) => <p key={l}>{l}</p>)}
             </div>
           </div>
           <div className="reveal rounded-[1.75rem] border border-line bg-paper p-7 sm:p-8" data-delay="2">
