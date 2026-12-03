@@ -106,8 +106,8 @@ const fr = {
     more: "En savoir plus",
   },
   contact: {
-    h2: "Parlons de votre situation",
-    intro: "Une question, un document, une lettre de l'impôt ? Écrivez-nous. Nous répondons en général dans un délai d'un jour ouvrable.",
+    h2: "Parlons-en ensemble.",
+    intro: "Une question, un document ou une préoccupation ? Notre équipe se fera un plaisir de vous répondre, en général dans un délai d'un jour ouvrable.",
     name: "Votre nom",
     email: "Votre courriel",
     phone: "Téléphone (facultatif)",
@@ -300,8 +300,8 @@ const en: Dict = {
     more: "Learn more",
   },
   contact: {
-    h2: "Let's talk about your situation",
-    intro: "A question, a document, a letter from the tax authorities? Write to us. We usually reply within one business day.",
+    h2: "Let's talk it over.",
+    intro: "A question, a document or a concern? Our team will be happy to reply, usually within one business day.",
     name: "Your name",
     email: "Your email",
     phone: "Phone (optional)",
