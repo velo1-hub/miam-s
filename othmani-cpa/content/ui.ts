@@ -33,7 +33,7 @@ const fr = {
     h1: "Des outils performants, une équipe de confiance, un service humain.",
     sub: "Othmani CPA accompagne les particuliers et les entreprises, à Montréal et partout au Canada, avec rigueur et clarté.",
     scroll: "Défiler",
-    imgAlt: "Centre-ville de Montréal vu du mont Royal, par un matin clair",
+    imgAlt: "L'immeuble de bureaux du 8065, boulevard Viau, au coucher du soleil",
   },
   doors: {
     h2: "Qu'est-ce qui vous préoccupe ?",
@@ -226,7 +226,7 @@ const en: Dict = {
     h1: "Powerful tools, a team you can trust, a human touch.",
     sub: "Othmani CPA serves individuals and businesses, in Montreal and across Canada, with rigour and clarity.",
     scroll: "Scroll",
-    imgAlt: "Downtown Montreal seen from Mount Royal on a clear morning",
+    imgAlt: "The office building at 8065 Viau Boulevard at sunset",
   },
   doors: {
     h2: "What's on your mind?",
