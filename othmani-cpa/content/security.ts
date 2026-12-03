@@ -17,8 +17,9 @@ export const security = {
     items: [
       { icon: "shield", t: "Protégé par la Loi 25", d: "Zouhaier Othmani est le responsable de la protection des renseignements personnels du cabinet. Vous pouvez consulter, corriger ou faire retirer vos renseignements." },
       { icon: "badge", t: "Encadré par l'Ordre des CPA", d: "Le cabinet est soumis au Code de déontologie des CPA et à l'inspection professionnelle de l'Ordre." },
-      { icon: "user", t: "Un accès limité", d: "Seules les personnes qui travaillent sur votre dossier y ont accès." },
-      { icon: "check", t: "Jamais vendus, jamais partagés", d: "Nous ne vendons pas vos renseignements. Nous ne les transmettons à Revenu Québec ou à l'ARC qu'avec votre autorisation." },
+      // Révision déc. 2026 : remplace « Un accès limité » et « Jamais vendus, jamais partagés ».
+      // `dPortal` (portail chiffré, double vérification) s'affiche seulement quand l'espace client est en ligne.
+      { icon: "user", t: "Vos renseignements sont protégés", d: "Seules les personnes qui travaillent sur votre dossier y ont accès, et nous vous indiquons comment nous transmettre vos documents de façon sûre.", dPortal: "Vos documents sont échangés par un portail client sécurisé et chiffré, jamais par courriel ordinaire. Seules les personnes qui travaillent sur votre dossier y ont accès, et chaque accès est protégé par un mot de passe et une double vérification." },
       { icon: "clock", t: "Conservés puis détruits", d: "Vos documents sont gardés le temps exigé par les lois fiscales et les règles de l'Ordre, puis détruits de façon sécuritaire." },
       { icon: "globe", t: "Un site qui ne vous piste pas", d: "Aucun témoin de suivi ou de publicité n'est activé sans votre accord. Les outils du site gardent vos saisies sur votre appareil." },
     ],
@@ -32,6 +33,21 @@ export const security = {
       ],
     },
     link: "Lire la politique de confidentialité",
+    // Version courte de l'accueil (4 points + lien vers la page Sécurité)
+    short: {
+      h2: "Vos renseignements sont entre bonnes mains",
+      more: "En savoir plus sur la sécurité",
+      items: [
+        { icon: "shield", t: "Secret professionnel", d: "Une obligation légale, pas une promesse commerciale." },
+        { icon: "badge", t: "Loi 25", d: "Un responsable désigné : Zouhaier Othmani." },
+        { icon: "user", t: "Vos renseignements sont protégés", d: "Accès limité à votre équipe, documents conservés puis détruits de façon sécuritaire.", dPortal: "Portail chiffré, accès limité, double authentification." },
+        { icon: "bell", t: "Méfiez-vous des faux appels de l'impôt", d: "Nous ne vous demanderons jamais un mot de passe ni un paiement par carte-cadeau. Un doute ? Appelez-nous." },
+      ],
+    },
+    page: {
+      title: "Sécurité et confidentialité | Othmani CPA",
+      description: "Secret professionnel, Loi 25, accès limité et prévention de la fraude : ce qui protège vos renseignements chez Othmani CPA.",
+    },
   },
   en: {
     eyebrow: "Security and confidentiality",
@@ -45,8 +61,7 @@ export const security = {
     items: [
       { icon: "shield", t: "Protected by Quebec's Law 25", d: "Zouhaier Othmani is the firm's person in charge of the protection of personal information. You can view, correct or withdraw your information." },
       { icon: "badge", t: "Overseen by the Ordre des CPA", d: "The firm is subject to the CPA Code of Ethics and to the Ordre's professional inspection." },
-      { icon: "user", t: "Limited access", d: "Only the people working on your file can access it." },
-      { icon: "check", t: "Never sold, never shared", d: "We don't sell your information. We only send it to Revenu Québec or the CRA with your authorization." },
+      { icon: "user", t: "Your information is protected", d: "Only the people working on your file can access it, and we tell you how to send us your documents safely.", dPortal: "Your documents are exchanged through a secure, encrypted client portal, never by regular email. Only the people working on your file can access it, and every access is protected by a password and two-step verification." },
       { icon: "clock", t: "Kept, then destroyed", d: "Your documents are kept for as long as tax laws and the Ordre's rules require, then securely destroyed." },
       { icon: "globe", t: "A site that doesn't track you", d: "No tracking or advertising cookies are turned on without your consent. The site's tools keep what you type on your device." },
     ],
@@ -60,5 +75,19 @@ export const security = {
       ],
     },
     link: "Read the privacy policy",
+    short: {
+      h2: "Your information is in good hands",
+      more: "Learn more about security",
+      items: [
+        { icon: "shield", t: "Professional secrecy", d: "A legal obligation, not a marketing promise." },
+        { icon: "badge", t: "Quebec's Law 25", d: "A designated person in charge: Zouhaier Othmani." },
+        { icon: "user", t: "Your information is protected", d: "Access limited to your team, documents kept then securely destroyed.", dPortal: "Encrypted portal, limited access, two-step verification." },
+        { icon: "bell", t: "Beware of fake tax calls", d: "We will never ask you for a password or a gift-card payment. Unsure? Call us." },
+      ],
+    },
+    page: {
+      title: "Security and confidentiality | Othmani CPA",
+      description: "Professional secrecy, Law 25, limited access and fraud prevention: what protects your information at Othmani CPA.",
+    },
   },
 };

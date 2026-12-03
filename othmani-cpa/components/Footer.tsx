@@ -17,6 +17,7 @@ export function Footer({ lang }: { lang: Lang }) {
     ["insights", t.nav.insights],
     ["calendar", t.nav.calendar],
     ["careers", t.nav.careers],
+    ["security", fr ? "Sécurité" : "Security"],
     ["booking", t.cta.book],
     ["contact", t.nav.contact],
   ];

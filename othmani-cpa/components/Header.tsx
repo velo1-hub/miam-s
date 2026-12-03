@@ -11,7 +11,7 @@ import { HeaderScroll } from "./HeaderScroll";
 /** Quelle entrée du menu est « courante » pour une page donnée. */
 const section = (k: RouteKey): RouteKey | null =>
   k === "certification" ? "services" : k === "taxes" ? "taxes" : k === "about" || k === "services" || k === "careers" || k === "contact" || k === "booking" ? (k === "booking" ? "contact" : k)
-    : k === "home" || k === "privacy" ? null : "insights";
+    : k === "home" || k === "privacy" || k === "security" ? null : "insights";
 
 /**
  * En-tête flottant :

@@ -159,6 +159,7 @@ const fr = {
   cookies: {
     title: "Votre vie privée et les témoins",
     law: "Loi 25",
+    short: "Seulement les témoins nécessaires. Rien d'autre sans votre accord.",
     text: "Conformément à la Loi 25 du Québec, nous utilisons seulement les témoins nécessaires au fonctionnement du site. Avec votre accord, nous pourrions aussi mesurer l'audience de façon anonyme et afficher une carte. Rien n'est activé sans votre consentement.",
     accept: "Tout accepter",
     refuse: "Tout refuser",
@@ -352,6 +353,7 @@ const en: Dict = {
   cookies: {
     title: "Your privacy and cookies",
     law: "Law 25",
+    short: "Only necessary cookies. Nothing else without your consent.",
     text: "In accordance with Quebec's Law 25, we only use cookies that are necessary for the site to work. With your consent, we could also measure traffic anonymously and display a map. Nothing is turned on without your consent.",
     accept: "Accept all",
     refuse: "Refuse all",

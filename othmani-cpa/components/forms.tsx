@@ -48,7 +48,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
       <input type="hidden" name="_subject" value={lang === "fr" ? "Nouveau message du site" : "New website message"} />
       <input type="hidden" name="langue" value={lang} />
       {/* Piège à robots : laissé vide par les humains */}
-      <div aria-hidden="true" className="absolute -left-[9999px]"><label>Site web<input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></label></div>
+      <input type="text" name="_gotcha" defaultValue="" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden style={{ display: "none" }} />
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-n`} className="label">{t.name}{req}</label>
@@ -125,7 +125,7 @@ export function ReminderForm({ lang, dark = false }: { lang: Lang; dark?: boolea
       <input type="hidden" name="_subject" value={lang === "fr" ? "Inscription aux rappels fiscaux" : "Tax reminder sign-up"} />
       <input type="hidden" name="type" value="rappel" />
       <input type="hidden" name="langue" value={lang} />
-      <div aria-hidden="true" className="absolute -left-[9999px]"><label>Site web<input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></label></div>
+      <input type="text" name="_gotcha" defaultValue="" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden style={{ display: "none" }} />
       <label htmlFor={`${id}-e`} className={`label ${dark ? "text-white" : ""}`}>{t.email}</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input id={`${id}-e`} name="courriel" type="email" required autoComplete="email" className="field flex-1" />
@@ -171,7 +171,7 @@ export function BookingForm({ lang }: { lang: Lang }) {
       <input type="hidden" name="_subject" value={lang === "fr" ? "Demande de rendez-vous" : "Appointment request"} />
       <input type="hidden" name="langue" value={lang} />
       <input type="hidden" name="type" value="rendez-vous" />
-      <div aria-hidden="true" className="absolute -left-[9999px]"><label>Site web<input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></label></div>
+      <input type="text" name="_gotcha" defaultValue="" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden style={{ display: "none" }} />
 
       <fieldset>
         <legend className="label">{b.typeLegend}{req}</legend>

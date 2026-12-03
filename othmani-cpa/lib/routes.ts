@@ -9,6 +9,7 @@ export const routes = {
   about: { fr: "/a-propos/", en: "/en/about/" },
   contact: { fr: "/contact/", en: "/en/contact/" },
   privacy: { fr: "/confidentialite/", en: "/en/privacy/" },
+  security: { fr: "/securite/", en: "/en/security/" },
   services: { fr: "/services/", en: "/en/services/" },
   certification: { fr: "/certification/", en: "/en/certification/" },
   taxes: { fr: "/impots/", en: "/en/taxes/" },

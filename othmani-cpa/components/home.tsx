@@ -129,15 +129,16 @@ export function Dates({ lang }: { lang: Lang }) {
             </Link>
           }
         />
-        <div className="reveal mt-10"><ProfileDeadlines lang={lang} buildDate={buildDate()} /></div>
-        <div className="reveal on-dark relative mt-10 overflow-hidden rounded-[1.75rem] bg-navy p-7 text-white sm:p-10">
-          <div className="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-sky/35 blur-3xl" aria-hidden="true" />
-          <div className="relative grid gap-6 lg:grid-cols-2 lg:items-center">
-            <div>
-              <h3 className="flex items-center gap-3 text-2xl font-semibold text-white"><Icon name="bell" /> {d.remind}</h3>
-              <p className="mt-2 text-white/85">{d.remindHelp}</p>
+        {/* Version compacte (révision déc. 2026) : échéances et inscription aux rappels côte à côte sur ordinateur */}
+        <div className="mt-8 grid gap-5 lg:grid-cols-[1.65fr_1fr] lg:items-stretch">
+          <div className="reveal"><ProfileDeadlines lang={lang} buildDate={buildDate()} /></div>
+          <div className="reveal on-dark relative overflow-hidden rounded-[1.75rem] bg-navy p-6 text-white sm:p-7" data-delay="2">
+            <div className="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-sky/35 blur-3xl" aria-hidden="true" />
+            <div className="relative">
+              <h3 className="flex items-center gap-3 text-xl font-semibold text-white"><Icon name="bell" /> {d.remind}</h3>
+              <p className="mt-1.5 mb-5 text-white/85">{d.remindHelp}</p>
+              <ReminderForm lang={lang} dark />
             </div>
-            <ReminderForm lang={lang} dark />
           </div>
         </div>
       </div>
@@ -179,7 +180,7 @@ export function ContactDetails({ lang, sub = "h3" }: { lang: Lang; sub?: "h2" | 
   );
 }
 
-export function ContactSection({ lang, headingLevel = 2, hideIntro = false }: { lang: Lang; headingLevel?: 1 | 2; hideIntro?: boolean }) {
+export function ContactSection({ lang, headingLevel = 2, hideIntro = false, intro }: { lang: Lang; headingLevel?: 1 | 2; hideIntro?: boolean; intro?: string }) {
   const t = dict(lang).contact;
   const H = headingLevel === 1 ? "h1" : "h2";
   return (
@@ -188,7 +189,7 @@ export function ContactSection({ lang, headingLevel = 2, hideIntro = false }: { 
         {!hideIntro && <div className="reveal max-w-2xl">
           <p className="eyebrow">{dict(lang).pro.eyebrows.contact}</p>
           <H id="contact-title" className={headingLevel === 1 ? "text-4xl leading-tight font-semibold sm:text-5xl" : "h2"}>{t.h2}</H>
-          <p className="lead mt-4">{t.intro}</p>
+          <p className="lead mt-4">{intro ?? t.intro}</p>
           <Link href={href("booking", lang)} className="btn-primary mt-6">{dict(lang).cta.book} <Icon name="calendar" className="h-5 w-5" /></Link>
         </div>}
         <div className={`${hideIntro ? "" : "mt-12"} grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14`}>
