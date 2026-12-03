@@ -4,7 +4,7 @@
  */
 export const servicesPage = {
   fr: {
-    title: "Services comptables à votre mesure | Othmani CPA",
+    title: "Services comptables : vos finances en ordre | Othmani CPA",
     description: "Tenue de livres, paie, TPS et TVQ, états financiers, certification et services-conseils pour les PME, les OBNL et les travailleurs autonomes.",
     eyebrow: "Services",
     h1: ["Vos finances en ordre,", "votre esprit tranquille."],
@@ -65,7 +65,7 @@ export const servicesPage = {
     heroAlt: "Centre-ville de Montréal au crépuscule",
   },
   en: {
-    title: "Accounting services that fit you | Othmani CPA",
+    title: "Accounting services: your finances in order | Othmani CPA",
     description: "Bookkeeping, payroll, GST and QST, financial statements, assurance and consulting for SMEs, non-profits and the self-employed.",
     eyebrow: "Services",
     h1: ["Your finances in order,", "your mind at ease."],
