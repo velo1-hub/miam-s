@@ -223,11 +223,10 @@ export function WhyUs({ lang }: { lang: Lang }) {
       <div className="container-site relative">
         <p className="eyebrow reveal text-sky">{W.eyebrow}</p>
         <h2 id="why-title" className="reveal max-w-4xl text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl">{W.h2}</h2>
-        <ul className="mt-10 grid grid-cols-3 gap-3 sm:gap-5">
+        <ul className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:gap-5">
           {[
             { v: <CountUp to={site.stats.clients} lang={lang} suffix="+" />, k: fr ? "clients accompagnés" : "clients served" },
             { v: <CountUp to={site.stats.businesses} lang={lang} suffix="+" />, k: fr ? "entreprises" : "businesses" },
-            { v: "FR · EN", k: fr ? "français et anglais" : "English and French" },
           ].map((s, i) => (
             <li key={s.k} className="reveal border-l-2 border-sky pl-3 sm:pl-5" data-delay={String(i + 1)}>
               <span className="block font-display text-[1.7rem] leading-none font-semibold tracking-tight text-white sm:text-6xl">{s.v}</span>
