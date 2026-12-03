@@ -119,7 +119,7 @@ export const pagesText = {
       title: "À propos | Zouhaier Othmani, CPA – Associé",
       description: "Zouhaier Othmani, CPA – Associé et membre de l'Ordre des CPA du Québec, dirige Othmani CPA à Saint-Léonard. Service en français et en anglais.",
       h1: "Un cabinet montréalais, rigoureux et humain",
-      intro: "Othmani CPA accompagne plus de 2 000 clients, dont plus de 400 entreprises, à Montréal et partout au Canada, depuis son bureau de Saint-Léonard.",
+      intro: "Depuis plus de 15 ans, nous servons des clients à Montréal et partout au Canada. Notre plus grande fierté : des clients qui nous font confiance depuis des années et qui nous recommandent à leurs proches.",
       bio: [
         "Derrière Othmani CPA, il y a une conviction simple : chaque client mérite d'être compris, pas seulement servi.",
         "Membre de l'Ordre des CPA du Québec, Zouhaier Othmani cumule 20 années d'expérience en comptabilité, fiscalité et certification. Il a fondé son cabinet pour offrir aux familles, aux travailleurs autonomes et aux entreprises un accompagnement à la fois rigoureux et humain, à Montréal comme partout au Canada.",
@@ -146,7 +146,7 @@ export const pagesText = {
       title: "About | Zouhaier Othmani, CPA – Partner",
       description: "Zouhaier Othmani, CPA – Partner and member of the Ordre des CPA du Québec, leads Othmani CPA in Saint-Léonard. Service in French and English.",
       h1: "A Montreal firm, rigorous and human",
-      intro: "Othmani CPA serves more than 2,000 clients, including more than 400 businesses, in Montreal and across Canada, from its Saint-Léonard office.",
+      intro: "For more than 15 years, we have served clients in Montreal and across Canada. Our greatest pride: clients who have trusted us for years and who recommend us to those close to them.",
       bio: [
         "Behind Othmani CPA is a simple conviction: every client deserves to be understood, not just served.",
         "A member of the Ordre des CPA du Québec, Zouhaier Othmani has 20 years of experience in accounting, taxation and assurance. He founded his firm to offer families, the self-employed and businesses support that is both rigorous and human, in Montreal and across Canada.",
