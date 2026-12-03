@@ -3,11 +3,11 @@ export const pagesText = {
   home: {
     fr: {
       title: "Cabinet CPA à Montréal et Saint-Léonard | Othmani CPA",
-      description: "Othmani CPA, cabinet comptable à Montréal : impôts, TPS/TVQ, états financiers et audit. Plus de 1 000 clients, à Montréal et partout au Canada.",
+      description: "Othmani CPA, cabinet comptable à Montréal : impôts, TPS/TVQ, états financiers et audit. Plus de 2 000 clients, à Montréal et partout au Canada.",
     },
     en: {
       title: "Montreal CPA firm in Saint-Léonard | Othmani CPA",
-      description: "Othmani CPA, Montreal accounting firm: taxes, GST/QST, financial statements and audit. Over 1,000 clients in Montreal and across Canada.",
+      description: "Othmani CPA, Montreal accounting firm: taxes, GST/QST, financial statements and audit. Over 2,000 clients in Montreal and across Canada.",
     },
   },
   individuals: {
@@ -119,7 +119,7 @@ export const pagesText = {
       title: "À propos | Zouhaier Othmani, CPA – Associé",
       description: "Zouhaier Othmani, CPA – Associé et membre de l'Ordre des CPA du Québec, dirige Othmani CPA à Saint-Léonard. Service en français et en anglais.",
       h1: "Un cabinet montréalais, rigoureux et humain",
-      intro: "Othmani CPA accompagne plus de 1 000 clients, dont plus de 300 entreprises, à Montréal et partout au Canada, depuis son bureau de Saint-Léonard.",
+      intro: "Othmani CPA accompagne plus de 2 000 clients, dont plus de 400 entreprises, à Montréal et partout au Canada, depuis son bureau de Saint-Léonard.",
       approachH2: "Nos valeurs",
       approach: [
         ["On écoute d'abord", "Vous nous dites ce qui vous préoccupe, avec vos mots. On part de là."],
@@ -140,7 +140,7 @@ export const pagesText = {
       title: "About | Zouhaier Othmani, CPA – Partner",
       description: "Zouhaier Othmani, CPA – Partner and member of the Ordre des CPA du Québec, leads Othmani CPA in Saint-Léonard. Service in French and English.",
       h1: "A Montreal firm, rigorous and human",
-      intro: "Othmani CPA serves more than 1,000 clients, including more than 300 businesses, in Montreal and across Canada, from its Saint-Léonard office.",
+      intro: "Othmani CPA serves more than 2,000 clients, including more than 400 businesses, in Montreal and across Canada, from its Saint-Léonard office.",
       approachH2: "Our values",
       approach: [
         ["We listen first", "You tell us what's on your mind, in your own words. We start there."],
