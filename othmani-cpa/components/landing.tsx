@@ -43,11 +43,12 @@ export function LandingHero({ lang }: { lang: Lang }) {
           </picture>
         </div>
         {/* Voile marine : lisibilité du texte (contraste AA) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0f1424]/95 from-25% via-[#0f1424]/60 via-50% to-[#0f1424]/5" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0f1424]/45 via-transparent to-[#0f1424]/40" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0f1424]/72 via-[#0f1424]/28 via-55% to-transparent lg:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 hidden bg-gradient-to-l from-[#0f1424]/78 via-[#0f1424]/45 via-50% to-transparent lg:block" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0f1424]/25 via-transparent to-[#0f1424]/35" aria-hidden="true" />
 
-        <div className="container-site relative flex flex-1 items-center pt-28 pb-10 lg:pt-32 lg:pb-14">
-          <div className="max-w-3xl">
+        <div className="container-site relative flex flex-1 items-center lg:justify-end pt-28 pb-10 lg:pt-32 lg:pb-14">
+          <div className="hero-copy max-w-3xl lg:max-w-[40rem]">
             <p className="flex items-center gap-3 text-[0.78rem] font-semibold tracking-[0.16em] text-sky uppercase">
               <span className="h-0.5 w-8 rounded bg-sky" aria-hidden="true" /> {L.eyebrow}
             </p>

@@ -534,3 +534,6 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
   .hdr-link:hover::after, .hdr-link[aria-current="page"]::after { left: .38rem; right: .38rem; }
 }
 @media (min-width: 1280px) and (max-width: 1699px) { .corp .site-header[data-scrolled] .hdr-shell { max-width: 80rem; } }
+
+/* Héros : voile allégé, la lisibilité vient d'une ombre portée sous le texte */
+.hero-copy :is(h1, p) { text-shadow: 0 2px 18px rgba(10, 14, 28, .85), 0 1px 3px rgba(10, 14, 28, .7); }
