@@ -481,7 +481,7 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
 .crumbs-dark nav span[aria-hidden] { color: rgba(255,255,255,.4); }
 
 /* Barre défilante des services : fond blanc plein */
-.corp main .ticker-bar.bg-white { background-color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.corp main .ticker-bar.bg-white { background-color: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* Accueil : quatre familles de services (cartes plus hautes, liste de ce qui est compris) */
 .svc-card-tall { height: 24rem; }

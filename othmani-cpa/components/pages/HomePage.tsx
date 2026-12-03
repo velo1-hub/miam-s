@@ -4,6 +4,7 @@ import { JsonLd } from "../JsonLd";
 import { HomeFaq } from "../homeExtra";
 import { ServicesGrid } from "../ServicesGrid";
 import { Approach, LandingHero, WhyUs } from "../landing";
+import { Ticker } from "../Ticker";
 import { Shell } from "../Shell";
 import { ContactSection, Dates, Portal } from "../home";
 import { SecurityShort } from "../Security";
@@ -20,6 +21,7 @@ export function HomePage({ lang }: { lang: Lang }) {
     <Shell lang={lang} routeKey="home" overlayHeader>
       <JsonLd data={businessSchema(lang)} />
       <LandingHero lang={lang} />
+      <Ticker lang={lang} />
       <ServicesGrid lang={lang} />
       <Approach lang={lang} />
       <WhyUs lang={lang} />
