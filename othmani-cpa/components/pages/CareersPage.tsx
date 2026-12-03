@@ -4,6 +4,7 @@ import { dict } from "@/content/ui";
 import { href } from "@/lib/routes";
 import { site, type Lang } from "@/lib/site";
 import { PageHeader } from "../blocks";
+import { StatsBand } from "../StatsBand";
 import { Icon } from "../Icon";
 import { Shell } from "../Shell";
 
@@ -15,6 +16,7 @@ export function CareersPage({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} routeKey="careers">
       <PageHeader lang={lang} crumbs={[{ name: d.nav.careers, key: "careers" }]} title={t.h1} intro={<p>{t.intro}</p>} />
+      <StatsBand lang={lang} />
       <section className="section" aria-labelledby="careers-why">
         <div className="container-site">
           <h2 id="careers-why" className="h2 reveal">{t.whyH2}</h2>

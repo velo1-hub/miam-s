@@ -7,6 +7,7 @@ import { Icon } from "../Icon";
 import { JsonLd } from "../JsonLd";
 import { Commitments } from "../Commitments";
 import { Shell } from "../Shell";
+import { StatsBand } from "../StatsBand";
 
 export function AboutPage({ lang }: { lang: Lang }) {
   const p = pagesText.about[lang];
@@ -15,6 +16,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
     <Shell lang={lang} routeKey="about">
       <JsonLd data={personSchema(lang)} />
       <PageHeader lang={lang} crumbs={[{ name: t.nav.about, key: "about" }]} title={p.h1} intro={<p>{p.intro}</p>} />
+      <StatsBand lang={lang} />
       <section id="cabinet" className="section" aria-labelledby="about-zo">
         <div className="container-site grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,24rem)] lg:gap-20">
           <div className="reveal">
