@@ -7,8 +7,8 @@ export const servicesPage = {
     title: "Services comptables à votre mesure | Othmani CPA",
     description: "Tenue de livres, paie, TPS et TVQ, états financiers, certification et services-conseils pour les PME, les OBNL et les travailleurs autonomes.",
     eyebrow: "Services",
-    h1: ["Une comptabilité", "à votre mesure."],
-    lead: "Ponctuel, à court, moyen ou long terme : on s'occupe de vos livres, de votre paie, de vos taxes et de vos états financiers.",
+    h1: ["Vos finances en ordre,", "votre esprit tranquille."],
+    lead: "Des livres à jour, des échéances respectées et des conseils clairs : confiez-nous votre comptabilité et concentrez-vous sur la croissance de votre entreprise.",
     book: "Prendre rendez-vous",
     write: "Nous écrire",
     acc: {
@@ -68,8 +68,8 @@ export const servicesPage = {
     title: "Accounting services that fit you | Othmani CPA",
     description: "Bookkeeping, payroll, GST and QST, financial statements, assurance and consulting for SMEs, non-profits and the self-employed.",
     eyebrow: "Services",
-    h1: ["Accounting", "that fits you."],
-    lead: "One-off, short, medium or long term: we handle your books, payroll, sales taxes and financial statements.",
+    h1: ["Your finances in order,", "your mind at ease."],
+    lead: "Up-to-date books, deadlines met and clear advice: entrust us with your accounting and focus on growing your business.",
     book: "Book a meeting",
     write: "Write to us",
     acc: {
