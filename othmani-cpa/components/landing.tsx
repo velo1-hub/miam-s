@@ -20,7 +20,7 @@ import { Icon } from "./Icon";
 /**
  * Image d'arrière-plan du héros : sobre, liée au métier, tons bleutés, sans visage ni chiffre lisible.
  * Image fournie par le client : l'immeuble du 8065, boul. Viau, au coucher du soleil.
- * Pour la remplacer : déposer `hero-bureau-900.webp` et `hero-bureau-1920.webp` dans /public/images.
+ * Pour la remplacer : déposer `hero-cabinet-sm.webp` et `hero-cabinet-lg.webp` dans /public/images.
  * Pour une vidéo (10 à 20 s, sans son, moins de 5 Mo) : renseigner `site.heroVideo` ; l'image reste sur cellulaire.
  */
 
@@ -30,20 +30,20 @@ export function LandingHero({ lang }: { lang: Lang }) {
   const t = dict(lang);
   const L = landing[lang];
   const fr = lang === "fr";
-  preload("/images/hero-bureau-1920.webp", { as: "image", fetchPriority: "high", media: "(min-width: 768px)" });
-  preload("/images/hero-bureau-900.webp", { as: "image", fetchPriority: "high", media: "(max-width: 767px)" });
+  preload("/images/hero-cabinet-lg.webp", { as: "image", fetchPriority: "high", media: "(min-width: 768px)" });
+  preload("/images/hero-cabinet-sm.webp", { as: "image", fetchPriority: "high", media: "(max-width: 767px)" });
   return (
     <section id="hero-track" className="relative bg-navy-950" aria-labelledby="hero-title">
       <div className="on-dark relative flex min-h-[86svh] flex-col overflow-hidden">
         {/* Médias : diaporama animé ; la vidéo vient se poser par-dessus quand elle est configurée */}
         <div id="hero-media" className="kb absolute inset-0">
           <picture>
-            <source media="(max-width: 767px)" srcSet="/images/hero-bureau-900.webp" />
-            <img src="/images/hero-bureau-1920.webp" alt={t.hero.imgAlt} width={1920} height={1080} fetchPriority="high" loading="eager" decoding="async" />
+            <source media="(max-width: 767px)" srcSet="/images/hero-cabinet-sm.webp" />
+            <img src="/images/hero-cabinet-lg.webp" alt={t.hero.imgAlt} width={1672} height={941} fetchPriority="high" loading="eager" decoding="async" />
           </picture>
         </div>
         {/* Voile marine : lisibilité du texte (contraste AA) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0f1424]/82 via-[#0f1424]/40 to-[#0f1424]/5" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0f1424]/95 from-25% via-[#0f1424]/60 via-50% to-[#0f1424]/5" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f1424]/45 via-transparent to-[#0f1424]/40" aria-hidden="true" />
 
         <div className="container-site relative flex flex-1 items-center pt-28 pb-10 lg:pt-32 lg:pb-14">
