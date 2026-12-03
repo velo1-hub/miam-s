@@ -65,7 +65,7 @@ export const site = {
    * Chiffres clés fournis par le cabinet. ⚠️ Règles de publicité de l'Ordre des CPA du Québec :
    * ces chiffres doivent rester exacts et vérifiables. Mettez-les à jour au besoin.
    */
-  stats: { clients: 2000, businesses: 400 },
+  stats: { clients: 2000, businesses: 400, years: 15 },
 };
 
 export type Lang = "fr" | "en";
