@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useState, type ChangeEvent, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { bookingText } from "@/content/sitePages";
 import { dict } from "@/content/ui";
 import { href } from "@/lib/routes";
 import { site, type Lang } from "@/lib/site";
+import { SlotPicker } from "./SlotPicker";
 
 type Status = "idle" | "sending" | "ok" | "error" | "off";
 
@@ -150,24 +151,20 @@ export function BookingForm({ lang }: { lang: Lang }) {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
   const req = <span className="text-[#a3261f]" aria-hidden="true"> *</span>;
-  // Jour souhaité : à partir d'aujourd'hui, du lundi au vendredi (heures du cabinet)
-  const [minDay, setMinDay] = useState<string | undefined>(undefined);
-  useEffect(() => {
-    const d = new Date();
-    setMinDay(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
-  }, []);
-  const checkDay = (e: ChangeEvent<HTMLInputElement>) => {
-    const v = e.currentTarget.value;
-    const wd = v ? new Date(`${v}T12:00:00`).getDay() : 1;
-    e.currentTarget.setCustomValidity(wd === 0 || wd === 6 ? b.weekend : "");
-    if (wd === 0 || wd === 6) e.currentTarget.reportValidity();
+  const [missing, setMissing] = useState(false);
+  // Le jour et l'heure viennent du calendrier (plages de 30 minutes) : les deux sont obligatoires
+  const send = (e: FormEvent<HTMLFormElement>) => {
+    const f = new FormData(e.currentTarget);
+    if (!f.get("jour_souhaite") || !f.get("heure_souhaitee")) { e.preventDefault(); setMissing(true); document.getElementById(`${id}-cal`)?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    setMissing(false);
+    submit(e, setStatus, "/api/lead/");
   };
   const pill = "flex min-h-12 flex-1 cursor-pointer items-center gap-2 rounded-xl border border-[#8a8ea3] px-3 text-sm has-[:checked]:border-navy has-[:checked]:bg-sky-50";
   if (status === "ok") {
     return <p role="status" className="rounded-2xl bg-sky-50 px-5 py-6 text-lg leading-relaxed text-navy">{b.ok}</p>;
   }
   return (
-    <form action={site.formEndpoint || undefined} method="post" onSubmit={(e) => submit(e, setStatus, "/api/lead/")} className="space-y-6">
+    <form action={site.formEndpoint || undefined} method="post" onSubmit={send} className="space-y-6">
       <input type="hidden" name="_subject" value={lang === "fr" ? "Demande de rendez-vous" : "Appointment request"} />
       <input type="hidden" name="langue" value={lang} />
       <input type="hidden" name="type" value="rendez-vous" />
@@ -219,19 +216,11 @@ export function BookingForm({ lang }: { lang: Lang }) {
         </div>
       </fieldset>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor={`${id}-d`} className="label">{b.day}</label>
-          <input id={`${id}-d`} name="jour_souhaite" type="date" min={minDay} onChange={checkDay} aria-describedby={`${id}-wn`} className="field" />
-        </div>
-        <div>
-          <label htmlFor={`${id}-t`} className="label">{b.part}</label>
-          <select id={`${id}-t`} name="moment_souhaite" defaultValue="" className="field">
-            {b.parts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
-        </div>
-        <p id={`${id}-wn`} className="text-sm text-muted sm:col-span-2">{b.wishNote}</p>
-      </div>
+      <fieldset id={`${id}-cal`}>
+        <legend className="label">{b.day}{req}</legend>
+        <SlotPicker lang={lang} invalid={missing} />
+        <p className="mt-2 text-sm text-muted">{b.wishNote}</p>
+      </fieldset>
 
       <div className="grid gap-5 sm:grid-cols-3">
         <div>

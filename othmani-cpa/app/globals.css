@@ -537,3 +537,16 @@ html:not(:has(#mobile-menu[open])) .site-header[data-dark-top]:not([data-scrolle
 
 /* Héros : voile allégé, la lisibilité vient d'une ombre portée sous le texte */
 .hero-copy :is(h1, p) { text-shadow: 0 2px 18px rgba(10, 14, 28, .85), 0 1px 3px rgba(10, 14, 28, .7); }
+
+/* Calendrier de rendez-vous (plages de 30 minutes) */
+.slot-box { border: 1px solid #c9cde0; border-radius: 1.4rem; padding: 1.25rem; background: rgba(255, 255, 255, .7); }
+.slot-box-err { border-color: #a3261f; }
+.slot-nav { height: 2.5rem; width: 2.5rem; border-radius: 999px; border: 1px solid #c9cde0; font-size: 1.4rem; line-height: 1; color: #2a2a5c; }
+.slot-nav:disabled { opacity: .3; cursor: not-allowed; }
+.slot-day { aspect-ratio: 1; min-height: 2.5rem; border-radius: .9rem; font-weight: 600; color: #2a2a5c; background: #eef8fc; transition: background .15s, transform .15s; }
+.slot-day:hover:not(:disabled) { background: #cfeef8; transform: translateY(-1px); }
+.slot-day:disabled { background: transparent; color: #a9adc0; font-weight: 400; cursor: not-allowed; }
+.slot-time { min-height: 2.75rem; border-radius: .9rem; border: 1px solid #8a8ea3; font-size: .92rem; font-weight: 600; color: #2a2a5c; background: #fff; transition: background .15s, border-color .15s; }
+.slot-time:hover { border-color: #2a2a5c; background: #eef8fc; }
+:is(.slot-day, .slot-time)[aria-pressed="true"] { background: #2a2a5c; border-color: #2a2a5c; color: #fff; }
+:is(.slot-day, .slot-time, .slot-nav):focus-visible { outline: 3px solid #56bfdc; outline-offset: 2px; }

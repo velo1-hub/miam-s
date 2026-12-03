@@ -9,6 +9,12 @@ function wish(b: Record<string, string>) {
   // Un jour passé (à un jour près, selon le fuseau) ou impossible n'est pas retenu
   const t = Date.parse(`${day}T12:00:00Z`);
   if (Number.isNaN(t) || t < Date.now() - 36 * 3600_000) return "";
+  // Plage de 30 minutes entre 9 h et 16 h 30, un jour de semaine ; sinon on retombe sur l'ancien « moment de la journée »
+  const wd = new Date(t).getUTCDay();
+  const m = /^(\d{2}):(00|30)$/.exec(b.heure_souhaitee ?? "");
+  if (m && Number(m[1]) >= 9 && Number(m[1]) <= 16 && wd !== 0 && wd !== 6) {
+    return `\n\n[Rendez-vous demandé : ${day} à ${Number(m[1])} h${m[2] === "30" ? " 30" : ""} (30 minutes, heure de Montréal). À confirmer par le cabinet.]`;
+  }
   const part = b.moment_souhaite === "matin" ? "le matin" : b.moment_souhaite === "apres-midi" ? "l'après-midi" : "peu importe le moment";
   return `\n\n[Rendez-vous souhaité : ${day}, ${part}. À confirmer par le cabinet.]`;
 }
