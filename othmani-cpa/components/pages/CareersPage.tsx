@@ -15,7 +15,7 @@ export function CareersPage({ lang }: { lang: Lang }) {
   const icons = ["layers", "user", "laptop", "globe"];
   return (
     <Shell lang={lang} routeKey="careers">
-      <PageHeader lang={lang} crumbs={[{ name: d.nav.careers, key: "careers" }]} title={t.h1} intro={<p>{t.intro}</p>} />
+      <PageHeader lang={lang} crumbs={[{ name: d.nav.careers, key: "careers" }]} eyebrow={d.nav.careers} title={t.h1} intro={<p>{t.intro}</p>} />
       <StatsBand lang={lang} />
       <section className="section" aria-labelledby="careers-why">
         <div className="container-site">

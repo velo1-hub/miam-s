@@ -50,8 +50,8 @@ export const careersText = {
   fr: {
     title: "Carrières | Othmani CPA, cabinet à Saint-Léonard",
     description: "Envie de travailler dans un cabinet de CPA en croissance, à Saint-Léonard ? Envoyez-nous votre candidature.",
-    h1: "Carrières",
-    intro: "Othmani CPA accompagne plus de 2 000 clients, dont plus de 400 entreprises. Ici, on connaît chaque dossier et on apprend au contact direct de l'associé.",
+    h1: "Apprenez, progressez, bâtissez votre carrière de CPA.",
+    intro: "Étudiants, stagiaires ou jeunes professionnels : ici, chaque dossier est une occasion d'apprendre. Vous bénéficiez d'un encadrement personnalisé, d'une formation continue et d'outils modernes, et vous acquérez l'expérience pratique dont vous avez besoin pour avancer vers le titre de CPA, dans un cabinet à taille humaine où votre progression compte vraiment.",
     whyH2: "Travailler avec nous",
     why: [
       { t: "Des dossiers variés", d: "Particuliers, travailleurs autonomes, PME et groupes de sociétés : impôts, tenue de livres et missions de certification." },
@@ -68,8 +68,8 @@ export const careersText = {
   en: {
     title: "Careers | Othmani CPA, firm in Saint-Léonard",
     description: "Want to work in a growing CPA firm in Saint-Léonard? Send us your application.",
-    h1: "Careers",
-    intro: "Othmani CPA serves more than 2,000 clients, including more than 400 businesses. Here, we know every file and you learn working directly with the partner.",
+    h1: "Learn, grow, build your CPA career.",
+    intro: "Students, interns or young professionals: here, every file is a chance to learn. You get personalized supervision, ongoing training and modern tools, and you gain the practical experience you need to move toward the CPA designation, in a human-scale firm where your progress truly matters.",
     whyH2: "Working with us",
     why: [
       { t: "Varied files", d: "Individuals, self-employed workers, SMEs and groups of companies: taxes, bookkeeping and assurance engagements." },
