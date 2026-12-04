@@ -28,7 +28,7 @@ footer{margin-top:22px;border-top:1px solid #d5d9e8;padding-top:8px;color:#555b7
 
 <p>Le nouveau site d'Othmani CPA est terminé et hébergé chez Vercel. Il est consultable à l'adresse <strong>https://othmani-cpa.vercel.app</strong>. Ce document décrit les étapes à réaliser pour le mettre en service sur <code>othmanicpa.com</code>, par ordre de priorité.</p>
 
-<div class="box info"><strong>En résumé.</strong> L'étape 1 suffit à mettre le site en ligne. Les étapes 2 et 4 activent ensuite le portail client, les rappels et le paiement. L'étape 3 est donnée pour information.</div>
+<div class="box info"><strong>En résumé.</strong> L'étape 1 suffit à mettre le site en ligne. L'étape 2 active ensuite l'envoi des courriels du site et la connexion au portail client.</div>
 
 <section>
 <h2><span>1</span>Bascule DNS du site (prioritaire)</h2>
@@ -71,7 +71,7 @@ footer{margin-top:22px;border-top:1px solid #d5d9e8;padding-top:8px;color:#555b7
 
 <section>
 <h2><span>2</span>Envoi des courriels du site</h2>
-<p>Le site envoie trois types de courriels au nom du cabinet : accusés de réception des demandes, rappels d'échéances et liens de connexion au portail client. Il lui faut un accès d'envoi sur la messagerie du cabinet.</p>
+<p>Le site envoie trois types de courriels au nom du cabinet : accusés de réception des demandes, rappels d'échéances fiscales et liens de connexion au portail client. Il lui faut un accès d'envoi sur la messagerie du cabinet.</p>
 <h3>À fournir</h3>
 <ul>
 <li>Une adresse d'expédition réservée à cet usage, par exemple <code>noreply@othmanicpa.com</code>.</li>
@@ -82,22 +82,11 @@ footer{margin-top:22px;border-top:1px solid #d5d9e8;padding-top:8px;color:#555b7
 </section>
 
 <section>
-<h2><span>3</span>Prise de rendez-vous (pour information)</h2>
-<p>Le cabinet n'utilisait pas de calendrier en ligne jusqu'ici. La prise de rendez-vous est gérée entièrement par le nouveau site : le client choisit un jour et une plage de 30 minutes (du lundi au vendredi, de 9 h à 16 h 30), et la demande arrive dans le tableau de bord du cabinet, qui la confirme. Aucune action n'est requise.</p>
-</section>
-
-<section>
-<h2><span>4</span>Paiement en ligne</h2>
-<p>Pour activer le paiement des factures par carte dans le portail, le cabinet doit ouvrir un compte Stripe à son nom (NEQ et coordonnées bancaires du cabinet requis). Veloria Labs s'occupe du branchement une fois le compte créé.</p>
-</section>
-
-<section>
 <h2><span>✓</span>Ce qui est attendu</h2>
 <table><tr><th style="width:6%">#</th><th>Élément</th><th style="width:30%">Responsable</th></tr>
 <tr><td>1</td><td>Date de la bascule DNS, puis modification des deux enregistrements</td><td>Responsable technique du cabinet</td></tr>
 <tr><td>2</td><td>Adresse d'expédition et paramètres SMTP</td><td>Responsable technique du cabinet</td></tr>
-<tr><td>3</td><td>Ouverture du compte Stripe</td><td>Cabinet (Othmani CPA)</td></tr>
-<tr><td>4</td><td>Branchement des courriels et du paiement, vérification finale</td><td>Veloria Labs</td></tr></table>
+<tr><td>3</td><td>Branchement des courriels et vérification finale</td><td>Veloria Labs</td></tr></table>
 </section>
 
 <footer>Veloria Labs Inc. · Wael · 819 384-0135 · hello@velorialabs.ca · Disponible pour un appel afin de faire la bascule ensemble.</footer>
