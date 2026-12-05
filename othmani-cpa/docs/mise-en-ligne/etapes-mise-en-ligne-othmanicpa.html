@@ -1,0 +1,93 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Othmani CPA – Étapes de mise en ligne</title>
+<style>
+@page{size:Letter;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}body{font-family:Helvetica,Arial,sans-serif;color:#1c1f33;font-size:10.5pt;line-height:1.5;margin:0}
+header{border-bottom:3px solid #56bfdc;padding-bottom:10px;margin-bottom:16px}
+.brand{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:#56bfdc;font-weight:700}
+h1{font-size:20pt;color:#2a2a5c;margin:4px 0 2px}
+.sub{color:#555b78;font-size:10pt}
+h2{font-size:13pt;color:#2a2a5c;margin:20px 0 6px;break-after:avoid}
+h2 span{display:inline-block;background:#2a2a5c;color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:10pt;margin-right:8px}
+h3{font-size:10.5pt;color:#2a2a5c;margin:12px 0 4px;break-after:avoid}
+table{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:9.5pt;break-inside:avoid}
+th{background:#2a2a5c;color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+td{border:1px solid #d5d9e8;padding:6px 8px;vertical-align:top}
+code{font-family:Menlo,Consolas,monospace;font-size:9pt;background:#eef8fc;padding:1px 4px;border-radius:3px;color:#2a2a5c}
+ul,ol{margin:4px 0 8px;padding-left:20px}li{margin:2px 0}
+.box{border-radius:8px;padding:10px 12px;margin:8px 0;break-inside:avoid}
+.warn{background:#fff4e5;border-left:4px solid #d98a00}.info{background:#eef8fc;border-left:4px solid #56bfdc}
+.new{font-weight:700;color:#2a2a5c}
+section{break-inside:auto}
+footer{margin-top:22px;border-top:1px solid #d5d9e8;padding-top:8px;color:#555b78;font-size:9pt}
+</style></head><body>
+<header>
+<div class="brand">Veloria Labs · Document technique</div>
+<h1>Othmani CPA – Étapes de mise en ligne</h1>
+<div class="sub">Nouveau site web et système de gestion · domaine <code>othmanicpa.com</code> · 4 décembre 2026</div>
+</header>
+
+<p>Le nouveau site d'Othmani CPA est terminé et hébergé chez Vercel. Il est consultable à l'adresse <strong>https://othmani-cpa.vercel.app</strong>. Ce document décrit les étapes à réaliser pour le mettre en service sur <code>othmanicpa.com</code>, par ordre de priorité.</p>
+
+<div class="box info"><strong>En résumé.</strong> L'étape 1 suffit à mettre le site en ligne. L'étape 2 active ensuite l'envoi des courriels du site et la connexion au portail client.</div>
+
+<section>
+<h2><span>1</span>Bascule DNS du site (prioritaire)</h2>
+<h3>État actuel du domaine</h3>
+<table><tr><th style="width:38%">Élément</th><th>Valeur</th></tr>
+<tr><td>Serveurs de noms</td><td><code>ns19.worldnic.com</code>, <code>ns20.worldnic.com</code> (Network Solutions)</td></tr>
+<tr><td>A de <code>othmanicpa.com</code></td><td><code>173.209.32.99</code> (hébergeur actuel)</td></tr>
+<tr><td>A de <code>www.othmanicpa.com</code></td><td><code>173.209.32.99</code> (hébergeur actuel)</td></tr></table>
+<p>Les serveurs de noms ne changent pas. Les deux domaines sont déjà ajoutés et vérifiés dans le projet Vercel : aucun enregistrement de vérification n'est requis.</p>
+
+<h3>Marche à suivre</h3>
+<ol>
+<li>Se connecter au compte Network Solutions du cabinet et ouvrir la zone DNS de <code>othmanicpa.com</code>.</li>
+<li>Faire un export ou une capture d'écran de la zone complète, pour pouvoir revenir en arrière.</li>
+<li>Modifier l'enregistrement A de <code>@</code> (voir le tableau).</li>
+<li>Supprimer l'enregistrement A de <code>www</code>, puis créer le CNAME de <code>www</code>.</li>
+<li>S'il existe un enregistrement AAAA sur <code>@</code> ou <code>www</code>, le supprimer.</li>
+<li>Enregistrer, puis attendre la propagation (de quelques minutes à quelques heures).</li>
+</ol>
+
+<h3>Enregistrements à modifier</h3>
+<table><tr><th>Type</th><th>Hôte</th><th>Valeur actuelle</th><th>Nouvelle valeur</th><th>TTL</th></tr>
+<tr><td>A</td><td><code>@</code></td><td><code>173.209.32.99</code></td><td class="new"><code>216.198.79.1</code></td><td>3600</td></tr>
+<tr><td>CNAME</td><td><code>www</code></td><td>A vers <code>173.209.32.99</code></td><td class="new"><code>e160161b3c8b7d95.vercel-dns-017.com</code></td><td>3600</td></tr></table>
+<ul>
+<li><strong>Redondance (facultatif) :</strong> ajouter un second A sur <code>@</code> vers <code>64.29.17.1</code>.</li>
+<li><strong>Valeurs de rechange :</strong> si l'interface refuse ces valeurs, <code>76.76.21.21</code> (A) et <code>cname.vercel-dns.com</code> (CNAME) sont aussi acceptées par Vercel.</li>
+</ul>
+
+<div class="box warn"><strong>À ne pas modifier.</strong> Les enregistrements MX, les TXT existants (SPF, DKIM, DMARC) et les sous-domaines de messagerie (<code>mail</code>, <code>autodiscover</code>, <code>webmail</code>, etc.). Les courriels <code>@othmanicpa.com</code> doivent continuer de fonctionner comme aujourd'hui.</div>
+
+<h3>Après le changement</h3>
+<ul>
+<li>Le certificat HTTPS est émis automatiquement par Vercel.</li>
+<li><code>www.othmanicpa.com</code> redirige vers <code>othmanicpa.com</code>.</li>
+<li>Vérification : ouvrir <code>https://othmanicpa.com</code> et confirmer que le nouveau site s'affiche.</li>
+<li>Retour en arrière : remettre <code>173.209.32.99</code> sur <code>@</code> et <code>www</code>.</li>
+</ul>
+</section>
+
+<section>
+<h2><span>2</span>Envoi des courriels du site</h2>
+<p>Le site envoie trois types de courriels au nom du cabinet : accusés de réception des demandes, rappels d'échéances fiscales et liens de connexion au portail client. Il lui faut un accès d'envoi sur la messagerie du cabinet.</p>
+<h3>À fournir</h3>
+<ul>
+<li>Une adresse d'expédition réservée à cet usage, par exemple <code>noreply@othmanicpa.com</code>.</li>
+<li>Les paramètres SMTP correspondants : serveur, port, type de chiffrement et identifiant.</li>
+</ul>
+<div class="box warn"><strong>Mot de passe.</strong> Ne pas l'envoyer par courriel. Il sera saisi directement dans l'outil sécurisé, lors d'un appel.</div>
+<p>Tant que cette étape n'est pas faite, le site reçoit les demandes mais n'envoie aucun courriel, et les clients ne peuvent pas se connecter au portail.</p>
+</section>
+
+<section>
+<h2><span>✓</span>Ce qui est attendu</h2>
+<table><tr><th style="width:6%">#</th><th>Élément</th><th style="width:30%">Responsable</th></tr>
+<tr><td>1</td><td>Date de la bascule DNS, puis modification des deux enregistrements</td><td>Responsable technique du cabinet</td></tr>
+<tr><td>2</td><td>Adresse d'expédition et paramètres SMTP</td><td>Responsable technique du cabinet</td></tr>
+<tr><td>3</td><td>Branchement des courriels et vérification finale</td><td>Veloria Labs</td></tr></table>
+</section>
+
+<footer>Veloria Labs Inc. · Wael · 819 384-0135 · hello@velorialabs.ca · Disponible pour un appel afin de faire la bascule ensemble.</footer>
+</body></html>

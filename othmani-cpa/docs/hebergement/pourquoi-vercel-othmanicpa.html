@@ -1,0 +1,144 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Othmani CPA – Pourquoi héberger le site sur Vercel</title>
+<style>
+@page{size:Letter;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}body{font-family:Helvetica,Arial,sans-serif;color:#1c1f33;font-size:10.5pt;line-height:1.5;margin:0}
+header{border-bottom:3px solid #56bfdc;padding-bottom:10px;margin-bottom:14px}
+.brand{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:#56bfdc;font-weight:700}
+h1{font-size:21pt;color:#2a2a5c;margin:4px 0 2px;line-height:1.2}
+.sub{color:#555b78;font-size:10pt}
+h2{font-size:14pt;color:#2a2a5c;margin:22px 0 6px;break-after:avoid;border-left:5px solid #56bfdc;padding-left:10px}
+h3{font-size:11pt;color:#2a2a5c;margin:13px 0 4px;break-after:avoid}
+p{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:7px 0 9px;font-size:9.3pt;break-inside:avoid}
+th{background:#2a2a5c;color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+td{border:1px solid #d5d9e8;padding:6px 8px;vertical-align:top}
+tr:nth-child(odd) td{background:#f7f9fd}
+code{font-family:Menlo,Consolas,monospace;font-size:9pt;background:#eef8fc;padding:1px 4px;border-radius:3px;color:#2a2a5c}
+ul{margin:4px 0 8px;padding-left:20px}li{margin:3px 0}
+.box{border-radius:8px;padding:10px 12px;margin:9px 0;break-inside:avoid}
+.warn{background:#fff4e5;border-left:4px solid #d98a00}.info{background:#eef8fc;border-left:4px solid #56bfdc}.ok{background:#eaf7ef;border-left:4px solid #2f9e5b}
+.pb{break-before:page}
+.small{font-size:8.8pt;color:#555b78}
+footer{margin-top:20px;border-top:1px solid #d5d9e8;padding-top:8px;color:#555b78;font-size:9pt}
+</style></head><body>
+<header>
+<div class="brand">Veloria Labs · Note de recommandation</div>
+<h1>Pourquoi héberger le site d'Othmani CPA sur Vercel plutôt que chez WHC (Web Hosting Canada)</h1>
+<div class="sub">Intelligence artificielle · sécurité · portée mondiale · Loi 25 — 4 décembre 2026</div>
+</header>
+
+<div class="box info"><strong>La recommandation en trois phrases.</strong> Le nouveau site n'est pas un site WordPress : c'est une application web (Next.js) avec un portail client, un tableau de bord et une assistante en ligne, qui a besoin d'un hébergement conçu pour ce type d'application. Vercel fournit cela, avec le chiffrement, la protection contre les attaques et un réseau mondial inclus, sans serveur à entretenir. WHC reste en place pour ce qu'il fait bien, notamment les courriels du cabinet.</div>
+
+<h2>1. Ce qui change, et ce qui ne change pas</h2>
+<table><tr><th style="width:34%">Élément</th><th style="width:33%">Aujourd'hui</th><th>Après la mise en ligne</th></tr>
+<tr><td>Nom de domaine <code>othmanicpa.com</code></td><td>Network Solutions (serveurs de noms)</td><td>Inchangé</td></tr>
+<tr><td>Courriels <code>@othmanicpa.com</code></td><td>WHC</td><td>Inchangés</td></tr>
+<tr><td>Site web public</td><td>WordPress chez WHC</td><td>Application Next.js sur Vercel</td></tr>
+<tr><td>Données des clients (demandes, dossiers, documents)</td><td>—</td><td>Base de données au Canada (région <code>ca-central-1</code>)</td></tr></table>
+<p>Seuls deux enregistrements DNS changent. On ne « quitte » donc pas WHC : on lui retire uniquement l'affichage du site.</p>
+
+<h2>2. La raison technique de fond</h2>
+<p>WHC est un hébergeur canadien sérieux, et son hébergement web est fait d'abord pour des sites PHP comme WordPress : des fichiers sur un serveur partagé avec d'autres clients, administré par cPanel. Le nouveau site fonctionne autrement. Il comprend :</p>
+<ul>
+<li>des pages préparées d'avance et servies depuis un réseau de diffusion (52 pages, en français et en anglais) ;</li>
+<li>des <strong>fonctions serveur</strong> qui traitent les formulaires, les demandes de rendez-vous, le portail client et l'assistante Clara ;</li>
+<li>une mise à jour automatique à chaque modification, avec retour en arrière possible.</li>
+</ul>
+<p>WHC permet de déployer une application Node.js par cPanel. Ce serait donc possible, mais dans de moins bonnes conditions : un seul serveur, sans réseau mondial de diffusion, sans mise à l'échelle automatique, et avec un déploiement et une surveillance à faire à la main. Next.js est développé par Vercel ; certaines de ses fonctions (cache des pages, optimisation des images, fonctions à la demande) y marchent sans réglage et devraient être recréées ou abandonnées ailleurs. L'autre voie, un serveur privé chez WHC, nous obligerait à l'administrer nous-mêmes. C'est faisable, mais c'est un coût et un risque permanents pour un résultat inférieur.</p>
+
+<h2>3. Comparaison point par point</h2>
+<table><tr><th style="width:24%">Critère</th><th style="width:38%">Vercel</th><th>WHC (hébergement web)</th></tr>
+<tr><td>Compatibilité avec le site</td><td>Plateforme conçue pour Next.js ; aucune adaptation</td><td>Conçu d'abord pour PHP/WordPress ; Node.js possible par cPanel, à configurer à la main</td></tr>
+<tr><td>Certificat HTTPS</td><td>Émis et renouvelé automatiquement ; HTTP redirigé d'office vers HTTPS</td><td>Certificat SSL inclus par défaut</td></tr>
+<tr><td>Attaques par déni de service</td><td>Atténuation automatique incluse sur tous les forfaits</td><td>Protection annoncée par WHC ; étendue selon le forfait</td></tr>
+<tr><td>Montée en charge</td><td>Automatique (période des impôts, pic de visites)</td><td>Ressources fixes, partagées avec d'autres sites</td></tr>
+<tr><td>Vitesse hors du Québec</td><td>Pages servies depuis le point le plus proche du visiteur</td><td>Serveurs au Canada seulement</td></tr>
+<tr><td>Mises à jour du site</td><td>Automatiques, chaque version conservée, retour en arrière immédiat</td><td>Déploiement manuel par cPanel</td></tr>
+<tr><td>Entretien du serveur</td><td>Aucun : pas de serveur à mettre à jour</td><td>Serveur géré par WHC ; l'application Node.js reste à surveiller par nous</td></tr>
+<tr><td>Fonctions d'IA</td><td>Fonctions serveur jusqu'à 60 s, clés secrètes chiffrées</td><td>Possible, mais limites de ressources d'un serveur partagé et secrets à gérer à la main</td></tr>
+<tr><td>Lieu d'exécution</td><td>Au choix, dont Montréal (<code>yul1</code>)</td><td>Canada, par défaut</td></tr>
+<tr><td>Courriels</td><td>Non offert (ce n'est pas son rôle)</td><td>Inclus : c'est pourquoi on le conserve</td></tr></table>
+
+<h2>4. Intelligence artificielle</h2>
+<p>Le système comprend trois fonctions d'IA. Toutes s'exécutent côté serveur, jamais dans le navigateur du visiteur.</p>
+<table><tr><th style="width:26%">Fonction</th><th style="width:40%">Ce qu'elle fait</th><th>État</th></tr>
+<tr><td>Clara, assistante du site</td><td>Répond aux questions des visiteurs et les dirige vers le cabinet. Elle ne propose ni ne confirme jamais de date de rendez-vous.</td><td>Version locale active (recherche dans les pages, sans IA externe). La version « agent » est prête mais éteinte tant qu'une clé n'est pas configurée.</td></tr>
+<tr><td>Assistant du tableau de bord</td><td>Aide le personnel à retrouver et résumer l'information des dossiers.</td><td>Réservé au personnel connecté.</td></tr>
+<tr><td>Lecture des reçus</td><td>Extrait les montants et les dates des documents déposés.</td><td>Réservée aux dossiers autorisés.</td></tr></table>
+
+<h3>Pourquoi Vercel est nécessaire pour l'IA</h3>
+<ul>
+<li><strong>Temps d'exécution.</strong> Une réponse d'IA peut prendre plusieurs dizaines de secondes. Nos fonctions sont réglées à 60 secondes ; sur un serveur partagé, les limites de ressources rendent ce type de traitement moins fiable.</li>
+<li><strong>Clés secrètes.</strong> La clé du fournisseur d'IA est stockée chiffrée dans les variables d'environnement de Vercel. Elle n'apparaît ni dans le code, ni dans le navigateur.</li>
+<li><strong>Mise à l'échelle.</strong> Chaque conversation tourne dans sa propre fonction ; dix visiteurs simultanés ne ralentissent pas le site.</li>
+</ul>
+
+<h3>Les protections déjà en place dans notre code</h3>
+<ul>
+<li>Limite de fréquence par adresse IP pour empêcher l'abus et maîtriser les coûts.</li>
+<li>Réponses de Clara signées : un visiteur ne peut pas lui faire « dire » ce qu'elle n'a pas dit.</li>
+<li>Refus des requêtes venant d'un autre site.</li>
+<li>Interrupteur : l'IA externe reste éteinte tant que le cabinet ne l'active pas.</li>
+</ul>
+
+<div class="box warn"><strong>Point d'attention.</strong> Quand la version « agent » de Clara est activée, le texte des conversations est envoyé au fournisseur du modèle d'IA (Anthropic), dont les serveurs sont hors du Québec. C'est une communication de renseignements à l'extérieur de la province : voir la section 6. Tant qu'elle est éteinte, rien ne sort.</div>
+
+<h2>5. Sécurité</h2>
+<h3>Ce que Vercel apporte</h3>
+<ul>
+<li><strong>Chiffrement.</strong> Tout le trafic passe en HTTPS ; les requêtes HTTP sont redirigées automatiquement, et ce comportement ne peut pas être désactivé.</li>
+<li><strong>Protection contre les attaques.</strong> Atténuation automatique des attaques par déni de service sur tous les forfaits, sans frais pour le trafic bloqué, et pare-feu applicatif avec règles personnalisées.</li>
+<li><strong>Certifications.</strong> Vercel déclare une attestation SOC 2 Type 2, la certification ISO 27001:2022 et la conformité PCI DSS. Les rapports sont consultables dans son centre de confiance.</li>
+<li><strong>Isolation.</strong> Pas de serveur partagé avec d'autres sites, pas de PHP, pas d'extensions ni de thèmes tiers : la principale source de piratage des sites WordPress disparaît.</li>
+<li><strong>Versions immuables.</strong> Chaque mise en ligne est une copie figée. En cas de problème, on revient à la version précédente en quelques secondes.</li>
+</ul>
+<h3>Ce que nous avons ajouté dans le site</h3>
+<ul>
+<li>En-têtes de sécurité : HSTS, politique de sécurité du contenu (CSP), interdiction d'affichage dans un cadre.</li>
+<li>Pages privées (gestion, espace client, API) exclues du cache.</li>
+<li>Base de données avec règles d'accès ligne par ligne : chaque client ne voit que son dossier.</li>
+<li>Formulaires protégés : piège à robots, limite de fréquence, consentement obligatoire.</li>
+<li>Bandeau de témoins conforme à la Loi 25 : rien n'est activé sans accord.</li>
+</ul>
+<div class="box info"><strong>Partage des responsabilités.</strong> Vercel sécurise l'infrastructure. La sécurité des données elles-mêmes dépend de notre code et de la base de données, hébergée séparément au Canada. Les certifications de Vercel ne remplacent pas les obligations du cabinet.</div>
+
+<h2>6. Portée mondiale et lieu des données (Loi 25)</h2>
+<h3>Un réseau mondial</h3>
+<p>Vercel sert les pages depuis un réseau de points de présence répartis dans le monde, et exécute les fonctions dans une vingtaine de régions au choix. Un client du cabinet à Vancouver, en Europe ou au Maghreb reçoit les pages depuis le point le plus proche de lui, et non depuis un seul centre de données.</p>
+
+<h3>Où se trouvent les données, concrètement</h3>
+<table><tr><th style="width:32%">Élément</th><th style="width:30%">Lieu actuel</th><th>Commentaire</th></tr>
+<tr><td>Base de données (demandes, dossiers, documents)</td><td>Canada, <code>ca-central-1</code></td><td>Vérifié dans la configuration du projet.</td></tr>
+<tr><td>Fonctions serveur du site</td><td>États-Unis, <code>iad1</code> (Washington)</td><td>Réglage par défaut. <strong>À déplacer à Montréal (<code>yul1</code>)</strong> : voir ci-dessous.</td></tr>
+<tr><td>Pages publiques en cache</td><td>Réseau mondial</td><td>Contenu public seulement, sans renseignement personnel.</td></tr>
+<tr><td>IA « agent » (si activée)</td><td>Hors Québec</td><td>Éteinte par défaut.</td></tr></table>
+
+<div class="box warn"><strong>Ce qu'il faut corriger avant la mise en service.</strong> Aujourd'hui, les formulaires transitent par une fonction exécutée aux États-Unis avant d'être enregistrés au Canada. Vercel offre une région à Montréal (<code>yul1</code>), prévue pour les exigences de résidence des données au Canada. Nous recommandons d'y déplacer les fonctions du site : c'est un réglage d'une ligne, que Veloria Labs peut faire avant la bascule.</div>
+
+<h3>Ce que dit la Loi 25</h3>
+<p>La Loi 25 n'interdit pas de communiquer des renseignements personnels hors du Québec. Elle exige de réaliser d'abord une <strong>évaluation des facteurs relatifs à la vie privée (EFVP)</strong> et de s'assurer, notamment par contrat, que les renseignements seront protégés adéquatement (article 17 de la Loi sur la protection des renseignements personnels dans le secteur privé).</p>
+<p>En déplaçant les fonctions à Montréal et en gardant la base de données au Canada, le traitement courant reste au pays. L'EFVP reste à faire par le cabinet pour les fournisseurs américains (Vercel, et le fournisseur d'IA si Clara « agent » est activée). Ce document ne constitue pas un avis juridique.</p>
+
+<h2>7. Limites et points à connaître</h2>
+<ul>
+<li><strong>Fournisseur américain.</strong> Vercel est une entreprise des États-Unis, même si l'exécution se fait à Montréal. WHC, entreprise canadienne avec des serveurs au Canada, offre une juridiction entièrement canadienne ; c'est son principal avantage.</li>
+<li><strong>Forfait payant.</strong> L'usage commercial exige un forfait payant chez Vercel. Ce coût mensuel s'ajoute au forfait WHC, conservé pour les courriels.</li>
+<li><strong>Facturation à l'usage.</strong> Au-delà des quotas inclus, le trafic et les fonctions sont facturés selon la consommation. Pour un cabinet de cette taille le risque est faible, mais des plafonds de dépense doivent être réglés.</li>
+<li><strong>Dépendance.</strong> Le site est écrit avec un outil libre (Next.js) et peut être déplacé ailleurs, au prix d'un travail de migration.</li>
+<li><strong>Courriels.</strong> Vercel n'héberge pas de boîtes courriel. Elles restent chez WHC.</li>
+</ul>
+
+<h2>8. Recommandation</h2>
+<div class="box ok">
+<strong>Héberger le site sur Vercel, garder le domaine et les courriels où ils sont.</strong>
+<ul>
+<li>Avant la bascule : déplacer les fonctions à Montréal (<code>yul1</code>) et régler un plafond de dépense.</li>
+<li>À la bascule : modifier les deux enregistrements DNS, sans toucher à la messagerie.</li>
+<li>Du côté du cabinet : réaliser l'EFVP pour les fournisseurs hors Québec, et décider si la version « agent » de Clara doit être activée.</li>
+</ul></div>
+
+<h2>Sources</h2>
+<p class="small">Documentation Vercel : régions et réseau mondial (vercel.com/docs/regions) · annonce de la région de Montréal yul1 (vercel.com/changelog/introducing-the-montreal-canada-vercel-region-yul1) · mesures de sécurité et de conformité (vercel.com/docs/security/compliance) · pare-feu Vercel (vercel.com/docs/vercel-firewall) · chiffrement (vercel.com/docs/cdn-security/encryption). Loi 25 : analyses de BLG, McCarthy Tétrault et Fasken sur les communications hors Québec ; texte officiel sur Légis Québec. Les certifications citées sont des déclarations du fournisseur : les rapports sont à consulter dans son centre de confiance. Les éléments propres au projet (région de la base de données, région des fonctions, protections du code) ont été vérifiés dans la configuration du projet le 4 décembre 2026. WHC : pages publiques de whc.ca (hébergement web, spécifications des serveurs) ; les caractéristiques exactes dépendent du forfait souscrit par le cabinet, que nous n'avons pas consulté.</p>
+
+<footer>Veloria Labs Inc. · Wael · 819 384-0135 · hello@velorialabs.ca</footer>
+</body></html>
