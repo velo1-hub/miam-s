@@ -24,6 +24,10 @@ Everything needed to launch and run Miam's Resto Café: strategy, identity, menu
 | 13 | Launch & 90 days | [docs/13-launch-roadmap.md](docs/13-launch-roadmap.md) | Timeline, RACI, budget tiers, scorecard, risks |
 | ⚠️ | All owner-only actions | [docs/owner-actions.md](docs/owner-actions.md) | One checklist of everything only the owner can do |
 
+## Also in this repo
+
+- [`cleaning-site/`](cleaning-site/README.md): a separate bilingual static website for a cleaning company (Éclat Nettoyage), with its own build (`node cleaning-site/build.mjs`) and quote form.
+
 ## Commands
 
 ```bash
