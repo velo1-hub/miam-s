@@ -23,7 +23,7 @@ export const site = {
   /** Cellulaire de Zouhaier (carte professionnelle) */
   mobile: { display: "514 299-2592", tel: "+15142992592" },
   /** À COMPLÉTER : ex. "info@othmanicpa.ca" */
-  email: "zouhaier@othmanicpa.com",
+  email: "info@othmanicpa.com",
   /** Heures d'ouverture — À CONFIRMER par le cabinet. */
   hours: [
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
