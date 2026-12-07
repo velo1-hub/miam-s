@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { backendOn, foreignOrigin, saveLead } from "@/lib/backend";
+import { backendOn, foreignOrigin, saveLead, type TranscriptLine } from "@/lib/backend";
 import { bookingTool, claraSystem, leadTool } from "@/lib/claraPrompt";
 import { RDV_FORMATS, RDV_TYPES, rdvHead, rdvSlot, slotProblem } from "@/lib/rdv";
 
@@ -80,6 +80,8 @@ export async function POST(req: Request) {
     },
   ];
   let lead = false;
+  // Ce que la personne et Clara se sont dit jusqu'ici, joint à la demande pour que le cabinet puisse le relire.
+  const talk: TranscriptLine[] = turns.map((m) => ({ r: m.role === "user" ? "u" : "a", t: m.content }));
 
   try {
     for (let i = 0; i < 4; i++) {
@@ -121,13 +123,14 @@ export async function POST(req: Request) {
               : "Refusé : le jour n'est pas une date valide (AAAA-MM-JJ). Vérifiez avec la liste des prochains jours ouvrables.";
           } else {
             const head = rdvHead(type, format), tail = rdvSlot(s("jour"), min);
-            const r = await saveLead({ source: "clara", lang, name: s("nom"), email: s("courriel"), phone: s("telephone"), audience: s("pour"), topic: `Rendez-vous : ${type}`, message: head + s("resume").trim().slice(0, 4000 - head.length - tail.length) + tail });
+            const did = `Clara a enregistré une demande de rendez-vous : ${type}${format ? `, ${format}` : ""}, le ${s("jour")} à ${s("heure")} (30 minutes). À confirmer par le cabinet.`;
+            const r = await saveLead({ source: "clara", lang, name: s("nom"), email: s("courriel"), phone: s("telephone"), audience: s("pour"), topic: `Rendez-vous : ${type}`, message: head + s("resume").trim().slice(0, 4000 - head.length - tail.length) + tail, transcript: [...talk, { r: "x", t: did }] });
             if (r.ok) { lead = true; out = "Demande de rendez-vous enregistrée pour ce jour et cette heure. Dites à la personne que sa demande est transmise et que le cabinet communiquera avec elle pour la confirmer. Ne dites jamais que le rendez-vous est confirmé ou réservé."; }
             else { bad = true; out = r.code === "email_invalid" ? "Le courriel semble invalide : redemandez-le." : "L'enregistrement a échoué. Invitez la personne à utiliser la page de demande de rendez-vous ou à téléphoner au cabinet."; }
           }
         }
         else {
-          const r = await saveLead({ source: "clara", lang, name: s("nom"), email: s("courriel"), phone: s("telephone"), audience: s("pour"), topic: s("sujet"), message: s("resume") });
+          const r = await saveLead({ source: "clara", lang, name: s("nom"), email: s("courriel"), phone: s("telephone"), audience: s("pour"), topic: s("sujet"), message: s("resume") , transcript: [...talk, { r: "x", t: "Clara a enregistré une demande de rappel, sans moment précis." }] });
           if (r.ok) { lead = true; out = "Demande enregistrée. Confirmez à la personne que l'équipe la contactera pour convenir d'un moment."; }
           else { bad = true; out = r.code === "email_invalid" ? "Le courriel semble invalide : redemandez-le." : "L'enregistrement a échoué. Invitez la personne à écrire par la page contact ou à téléphoner au cabinet."; }
         }

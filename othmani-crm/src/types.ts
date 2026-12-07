@@ -12,6 +12,8 @@ export type Lead = {
   message: string
   status: LeadStatus
   notes: string
+  /** Échange avec Clara, quand la demande vient d'elle : « u » la personne, « a » Clara, « x » ce que Clara a enregistré. */
+  transcript?: { r: 'u' | 'a' | 'x'; t: string }[] | null
 }
 
 export type DossierStatus = 'ouvert' | 'documents_attendus' | 'en_preparation' | 'en_revision' | 'a_signer' | 'transmis' | 'ferme'

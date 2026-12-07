@@ -249,7 +249,7 @@ function LeadDetail({ lead }: { lead: Lead }) {
 
       {booking && (
         <div className={`rdv-box ${planned ? 'ok' : booking.past ? 'past' : ''}`}>
-          <span className="field-label">Rendez-vous demandé sur le site</span>
+          <span className="field-label">{lead.source === 'clara' ? 'Rendez-vous demandé à Clara' : 'Rendez-vous demandé sur le site'}</span>
           <p className="rdv-when">{bookingWhen(booking)}</p>
           <p className="muted small">
             {[booking.time ? '30 minutes' : '', booking.req.type, booking.mode ? MODE[booking.mode] : '', booking.req.docs].filter(Boolean).join(' · ')}
@@ -282,6 +282,29 @@ function LeadDetail({ lead }: { lead: Lead }) {
         <p className="quote-topic">{lead.topic || 'Demande générale'}</p>
         {text ? <p>{text}</p> : <p className="muted">Aucun message.</p>}
       </div>
+
+      {Array.isArray(lead.transcript) && lead.transcript.length > 0 && (
+        <details className="talk">
+          <summary>
+            <Icon name="inbox" size={16} /> Conversation avec Clara ({lead.transcript.filter((m) => m.r !== 'x').length} messages)
+          </summary>
+          <div className="talk-list">
+            {lead.transcript.map((m, i) =>
+              m.r === 'x' ? (
+                <p key={i} className="talk-act">
+                  <Icon name="check-circle" size={15} /> {m.t}
+                </p>
+              ) : (
+                <div key={i} className={`talk-msg ${m.r === 'u' ? 'them' : 'clara'}`}>
+                  <span className="talk-who">{m.r === 'u' ? lead.name : 'Clara'}</span>
+                  <p>{m.t}</p>
+                </div>
+              ),
+            )}
+          </div>
+          <p className="muted small">Échange tel qu'il était au moment où Clara a enregistré la demande. Le résumé ci-dessus a été rédigé par Clara.</p>
+        </details>
+      )}
 
       <div className="block">
         <span className="field-label">Statut</span>

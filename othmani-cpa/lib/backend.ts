@@ -35,13 +35,16 @@ export type LeadInput = {
   audience?: string;
   topic?: string;
   message?: string;
+  /** Échange avec Clara, pour que le cabinet puisse le relire (demandes de Clara seulement). */
+  transcript?: TranscriptLine[];
 };
+/** r : « u » la personne, « a » Clara, « x » ce que Clara a enregistré. */
+export type TranscriptLine = { r: "u" | "a" | "x"; t: string };
 
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 
 export async function saveLead(l: LeadInput) {
-  const r = await rpc("submit_lead", {
-    p_source: l.source,
+  const args = {
     p_lang: l.lang === "en" ? "en" : "fr",
     p_name: clip(l.name, 120),
     p_email: clip(l.email, 200),
@@ -49,7 +52,14 @@ export async function saveLead(l: LeadInput) {
     p_audience: clip(l.audience, 20),
     p_topic: clip(l.topic, 120),
     p_message: clip(l.message, 4000),
-  });
+  };
+  let r: Awaited<ReturnType<typeof rpc>> | null = null;
+  if (l.source === "clara" && l.transcript?.length) {
+    r = await rpc("submit_lead_clara", { ...args, p_transcript: l.transcript.slice(-60).map((m) => ({ r: m.r, t: m.t.slice(0, 1500) })) });
+    // Si la base ne connaît pas encore cette fonction, la demande est quand même enregistrée, sans la conversation.
+    if (!r.ok && r.code === "error") r = null;
+  }
+  r ??= await rpc("submit_lead", { p_source: l.source, ...args });
   if (r.ok) await Promise.allSettled([notify(l), confirmToClient(l)]);
   return r;
 }
