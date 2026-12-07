@@ -4,6 +4,8 @@ import { MODE } from './labels'
 const LOCALE = 'fr-CA'
 /** Adresse du cabinet, pour les rendez-vous au bureau. */
 export const OFFICE = 'Othmani CPA, 8065, boul. Viau, suite 204, Saint-Léonard (QC) H1R 2T2'
+/** Adresse du site public : la page de suivi du client s'y trouve. */
+export const SITE = 'https://othmanicpa.com'
 export const OFFICE_PHONE = '514 448-0924'
 
 export function fmtDayLong(d: Date | string) {

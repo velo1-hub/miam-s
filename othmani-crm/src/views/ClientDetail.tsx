@@ -8,6 +8,7 @@ import { fmtDateTime, fmtISODate } from '../util'
 import { AppointmentForm } from '../components/AppointmentForm'
 import { ApptRow } from '../components/ApptRow'
 import { ClientForm } from '../components/ClientForm'
+import { DossierFiles } from '../components/DossierFiles'
 import { Badge, ContactLinks, Empty, Sheet, dossierTone } from '../components/ui'
 
 const STEPS: DossierStatus[] = ['ouvert', 'documents_attendus', 'en_preparation', 'en_revision', 'a_signer', 'transmis', 'ferme']
@@ -124,6 +125,8 @@ export function ClientDetail({ id }: { id: string }) {
           </div>
         </div>
       </section>
+
+      <DossierFiles d={d} />
 
       <div className="two-col">
         <section className="card">

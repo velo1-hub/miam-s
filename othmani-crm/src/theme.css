@@ -839,3 +839,141 @@ button.lead-card:hover {
     flex-basis: 100%;
   }
 }
+
+/* Dossier : documents, documents demandés, lien de suivi */
+.file-btn {
+  cursor: pointer;
+}
+.file-btn.disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.files,
+.reqs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.files li,
+.reqs li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line-2);
+  min-width: 0;
+}
+.files li:first-child,
+.reqs li:first-child {
+  border-top: 0;
+}
+.files li > .icon {
+  color: var(--muted);
+  flex: none;
+}
+.file-main {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.file-main strong {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-main:hover strong {
+  text-decoration: underline;
+}
+.file-main span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.icon-btn.quiet {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+}
+.icon-btn.quiet:hover {
+  color: #a3261f;
+  background: #fbeceb;
+}
+.reqs label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.reqs input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--navy);
+  flex: none;
+}
+.reqs li.got span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.req-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.req-form input {
+  flex: 1;
+  min-width: 0;
+}
+.share-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #f7f8fb;
+  color: var(--muted);
+}
+.share-url input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 10px 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  outline: none;
+}
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.share-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.link.danger {
+  color: #a3261f;
+}

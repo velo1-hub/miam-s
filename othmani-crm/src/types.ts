@@ -31,6 +31,8 @@ export type Dossier = {
   next_step: string
   due_date: string | null
   lead_id: string | null
+  /** Jeton du lien de suivi envoyé au client ; vide si le lien n'existe pas ou a été désactivé. */
+  share_token?: string | null
 }
 
 export type Mode = 'bureau' | 'telephone' | 'video'
@@ -66,3 +68,5 @@ export type ApptRequest = {
 
 export type DossierNote = { id: string; dossier_id: string; created_at: string; author: string; body: string }
 export type Staff = { name: string; email: string }
+export type Doc = { id: string; dossier_id: string; created_at: string; uploader_role: 'client' | 'cabinet'; path: string; name: string; size: number; request_id: string | null }
+export type DocRequest = { id: string; dossier_id: string; created_at: string; label: string; received: boolean }

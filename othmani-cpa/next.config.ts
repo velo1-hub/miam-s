@@ -44,6 +44,8 @@ const nextConfig: NextConfig = {
       { source: "/gestion/:path*", headers: priv },
       { source: "/espace-client/:path*", headers: priv },
       { source: "/en/client-portal/:path*", headers: priv },
+      { source: "/suivi/:path*", headers: priv },
+      { source: "/en/file-status/:path*", headers: priv },
       { source: "/api/:path*", headers: priv },
     ];
   },
