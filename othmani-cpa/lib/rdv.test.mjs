@@ -1,7 +1,7 @@
 // Essais des mentions de rendez-vous. Lancer : node --test lib/rdv.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { RDV_DOCS, RDV_FORMATS, RDV_TYPES, parseRdv, rdvHead, rdvSlot, rdvWish } from "./rdv.ts";
+import { RDV_DOCS, RDV_FORMATS, RDV_TYPES, isRdvConfirmed, parseRdv, setRdvConfirmed, rdvHead, rdvSlot, rdvWish } from "./rdv.ts";
 
 test("une demande complète se relit telle qu'elle a été écrite", () => {
   const msg = rdvHead(RDV_TYPES.consultation, RDV_FORMATS.visio, RDV_DOCS.partie) + "Bonjour,\nje viens d'ouvrir une entreprise." + rdvSlot("2027-01-12", 10 * 60 + 30);
@@ -43,4 +43,14 @@ test("un message sans demande, vide ou avec une date impossible ne donne rien", 
 
 test("une demande sans message garde un corps vide", () => {
   assert.equal(parseRdv(rdvHead(RDV_TYPES.suivi) + rdvSlot("2027-01-12", 600)).body, "");
+});
+
+test("la confirmation du cabinet s'ajoute aux notes et se retire sans toucher au reste", () => {
+  const r = { day: "2027-01-12", min: 630 };
+  const on = setRdvConfirmed("Rappelée lundi.", r, true);
+  assert.equal(on, "[Rendez-vous confirmé par le cabinet : 2027-01-12 à 10 h 30]\nRappelée lundi.");
+  assert.equal(isRdvConfirmed(on, r), true);
+  assert.equal(isRdvConfirmed(on, { day: "2027-01-12", min: 600 }), false);
+  assert.equal(setRdvConfirmed(setRdvConfirmed(on, r, true), r, false), "Rappelée lundi.");
+  assert.equal(isRdvConfirmed("", r), false);
 });

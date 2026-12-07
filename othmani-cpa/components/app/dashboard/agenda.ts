@@ -4,7 +4,7 @@
  */
 import { supabase } from "@/lib/supabase";
 import { site } from "@/lib/site";
-import { RDV_MINUTES, parseRdv, type RdvFormat, type RdvRequest } from "@/lib/rdv";
+import { RDV_MINUTES, isRdvConfirmed, parseRdv, type RdvFormat, type RdvRequest } from "@/lib/rdv";
 import { OFFICE_HOURS, save, type Appointment, type Dossier } from "../shared";
 import type { Lead } from "./common";
 import { fmtMin, mtlISO, mtlParts, weekday } from "./caltime";
@@ -74,7 +74,7 @@ export type OpenCalendar = (day: string, requestId?: string | null) => void;
  * Elle n'est jamais confirmée d'office : le cabinet vérifie son calendrier, puis confirme lui-même.
  * `dossier` : dossier ouvert à partir de ce prospect, quand il a été accepté.
  */
-export type WebReq = { l: Lead; r: RdvRequest; past: boolean; dossier: Dossier | null };
+export type WebReq = { l: Lead; r: RdvRequest; past: boolean; dossier: Dossier | null; /** Confirmée par le cabinet pour un prospect sans dossier (ligne dans ses notes). */ confirmed: boolean };
 const FORMAT_MODE: Record<RdvFormat, Appointment["mode"]> = { personne: "bureau", telephone: "telephone", visio: "video" };
 export const reqMode = (r: RdvRequest): Appointment["mode"] | null => (r.format ? FORMAT_MODE[r.format] : null);
 /** Fin de la plage demandée, en minutes ; sans heure précise, la demande couvre le matin, l'après-midi ou la journée. */
@@ -105,7 +105,10 @@ export function webRequests(leads: Lead[], dossiers: Dossier[], booked: Readonly
       // Prospect accepté : la demande reste visible tant que son dossier n'a pas de rendez-vous et que la date n'est pas passée.
       if (!dossier || !booked || booked.has(dossier.id) || past) continue;
     }
-    out.push({ l, r, past, dossier });
+    const confirmed = l.status !== "client" && isRdvConfirmed(l.notes, r);
+    // Une rencontre confirmée et passée n'a plus rien à faire au calendrier.
+    if (confirmed && past) continue;
+    out.push({ l, r, past, dossier, confirmed });
   }
   return out.sort((a, b) => a.r.day.localeCompare(b.r.day) || (a.r.min ?? 0) - (b.r.min ?? 0) || a.l.id.localeCompare(b.l.id));
 }

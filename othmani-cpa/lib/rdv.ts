@@ -77,3 +77,14 @@ export function parseRdv(message: string | null | undefined): RdvRequest | null 
   }
   return { day, min, part, type, format, docs, body: rest.trim() };
 }
+
+/**
+ * Confirmation notée par le cabinet pour un prospect qui n'a pas encore de dossier : une ligne dans ses notes internes.
+ * Le client ne voit jamais ces notes. Retirer la ligne retire la confirmation.
+ */
+export const rdvConfirmLine = (r: Pick<RdvRequest, "day" | "min">) => `[Rendez-vous confirmé par le cabinet : ${r.day}${r.min !== null ? ` à ${hourText(r.min)}` : ""}]`;
+export const isRdvConfirmed = (notes: string | null | undefined, r: Pick<RdvRequest, "day" | "min">) => (notes ?? "").includes(rdvConfirmLine(r));
+export const setRdvConfirmed = (notes: string | null | undefined, r: Pick<RdvRequest, "day" | "min">, on: boolean) => {
+  const line = rdvConfirmLine(r), rest = (notes ?? "").split(line).join("").replace(/^\s+/, "");
+  return (on ? `${line}${rest ? `\n${rest}` : ""}` : rest).slice(0, 4000);
+};

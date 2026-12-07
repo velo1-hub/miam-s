@@ -83,7 +83,7 @@ function useAgenda(store: Store) {
       const { start, end } = reqSpan(q.r);
       q.hits = [
         ...clashes(x.evs, start, end).map((e) => `${e.who || "sans responsable"} a déjà ${e.d.client_name} de ${fmtMin(e.start)} à ${fmtMin(e.end)}`),
-        ...x.reqs.filter((o) => o !== q && o.r.min !== null && reqSpan(o.r).start < end && start < reqSpan(o.r).end).map((o) => `${o.l.name} demande aussi ${fmtMin(o.r.min!)}`),
+        ...x.reqs.filter((o) => o !== q && o.r.min !== null && reqSpan(o.r).start < end && start < reqSpan(o.r).end).map((o) => (o.confirmed ? `le rendez-vous de ${o.l.name} (prospect) est confirmé à ${fmtMin(o.r.min!)}` : `${o.l.name} demande aussi ${fmtMin(o.r.min!)}`)),
       ];
     }
     return { byId, days, pending, reqs };
@@ -149,9 +149,9 @@ function ReqLine({ q, withDay = false, openLead, onBook, onDay }: { q: Req; with
   const mode = reqMode(q.r);
   return (
     <div data-webreq={q.l.id} className="text-sm">
-      <p className="font-semibold text-ink"><span className="first-letter:uppercase">{withDay ? reqWhen(q.r) : reqTime(q.r)}</span> · {q.l.name}{q.past && <span className="ml-2 rounded-full bg-[#eef0f6] px-2 py-0.5 text-xs font-semibold text-ink">Date passée</span>}</p>
-      <p className="text-muted">{[q.dossier ? "Prospect accepté, rendez-vous à réserver" : "Prospect, à confirmer", q.r.type, mode && MODE_LABEL[mode]].filter(Boolean).join(" · ")}</p>
-      {q.hits.length > 0 && <p data-webreq-clash className={`mt-1.5 ${warnBox}`}><strong className="font-semibold">Plage déjà prise.</strong> {q.hits.join(" ; ")}.</p>}
+      <p className="font-semibold text-ink"><span className="inline-block first-letter:uppercase">{withDay ? reqWhen(q.r) : reqTime(q.r)}</span> · {q.l.name}{q.past && <span className="ml-2 rounded-full bg-[#eef0f6] px-2 py-0.5 text-xs font-semibold text-ink">Date passée</span>}</p>
+      <p className="text-muted">{[q.dossier ? "Prospect accepté, rendez-vous à réserver" : q.confirmed ? "Prospect, rendez-vous confirmé par le cabinet" : "Prospect, à confirmer", q.r.type, mode && MODE_LABEL[mode]].filter(Boolean).join(" · ")}</p>
+      {q.hits.length > 0 && <p data-webreq-clash className={`mt-1.5 ${warnBox}`}><strong className="font-semibold">{q.confirmed ? "Chevauchement." : "À vérifier avant de confirmer."}</strong> <span className="inline-block first-letter:uppercase">{q.hits.join(" ; ")}.</span></p>}
       <div className="mt-2 flex flex-wrap gap-2">
         {onDay && <button type="button" onClick={() => onDay(q.r.day)} className={smallBtn}>Voir la journée</button>}
         {onBook && q.dossier && <button type="button" onClick={() => onBook(q)} className="btn-primary min-h-11 px-4 py-2 text-sm">Réserver cette plage</button>}
@@ -161,15 +161,17 @@ function ReqLine({ q, withDay = false, openLead, onBook, onDay }: { q: Req; with
   );
 }
 function WebRequests({ agenda, onDay, openLead }: { agenda: Agenda; onDay: (day: string) => void; openLead: (id: string) => void }) {
+  // Les rendez-vous déjà notés comme confirmés restent sur leur jour, mais ne sont plus à traiter.
+  const todo = agenda.reqs.filter((q) => !q.confirmed);
   return (
     <section aria-labelledby="cal-web" className={box}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <Eyebrow><span id="cal-web">Demandes du site web</span></Eyebrow>
-        {agenda.reqs.length > 0 && <span className="rounded-full bg-[#fff4e5] px-2.5 py-1 text-xs font-semibold text-[#6b3d00]">{agenda.reqs.length}</span>}
+        {todo.length > 0 && <span className="rounded-full bg-[#fff4e5] px-2.5 py-1 text-xs font-semibold text-[#6b3d00]">{todo.length}</span>}
       </div>
-      {agenda.reqs.length === 0 ? <p className="text-sm text-muted">Aucune demande de rendez-vous du site à confirmer.</p> : (
+      {todo.length === 0 ? <p className="text-sm text-muted">Aucune demande de rendez-vous du site à confirmer.</p> : (
         <ul className="space-y-3">
-          {agenda.reqs.map((q) => <li key={q.l.id} className="rounded-xl border border-line p-3"><ReqLine q={q} withDay openLead={openLead} onDay={onDay} /></li>)}
+          {todo.map((q) => <li key={q.l.id} className="rounded-xl border border-line p-3"><ReqLine q={q} withDay openLead={openLead} onDay={onDay} /></li>)}
         </ul>
       )}
       <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Jour et heure choisis par la personne sur le site. Rien n'est confirmé ni réservé tant que le cabinet ne l'a pas fait.</p>
@@ -186,7 +188,7 @@ function Legend({ team, tone, extra = false }: { team: string[]; tone: (who: str
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} rotate-45 !rounded-[2px] border-navy bg-[#e9e8f7]`} />Échéance d'un dossier</li>
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} border-[#6b6f8a] bg-[#eef0f6]`} />Tâche datée</li>
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} !rounded-full border-[#b45309] bg-[#fff4e5]`} />Date souhaitée par un client</li>
-        <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} border-dashed border-[#b45309] bg-[#fff4e5]`} />Demande du site web, à confirmer</li>
+        <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} border-dashed border-[#b45309] bg-[#fff4e5]`} />Demande du site web</li>
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} border-line`} style={{ background: HATCH }} />Bureau fermé</li>
       </>}
     </ul>
@@ -203,7 +205,7 @@ function daySummary(x: DayData, day: string, today: string): string {
     x.dues.length > 0 && plural(x.dues.length, "échéance", "échéances"),
     x.tasks.length > 0 && plural(x.tasks.length, "tâche", "tâches"),
     x.wishes.length > 0 && plural(x.wishes.length, "date souhaitée par un client", "dates souhaitées par des clients"),
-    x.reqs.length > 0 && plural(x.reqs.length, "demande du site web à confirmer", "demandes du site web à confirmer"),
+    x.reqs.length > 0 && plural(x.reqs.length, "demande du site web", "demandes du site web"),
     !isOpenDay(day) && "bureau fermé",
   ].filter(Boolean);
   return `${dayText(day, true)}${parts.length ? `, ${parts.join(", ")}` : ", rien de prévu"}`;
@@ -258,7 +260,7 @@ function Month({ store, agenda, ui, setUi, tone, openDossier, openLead, side, on
                 const out = !day.startsWith(month), closed = !isOpenDay(day), isToday = day === today, chosen = day === ui.day;
                 const items = [
                   ...x.evs.map((e) => ({ key: e.id, kind: "rdv" as const, text: `${fmtMin(e.start)} ${e.d.client_name}`, who: e.who })),
-                  ...x.reqs.map((q) => ({ key: `q${q.l.id}`, kind: "req" as const, text: `${q.r.min !== null ? `${fmtMin(q.r.min)} ` : ""}${q.l.name} · à confirmer`, who: "" })),
+                  ...x.reqs.map((q) => ({ key: `q${q.l.id}`, kind: "req" as const, text: `${q.r.min !== null ? `${fmtMin(q.r.min)} ` : ""}${q.l.name} · ${q.confirmed ? "confirmé (prospect)" : "à confirmer"}`, who: "" })),
                   ...x.dues.map((d) => ({ key: `d${d.id}`, kind: "due" as const, text: `Échéance · ${d.client_name}`, who: "" })),
                   ...x.tasks.map((t) => ({ key: `t${t.id}`, kind: "task" as const, text: `Tâche · ${t.label}`, who: "" })),
                 ];
@@ -388,11 +390,11 @@ function Day({ store, agenda, ui, setUi, tone, openDossier, openLead, side }: Vi
 
         {x.reqs.length > 0 && (
           <section data-webreqs aria-labelledby="day-web" className="mt-3 rounded-xl border border-dashed border-[#b45309] bg-white p-3">
-            <p id="day-web" className="pf-eyebrow mb-1">Demandes du site web, à confirmer</p>
+            <p id="day-web" className="pf-eyebrow mb-1">Demandes du site web</p>
             <ul className="divide-y divide-line">
-              {x.reqs.map((q) => <li key={q.l.id} className="py-2.5"><ReqLine q={q} openLead={openLead} onBook={(w) => setPanel({ kind: "book", who: store.team.includes(w.dossier?.assignee ?? "") ? w.dossier!.assignee! : cols[0] ?? "", min: w.r.min ?? OPEN_MIN, preset: { dossierId: w.dossier!.id, mode: reqMode(w.r) } })} /></li>)}
+              {x.reqs.map((q) => <li key={q.l.id} className="py-2.5"><ReqLine q={q} openLead={openLead} onBook={(w) => setPanel({ kind: "book", who: store.team.includes(w.dossier?.assignee ?? "") ? w.dossier!.assignee! : "", min: w.r.min ?? OPEN_MIN, preset: { dossierId: w.dossier!.id, mode: reqMode(w.r) } })} /></li>)}
             </ul>
-            <p className="mt-1 text-xs text-muted">Les bandes en pointillé de la grille montrent les heures demandées. Pour réserver, acceptez d'abord le prospect : son dossier est ouvert, puis la plage se réserve ici.</p>
+            <p className="mt-1 text-xs text-muted">Les bandes en pointillé de la grille montrent les heures demandées. Une première rencontre se note comme confirmée sur la fiche du prospect. Si la personne devient cliente, la plage se réserve ici pour son dossier.</p>
           </section>
         )}
 
@@ -447,7 +449,7 @@ function Day({ store, agenda, ui, setUi, tone, openDossier, openLead, side }: Vi
                         </button>
                       );
                     })}
-                    {x.reqs.filter((q) => q.r.min !== null).map((q) => <div key={q.l.id} aria-hidden="true" data-webreq-band={q.l.id} className="pointer-events-none absolute inset-x-0 z-[1] border-y-2 border-dashed border-[#b45309] bg-[#fff4e5]/60" style={{ top: (q.r.min! - from) * PX, height: (reqSpan(q.r).end - q.r.min!) * PX }}>{c === cols[0] && <span className="block truncate px-1.5 text-[0.7rem] leading-4 font-semibold text-[#6b3d00]">À confirmer · {q.l.name}</span>}</div>)}
+                    {x.reqs.filter((q) => q.r.min !== null).map((q) => <div key={q.l.id} aria-hidden="true" data-webreq-band={q.l.id} className={`pointer-events-none absolute inset-x-0 z-[1] border-y-2 border-[#b45309] ${q.confirmed ? "bg-[#fde6d2]/80" : "border-dashed bg-[#fff4e5]/60"}`} style={{ top: (q.r.min! - from) * PX, height: (reqSpan(q.r).end - q.r.min!) * PX }}>{c === cols[0] && <span className="block truncate px-1.5 text-[0.7rem] leading-4 font-semibold text-[#6b3d00]">{q.confirmed ? "Confirmé (prospect)" : "À confirmer"} · {q.l.name}</span>}</div>)}
                     {mine.map((e) => {
                       const l = lanes.get(e.id)!;
                       const h = Math.max((e.end - e.start) * PX, 22) - 2;

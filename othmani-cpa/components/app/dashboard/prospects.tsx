@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { isRdvConfirmed, setRdvConfirmed } from "@/lib/rdv";
 import { fmtDate } from "../shared";
 import { MODE_LABEL, confirmMail, isPastReq, leadReq, reqMode, reqWhen, type OpenCalendar } from "./agenda";
 import { Avatar, LEAD_FILTERS, LEAD_STATUS, SOURCE, SavedAt, chip, empty, isOpenLead, leadMatches, link, mailQuery, mailto, newId, panel, pill, smallBtn, telto, type Lead, type PatchLead } from "./common";
@@ -62,6 +63,8 @@ export function LeadCard({ l, focused, patch, onCreateDossier, onCalendar }: { l
   const past = rdv ? isPastReq(rdv) : false;
   const mail = rdv && l.email ? confirmMail(l, rdv) : null;
   const mode = rdv ? reqMode(rdv) : null;
+  const confirmed = rdv ? isRdvConfirmed(l.notes, rdv) : false;
+  const setConfirmed = (on: boolean) => { if (rdv) void patch(l.id, { notes: setRdvConfirmed(l.notes, rdv, on) }, { ok: on ? `Rendez-vous de ${l.name} noté comme confirmé. Il apparaît ainsi au calendrier.` : "Confirmation retirée.", undo: () => { void patch(l.id, { notes: l.notes }, { ok: "Notes rétablies." }); } }); };
   const who = l.audience === "entreprise" ? "Entreprise" : l.audience === "moi" ? "Particulier" : null;
   return (
     <li ref={ref} tabIndex={-1} className={`${panel} ${focused ? "border-navy ring-2 ring-navy" : ""}`}>
@@ -86,10 +89,10 @@ export function LeadCard({ l, focused, patch, onCreateDossier, onCalendar }: { l
         {l.topic && <span className={`${pill} bg-sky-100 text-navy`}>{l.topic}</span>}
       </p>
       {rdv && (
-        <div data-rdv={rdv.day} className={`mt-4 rounded-xl border px-3.5 py-3 ${past ? "border-line bg-[#f4f5fa]" : "border-[#b45309] bg-[#fff4e5]"}`}>
+        <div data-rdv={rdv.day} data-confirmed={confirmed || undefined} className={`mt-4 rounded-xl border px-3.5 py-3 ${past ? "border-line bg-[#f4f5fa]" : confirmed ? "border-[#2e7d46] bg-[#eef8f1]" : "border-[#b45309] bg-[#fff4e5]"}`}>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink">
             <span className="pf-eyebrow">Rendez-vous demandé sur le site</span>
-            {past ? <span className={`${pill} bg-[#eef0f6] text-ink`}>Date passée</span> : open && <span className={`${pill} bg-white text-[#6b3d00]`}>À confirmer</span>}
+            {past ? <span className={`${pill} bg-[#eef0f6] text-ink`}>Date passée</span> : confirmed ? <span className={`${pill} bg-white text-[#174326]`}>Confirmé par le cabinet</span> : open && <span className={`${pill} bg-white text-[#6b3d00]`}>À confirmer</span>}
           </p>
           <p className="mt-1 font-display text-lg font-semibold text-ink first-letter:uppercase">{reqWhen(rdv)}{rdv.min !== null && <span className="font-sans text-sm font-normal text-ink/80"> · 30 minutes</span>}</p>
           <p className="mt-0.5 text-sm text-ink/80">{[rdv.type, mode && MODE_LABEL[mode], rdv.docs && rdv.docs[0].toUpperCase() + rdv.docs.slice(1)].filter(Boolean).join(" · ")}</p>
@@ -98,8 +101,9 @@ export function LeadCard({ l, focused, patch, onCreateDossier, onCalendar }: { l
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" onClick={() => onCalendar(rdv.day)} className={smallBtn}>Voir ce jour dans le calendrier</button>
                 {mail && !past && <a href={mailto(l.email!, mailQuery(mail.subject, mail.body))} className={smallBtn}>Préparer le courriel de confirmation</a>}
+                {!past && (confirmed ? <button type="button" onClick={() => setConfirmed(false)} className={smallBtn}>Retirer la confirmation</button> : <button type="button" onClick={() => setConfirmed(true)} className={smallBtn}>Noter comme confirmé</button>)}
               </div>
-              <p className="mt-2 text-xs text-ink/80">{past ? "Cette date est passée : proposez un autre moment à cette personne." : "Rien n'est confirmé tant que vous ne l'avez pas fait. Vérifiez d'abord le calendrier : le site ne bloque pas les plages déjà prises."}{mail && !past && " Le courriel s'ouvre dans votre messagerie, dans la langue du prospect ; vous le relisez et l'envoyez vous-même."}</p>
+              <p className="mt-2 text-xs text-ink/80">{past ? "Cette date est passée : proposez un autre moment à cette personne." : confirmed ? "Noté comme confirmé dans les notes internes : la plage apparaît comme prise au calendrier du cabinet. Le site, lui, ne bloque pas cette plage pour les autres visiteurs." : "Rien n'est confirmé tant que vous ne l'avez pas fait. Vérifiez d'abord le calendrier : le site ne bloque pas les plages déjà prises. Une fois la personne avisée, notez le rendez-vous comme confirmé : pas besoin d'ouvrir un dossier pour une première rencontre."}{mail && !past && !confirmed && " Le courriel s'ouvre dans votre messagerie, dans la langue du prospect ; vous le relisez et l'envoyez vous-même."}</p>
             </>
           )}
         </div>
@@ -119,7 +123,7 @@ export function LeadCard({ l, focused, patch, onCreateDossier, onCalendar }: { l
         </div>
       </dl>
       <label htmlFor={`n-${l.id}`} className="label mt-4">Notes internes</label>
-      <textarea id={`n-${l.id}`} defaultValue={l.notes} rows={2} maxLength={4000} className="field resize-y" onBlur={async (e) => { if (e.target.value !== l.notes && (await patch(l.id, { notes: e.target.value }))) setSaved(new Date()); }} />
+      <textarea key={l.notes} id={`n-${l.id}`} defaultValue={l.notes} rows={2} maxLength={4000} className="field resize-y" onBlur={async (e) => { if (e.target.value !== l.notes && (await patch(l.id, { notes: e.target.value }))) setSaved(new Date()); }} />
       <SavedAt at={saved} />
       {!l.email && open && (
         <form onSubmit={addEmail} className="mb-3 flex flex-wrap items-end gap-2">
@@ -134,7 +138,7 @@ export function LeadCard({ l, focused, patch, onCreateDossier, onCalendar }: { l
         <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-4">
           <button type="button" onClick={() => refuseLead(l, patch)} className="btn-secondary min-h-11 px-5 py-2 text-sm !text-[#a3261f]">Refuser</button>
           <button type="button" disabled={!l.email} aria-describedby={l.email ? undefined : `emh-${l.id}`} onClick={() => onCreateDossier(l)} className="btn-primary min-h-11 px-5 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-60">Accepter</button>
-          <p id={`emh-${l.id}`} className="basis-full text-sm text-muted">{l.email ? `Accepter ouvre la création du dossier : vous relisez le courriel avant de confirmer.${rdv && !past ? " La demande de rendez-vous reste ensuite affichée dans le calendrier, où vous réservez la plage pour ce dossier." : ""}` : "Ajoutez un courriel pour accepter ce prospect et ouvrir son dossier."}</p>
+          <p id={`emh-${l.id}`} className="basis-full text-sm text-muted">{l.email ? `Accepter ouvre la création du dossier : vous relisez le courriel avant de confirmer.${rdv && !past ? " Si cette personne devient cliente, la demande reste affichée dans le calendrier, où vous réservez la plage pour son dossier." : ""}` : "Ajoutez un courriel pour accepter ce prospect et ouvrir son dossier."}</p>
         </div>
       ) : (
         <p className="mt-2 border-t border-line pt-4 text-sm text-muted">{l.status === "client" ? "Prospect accepté : son dossier est ouvert." : "Prospect refusé ou fermé. Changez son statut pour le rouvrir."}</p>

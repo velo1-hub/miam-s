@@ -2,7 +2,7 @@
 import { useMemo, type ReactNode } from "react";
 import { STEPS5, fmtDate, step5 } from "../shared";
 import { isPastReq, leadReq, reqWhen } from "./agenda";
-import { Avatar, Box, Eyebrow, Icon, STAGE_INK, STAGE_TONE, WAIT_RULE, box, daySentence, daysUntil, docsToCheck, dueInfo, isLate, isOpenLead, isSoon, link, money, plural, receiptsToCheck, smallBtn, waitOf, type DFilter, type Lead, type OpenDossier, type Section, type ShowReceipts, type Store, type Task } from "./common";
+import { Avatar, Box, Eyebrow, Icon, STAGE_INK, STAGE_TONE, WAIT_RULE, box, daySentence, daysUntil, docsToCheck, dueInfo, isLate, isOpenLead, isSoon, link, needsRdvConfirm, money, plural, receiptsToCheck, smallBtn, waitOf, type DFilter, type Lead, type OpenDossier, type Section, type ShowReceipts, type Store, type Task } from "./common";
 import { paidThisMonth, sumCents } from "./invoices";
 
 type Tone = "review" | "info" | "warn" | "late";
@@ -159,7 +159,7 @@ export function Today({ store, staffName, firstName, demo, refresh, openDossier,
     ...toCheck.map((f) => ({ key: `f-${f.id}`, name: name(f.dossier_id), label: `Document à vérifier · ${f.name}`, tone: "info" as const, onClick: () => openDossier(f.dossier_id, "documents"), action: f.request_id ? <button type="button" onClick={() => markReceived(f.request_id!)} className={`${smallBtn} shrink-0`}>Marquer reçu</button> : undefined })),
     ...receiptGroups.map(([id, list]) => ({ key: `rc-${id}`, name: name(id), label: list.length > 1 ? `${list.length} reçus à vérifier` : `Reçu à vérifier · ${list[0].vendor?.trim() || "commerçant non lu"}`, tone: "info" as const, onClick: () => showReceipts({ dossier: id }) })),
     // Demandes de rendez-vous faites sur le site, la plus proche d'abord ; puis les autres nouveaux prospects.
-    ...once(store.leads.filter(isOpenLead).map((l) => ({ l, r: leadReq(l) })).filter((x) => x.r && !isPastReq(x.r)).sort((a, b) => a.r!.day.localeCompare(b.r!.day) || (a.r!.min ?? 0) - (b.r!.min ?? 0))
+    ...once(store.leads.filter(isOpenLead).map((l) => ({ l, r: leadReq(l) })).filter((x) => x.r && !isPastReq(x.r) && needsRdvConfirm(x.l)).sort((a, b) => a.r!.day.localeCompare(b.r!.day) || (a.r!.min ?? 0) - (b.r!.min ?? 0))
       .map(({ l, r }) => ({ key: `l-${l.id}`, name: l.name, label: `Rendez-vous demandé sur le site · ${reqWhen(r!)} · à confirmer`, tone: "warn" as const, onClick: () => openLead(l.id) }))),
     ...once(c.fresh.map((l) => ({ key: `l-${l.id}`, name: l.name, label: "Prospect à approuver", tone: "warn" as const, onClick: () => openLead(l.id) }))),
     ...once(c.open.filter(isSoon).sort((a, b) => a.due_date!.localeCompare(b.due_date!)).map((d) => ({ key: d.id, name: d.client_name, label: `Échéance ${dueInfo(d.due_date!).text.toLowerCase()} · ${d.title}`, tone: "info" as const, onClick: () => openDossier(d.id) }))),
@@ -205,18 +205,18 @@ export function Today({ store, staffName, firstName, demo, refresh, openDossier,
         <Box title="Prospects à approuver">
           {c.fresh.length === 0 ? <p className="text-sm text-muted">Aucun nouveau prospect.</p> : (
             <ul className="divide-y divide-line">
-              {c.fresh.map((l) => (
+              {c.fresh.map((l) => { const rdv = leadReq(l); return (
                 <li key={l.id} className="flex items-center gap-2 py-2.5 first:pt-0">
                   <button type="button" onClick={() => openLead(l.id)} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg text-left hover:bg-sky-50">
                     <Avatar name={l.name} className="h-9 w-9 text-xs" />
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold text-ink">{l.name}</span>
-                      <span className="block truncate text-xs text-muted">{[l.audience === "entreprise" ? "Entreprise" : l.audience === "moi" ? "Particulier" : "", l.topic ?? ""].filter(Boolean).join(" · ") || fmtDate(l.created_at, "fr")}</span>
+                      <span className="block truncate text-xs text-muted">{rdv ? `Rendez-vous demandé : ${reqWhen(rdv)}` : [l.audience === "entreprise" ? "Entreprise" : l.audience === "moi" ? "Particulier" : "", l.topic ?? ""].filter(Boolean).join(" · ") || fmtDate(l.created_at, "fr")}</span>
                     </span>
                   </button>
-                  <button type="button" onClick={() => acceptLead(l)} aria-label={`Accepter ${l.name}`} className="btn-primary min-h-11 shrink-0 px-4 py-2 text-sm">Accepter</button>
+                  {rdv ? <button type="button" onClick={() => openLead(l.id)} aria-label={`Voir la demande de rendez-vous de ${l.name}`} className="btn-secondary min-h-11 shrink-0 px-4 py-2 text-sm">Voir</button> : <button type="button" onClick={() => acceptLead(l)} aria-label={`Accepter ${l.name}`} className="btn-primary min-h-11 shrink-0 px-4 py-2 text-sm">Accepter</button>}
                 </li>
-              ))}
+              ); })}
             </ul>
           )}
           <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Rien n'est confirmé sans le cabinet. <button type="button" onClick={() => showLeads("ouverts")} className={link}>Voir tous les prospects</button></p>
