@@ -103,7 +103,7 @@ export function Requests({ openId }: { openId?: string }) {
                     {text && <p className="lead-msg">{text}</p>}
                     <div className="lead-meta">
                       <span>{SOURCE[l.source] ?? l.source}</span>
-                      {l.audience && <span>{AUDIENCE[l.audience]}</span>}
+                      {l.audience && <span>{AUDIENCE[l.audience] ?? l.audience}</span>}
                       <span>{ago(l.created_at)}</span>
                     </div>
                   </button>
@@ -240,7 +240,7 @@ function LeadDetail({ lead }: { lead: Lead }) {
           <h3>{lead.name}</h3>
           <p className="muted">
             {SOURCE[lead.source] ?? lead.source} · {fmtDateTime(lead.created_at)}
-            {lead.audience ? ` · ${AUDIENCE[lead.audience]}` : ''}
+            {lead.audience ? ` · ${AUDIENCE[lead.audience] ?? lead.audience}` : ''}
             {lead.lang === 'en' ? ' · English' : ''}
           </p>
         </div>
