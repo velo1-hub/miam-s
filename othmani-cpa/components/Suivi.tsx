@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
-import { createClient } from "@supabase/supabase-js";
+import { useEffect, useRef, useState } from "react";
 import { site, type Lang } from "@/lib/site";
 import { LogoMark } from "./Logo";
 
@@ -41,24 +40,38 @@ export function SuiviPage({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
   const [state, setState] = useState<"loading" | "missing" | "error" | Suivi>("loading");
   const [hash, setHash] = useState("");
+  const retry = useRef<() => void>(() => {});
 
   useEffect(() => {
-    let alive = true;
+    let turn = 0;
     const run = async () => {
+      const mine = ++turn;
       const token = window.location.hash.replace(/^#/, "");
       setHash(window.location.hash);
       if (!/^[A-Za-z0-9_-]{32,64}$/.test(token) || !url || !key) return setState("missing");
       setState("loading");
-      // Client sans session : la page est toujours lue comme un visiteur anonyme.
-      const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
-      const { data, error } = await db.rpc("dossier_suivi", { p_token: token });
-      if (!alive) return;
-      if (error) return setState("error");
-      setState(data ? (data as Suivi) : "missing");
+      // Appel direct, comme visiteur anonyme, avec un délai maximal : la page ne reste jamais bloquée.
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 12000);
+      let next: "missing" | "error" | Suivi = "error";
+      try {
+        const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/rpc/dossier_suivi`, {
+          method: "POST", cache: "no-store", signal: stop.signal,
+          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ p_token: token }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as Suivi | null;
+          next = data && typeof data === "object" && typeof data.status === "string" ? { ...data, requests: data.requests ?? [], documents: data.documents ?? [] } : "missing";
+        }
+      } catch { /* réseau coupé ou délai dépassé : message d'erreur avec bouton Réessayer */ }
+      clearTimeout(timer);
+      if (mine === turn) setState(next);
     };
+    retry.current = run;
     run();
     window.addEventListener("hashchange", run);
-    return () => { alive = false; window.removeEventListener("hashchange", run); };
+    return () => { turn = -1; window.removeEventListener("hashchange", run); };
   }, []);
 
   const other = fr ? `/en/file-status/${hash}` : `/suivi/${hash}`;
@@ -88,6 +101,7 @@ export function SuiviPage({ lang }: { lang: Lang }) {
                 ? fr ? "Réessayez dans quelques minutes. Si le problème continue, communiquez avec le cabinet." : "Please try again in a few minutes. If the problem continues, contact the firm."
                 : fr ? "Le lien est incomplet, ou le cabinet l'a remplacé. Demandez-nous un nouveau lien : nous vous le renverrons." : "The link is incomplete, or the firm has replaced it. Ask us for a new link and we will send it to you."}
             </p>
+            {state === "error" && <p className="mt-5"><button type="button" onClick={() => retry.current()} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 font-semibold text-[#14153a] hover:bg-white/90 sm:w-auto">{fr ? "Réessayer" : "Try again"}</button></p>}
             <Contact fr={fr} />
           </section>
         )}
