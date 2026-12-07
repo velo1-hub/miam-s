@@ -1,22 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { runAssistant, splitChips, type ModelClient, type AssistantEvent } from "../src/lib/assistant/run";
-import type { DB, Booking, Lead } from "../src/lib/db/types";
 import { nextAvailableDays } from "../src/lib/availability";
 
-// In-memory DB so the test never touches .data or Supabase.
-function memDB(): DB {
-  const bookings: Booking[] = []; const leads: Lead[] = [];
-  return {
-    async createLead(l) { const lead = { ...l, id: `L${leads.length + 1}`, created_at: new Date().toISOString(), status: "new" as const }; leads.push(lead); return lead; },
-    async listLeads() { return leads; },
-    async createBooking(b) { const bk = { ...b, id: `B${bookings.length + 1}`, created_at: new Date().toISOString() }; bookings.push(bk); return bk; },
-    async listBookings({ from, to } = {}) { return bookings.filter((b) => (!from || b.date >= from) && (!to || b.date <= to)); },
-    async findBooking(ref, email) { return bookings.find((b) => b.ref === ref && b.email === email) ?? null; },
-    async cancelBooking() { return null; },
-    async listReviews() { return []; },
-  };
-}
+import { memoryDB as memDB } from "../src/lib/db/memory";
 
 type Turn = { text?: string; tools?: { id: string; name: string; input: unknown }[] };
 /** Scripted stand-in for client.beta.messages.stream: replays one turn per call, streaming text in small chunks. */

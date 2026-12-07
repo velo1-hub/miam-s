@@ -7,6 +7,7 @@ import { getSlots, nextAvailableDays, isBookableDate, addMinutes, SCHEDULE, make
 import { getDB, type Booking, type DB } from "@/lib/db";
 import { notifyBooking, notifyLead } from "@/lib/email";
 import type { Locale } from "@/i18n/config";
+import { linkLeadForBooking } from "@/lib/ops/pipeline";
 
 export const MODEL = "claude-opus-5-5";
 export type ChatMsg = { role: "user" | "assistant"; content: string };
@@ -128,6 +129,7 @@ export async function runAssistant(opts: { locale: Locale; history: ChatMsg[]; s
         booking = await db.createBooking({ ref: makeRef(), locale, kind: "walkthrough", service: b.service, date: b.date, slot_start: b.slot_start, slot_end: addMinutes(b.slot_start, SCHEDULE.walkthrough.durationH * 60), name: b.name, email: b.email, phone: b.phone, address: b.address, company: b.company, notes, price_min: null, price_max: null, quote: null, status: "confirmed", lead_id: null });
         Object.assign(newState, { company: b.company, service: b.service, name: b.name, email: b.email, phone: b.phone, address: b.address });
         void notifyBooking(booking, svc.name[locale]).catch((e) => console.error("[assistant] notify", e));
+        void linkLeadForBooking(db, booking).catch((e) => console.error("[assistant] pipeline", e));
         return JSON.stringify({ ok: true, ref: booking.ref, date: booking.date, slot: `${booking.slot_start}-${booking.slot_end}` });
       }
       case "create_lead": {

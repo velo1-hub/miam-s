@@ -114,3 +114,10 @@ h1, h2, h3, .font-display { font-family: var(--font-display); }
 
 /* While the consent banner is open on a phone it covers the corner where the assistant button lives: hide the button until the visitor decides. */
 @media (max-width: 639px) { body:has(#gnm-consent) .gnm-fab { display: none; } }
+
+/* Printable documents from the management system */
+@media print {
+  @page { size: letter; margin: 0.6in; }
+  body { background: #fff !important; }
+  .print\:hidden { display: none !important; }
+}

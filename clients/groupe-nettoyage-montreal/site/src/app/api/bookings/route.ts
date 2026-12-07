@@ -5,6 +5,7 @@ import { getSlots, addMinutes, SCHEDULE, makeRef } from "@/lib/availability";
 import { serviceById } from "@/content/services";
 import { notifyBooking } from "@/lib/email";
 import { bookingICS } from "@/lib/ics";
+import { linkLeadForBooking } from "@/lib/ops/pipeline";
 export const dynamic = "force-dynamic";
 
 const hits = new Map<string, { n: number; t: number }>();
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
   const notes = [b.company ? `${b.locale === "fr" ? "Entreprise" : "Company"} : ${b.company}` : "", b.notes ?? ""].filter(Boolean).join("\n") || null;
   const booking = await db.createBooking({ ref: makeRef(), locale: b.locale, kind: "walkthrough", service: b.service, date: b.date, slot_start: slot.start, slot_end: addMinutes(slot.start, SCHEDULE.walkthrough.durationH * 60), name: b.name, email: b.email, phone: b.phone, address: b.address, company: b.company ?? null, notes, price_min: null, price_max: null, quote: null, status: "confirmed", lead_id: null });
   void notifyBooking(booking, svc.name[b.locale]);
+  void linkLeadForBooking(db, booking).catch((e) => console.error("[pipeline]", e));
   return NextResponse.json({ ok: true, booking });
 }
 
