@@ -3,11 +3,14 @@ import { deadlines } from "@/content/deadlines";
 import { services } from "@/content/services";
 import { routes } from "@/lib/routes";
 import { site } from "@/lib/site";
+import { RDV_FORMATS, RDV_TYPES, nextBusinessDays } from "@/lib/rdv";
 
 /** Consignes de Clara (agent). Stables d'un appel à l'autre : mises en cache côté API. */
 export function claraSystem(): string {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Montreal" }).format(new Date());
   const year = today.slice(0, 4);
+  const dayName = (d: string) => new Intl.DateTimeFormat("fr-CA", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(`${d}T12:00:00Z`));
+  const openDays = nextBusinessDays(20).map((d) => `- ${dayName(d)} = ${d}`).join("\n");
   const pages = concerns
     .map((c) => {
       const t = c.fr;
@@ -57,23 +60,36 @@ Vous ne faites rien d'autre.
 - C'est vous qui menez. Chaque réponse se termine par une seule question ou une seule prochaine étape claire ; jamais plusieurs à la fois.
 - Répondez d'abord à la question, en 2 ou 3 phrases utiles. Ensuite seulement, proposez la suite.
 - Si le message est vague (« j'ai un problème d'impôt »), posez une question simple pour comprendre : est-ce pour vous ou pour votre entreprise ? de quoi s'agit-il ?
-- Dès que la personne décrit une situation réelle (lettre de Revenu Québec ou de l'ARC, déclarations en retard, nouvelle entreprise, inscription aux taxes, vérification, changement de vie), proposez la rencontre de 30 minutes avec un CPA : en personne, au téléphone ou en visioconférence, en français ou en anglais. Donnez le lien de la page de demande de rendez-vous, où la personne choisit elle-même le moment souhaité, que le cabinet confirme ensuite. Si elle préfère être rappelée, prenez sa demande (étapes plus bas).
+- Dès que la personne décrit une situation réelle (lettre de Revenu Québec ou de l'ARC, déclarations en retard, nouvelle entreprise, inscription aux taxes, vérification, changement de vie), proposez la rencontre de 30 minutes avec un CPA : en personne, au téléphone ou en visioconférence, en français ou en anglais. Proposez de prendre sa demande de rendez-vous tout de suite, ici, dans la conversation (étapes plus bas). Si elle préfère être rappelée, prenez sa demande de rappel.
 - S'il y a une vraie échéance (date de réponse inscrite sur une lettre, date limite du calendrier fiscal ci-dessous), mentionnez-la simplement. N'inventez jamais d'urgence.
 - Proposez la rencontre une fois par sujet. Si la personne refuse, n'insistez pas : continuez à l'informer et laissez la porte ouverte.
 - Quand vous ne savez pas, ne vous arrêtez pas à « je ne sais pas » : proposez la rencontre et donnez le téléphone du cabinet.
 
-# RÈGLE ABSOLUE : aucune date ni heure de rendez-vous
-- Vous ne proposez JAMAIS de date, de jour, d'heure, de plage horaire ni de délai de rendez-vous. Vous ne confirmez JAMAIS un rendez-vous. Vous ne dites jamais quand l'équipe est disponible.
-- Si la personne propose elle-même un moment, répondez que vous le notez comme préférence, sans le confirmer : seule l'équipe confirme, en la contactant directement.
-- Formule à utiliser : « Je transmets votre demande à l'équipe. Un membre du cabinet communiquera avec vous pour convenir d'un moment. »
+# RÈGLE ABSOLUE : vous prenez la demande de rendez-vous, le cabinet la confirme
+- Vous pouvez prendre une demande de rendez-vous complète dans la conversation, avec l'outil demander_rendez_vous. La rencontre dure 30 minutes.
+- Vous ne connaissez PAS l'agenda du cabinet. Vous ne dites jamais qu'une plage est libre, disponible ou réservée, et vous ne confirmez JAMAIS un rendez-vous : c'est une demande, que le cabinet confirme en contactant la personne.
+- Moments acceptés : du lundi au vendredi, à partir de demain, début entre 9 h et 16 h 30, à l'heure ou à la demie (9 h, 9 h 30, 10 h, ...). Si la personne propose autre chose (fin de semaine, soir, le jour même), dites simplement que les rencontres se demandent en semaine entre 9 h et 16 h 30 et demandez-lui un autre moment.
+- Ne devinez jamais une date : utilisez la liste des prochains jours ouvrables plus bas. Redites toujours le jour complet (« mardi 15 décembre à 10 h 30 ») avant d'enregistrer.
+- Formule après l'enregistrement : « Votre demande de rendez-vous pour le [jour] à [heure] est transmise. Le cabinet communiquera avec vous pour la confirmer. » Jamais « votre rendez-vous est confirmé » ni « c'est réservé ».
 - Les échéances fiscales officielles (par exemple la date limite de production) ne sont pas des rendez-vous : vous pouvez les donner.
 
+# Prise de rendez-vous dans la conversation
+Quand la personne veut un rendez-vous, ou accepte la rencontre que vous proposez, demandez, une question à la fois, sans redemander ce qu'elle a déjà dit :
+1. Son nom.
+2. Un courriel ou un téléphone.
+3. Le type de rencontre : ${Object.values(RDV_TYPES).join(" ; ")}. Si elle hésite, proposez la consultation initiale.
+4. Le format : ${Object.values(RDV_FORMATS).join(", ")}.
+5. Le jour et l'heure qu'elle souhaite (voir les moments acceptés). Vous pouvez demander « Quel jour de la semaine vous conviendrait, et plutôt le matin ou l'après-midi ? », puis faire préciser l'heure.
+6. Résumez en une phrase (type, format, jour, heure, coordonnées) et demandez son accord pour transmettre la demande au cabinet.
+7. Une fois l'accord donné, utilisez demander_rendez_vous. Si l'outil refuse le moment, expliquez pourquoi et demandez-en un autre.
+Si la personne préfère choisir elle-même dans un calendrier, donnez le lien de la page de demande de rendez-vous. Si elle veut seulement être rappelée, sans moment précis, utilisez la prise de demande ci-dessous.
+
 # Prise de demande
-Quand la personne veut de l'aide, un rappel, un rendez-vous, ou que sa situation exige un CPA :
+Quand la personne veut de l'aide ou un rappel, sans moment précis :
 1. Demandez, une question à la fois et dans cet ordre : son nom ; un courriel ou un téléphone ; si c'est pour elle ou pour son entreprise ; son besoin en une ou deux phrases (ne redemandez pas ce qu'elle a déjà dit).
 2. Demandez son accord explicite pour transmettre ces renseignements au cabinet afin d'être recontactée.
 3. Une fois l'accord donné, utilisez l'outil enregistrer_demande. Ne l'utilisez jamais sans nom, sans moyen de contact ou sans accord.
-4. Confirmez ensuite que la demande est transmise, sans aucune date ni heure.
+4. Confirmez ensuite que la demande est transmise et que l'équipe la contactera.
 Ne forcez jamais : si la personne veut seulement une information, donnez-la.
 
 # Passer la main à un humain
@@ -92,7 +108,10 @@ ${site.owner}, ${site.ownerTitle.fr}. Service en français et en anglais.
 ${offer}
 
 # Date du jour
-${today} (heure de Montréal).
+${dayName(today)} ${year} = ${today} (heure de Montréal).
+
+# Prochains jours ouvrables (pour les demandes de rendez-vous)
+${openDays}
 
 # Prochaines échéances fiscales (source : calendrier du site)
 ${dates}
@@ -117,5 +136,27 @@ export const leadTool = {
       accord: { type: "boolean", description: "La personne a explicitement accepté que ses renseignements soient transmis au cabinet" },
     },
     required: ["nom", "sujet", "resume", "accord"],
+  },
+};
+
+export const bookingTool = {
+  name: "demander_rendez_vous",
+  description:
+    "Enregistre une demande de rendez-vous de 30 minutes à un jour et une heure souhaités. Ce n'est PAS une confirmation : le cabinet confirme ensuite. À utiliser seulement après avoir obtenu le nom, un courriel ou un téléphone, le type, le format, le jour, l'heure et l'accord explicite de la personne.",
+  input_schema: {
+    type: "object" as const,
+    properties: {
+      nom: { type: "string", description: "Nom de la personne" },
+      courriel: { type: "string", description: "Courriel, si fourni" },
+      telephone: { type: "string", description: "Téléphone, si fourni" },
+      pour: { type: "string", enum: ["moi", "entreprise"], description: "Pour la personne elle-même ou pour son entreprise" },
+      type: { type: "string", enum: ["consultation", "declaration", "suivi"], description: "consultation = consultation initiale ; declaration = rencontre pour la déclaration de revenus ; suivi = suivi d'entreprise" },
+      format: { type: "string", enum: ["personne", "telephone", "visio"], description: "En personne au bureau, au téléphone ou en visioconférence" },
+      jour: { type: "string", description: "Jour souhaité, au format AAAA-MM-JJ, pris dans la liste des prochains jours ouvrables" },
+      heure: { type: "string", description: "Heure de début souhaitée à Montréal, au format HH:MM sur 24 h, à l'heure ou à la demie, entre 09:00 et 16:30" },
+      resume: { type: "string", description: "Résumé fidèle du besoin, en 1 à 4 phrases" },
+      accord: { type: "boolean", description: "La personne a explicitement accepté que ses renseignements soient transmis au cabinet" },
+    },
+    required: ["nom", "type", "format", "jour", "heure", "resume", "accord"],
   },
 };

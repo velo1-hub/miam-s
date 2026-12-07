@@ -19,6 +19,31 @@ export const RDV_MINUTES = 30;
 const isDay = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T12:00:00Z`));
 const hourText = (min: number) => `${Math.floor(min / 60)} h${min % 60 ? ` ${String(min % 60).padStart(2, "0")}` : ""}`;
 
+/** Jour d'aujourd'hui à Montréal (AAAA-MM-JJ). */
+export const mtlToday = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Montreal" }).format(now);
+/**
+ * Plage acceptée pour une demande en ligne : un jour de semaine à venir (pas le jour même),
+ * début entre 9 h et 16 h 30, à l'heure ou à la demie. Renvoie la raison du refus, ou rien si tout va bien.
+ */
+export function slotProblem(day: string, min: number, now = new Date()): "jour" | "passe" | "weekend" | "heure" | null {
+  if (!isDay(day)) return "jour";
+  if (day <= mtlToday(now)) return "passe";
+  const wd = new Date(`${day}T12:00:00Z`).getUTCDay();
+  if (wd === 0 || wd === 6) return "weekend";
+  if (!Number.isInteger(min) || min < RDV_FIRST || min > RDV_LAST || min % RDV_MINUTES !== 0) return "heure";
+  return null;
+}
+/** Les prochains jours ouvrables, pour que Clara ne se trompe pas de date. */
+export function nextBusinessDays(count: number, now = new Date()): string[] {
+  const out: string[] = [];
+  const d = new Date(`${mtlToday(now)}T12:00:00Z`);
+  while (out.length < count) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    if (d.getUTCDay() !== 0 && d.getUTCDay() !== 6) out.push(d.toISOString().slice(0, 10));
+  }
+  return out;
+}
+
 /** En-tête du message : type de rencontre, format et état des documents. */
 export function rdvHead(type: string, format = "", docs = ""): string {
   const bits = [format, docs].filter(Boolean).join(", ");

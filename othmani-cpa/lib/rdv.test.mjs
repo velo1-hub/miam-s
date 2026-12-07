@@ -1,7 +1,7 @@
 // Essais des mentions de rendez-vous. Lancer : node --test lib/rdv.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { RDV_DOCS, RDV_FORMATS, RDV_TYPES, isRdvConfirmed, parseRdv, setRdvConfirmed, rdvHead, rdvSlot, rdvWish } from "./rdv.ts";
+import { RDV_DOCS, RDV_FORMATS, RDV_TYPES, isRdvConfirmed, parseRdv, setRdvConfirmed, rdvHead, rdvSlot, rdvWish, slotProblem, nextBusinessDays } from "./rdv.ts";
 
 test("une demande complète se relit telle qu'elle a été écrite", () => {
   const msg = rdvHead(RDV_TYPES.consultation, RDV_FORMATS.visio, RDV_DOCS.partie) + "Bonjour,\nje viens d'ouvrir une entreprise." + rdvSlot("2027-01-12", 10 * 60 + 30);
@@ -53,4 +53,24 @@ test("la confirmation du cabinet s'ajoute aux notes et se retire sans toucher au
   assert.equal(isRdvConfirmed(on, { day: "2027-01-12", min: 600 }), false);
   assert.equal(setRdvConfirmed(setRdvConfirmed(on, r, true), r, false), "Rappelée lundi.");
   assert.equal(isRdvConfirmed("", r), false);
+});
+
+test("une plage demandée par Clara est vérifiée : jour ouvrable à venir, 9 h à 16 h 30, aux 30 minutes", () => {
+  const now = new Date("2026-12-07T15:00:00Z"); // lundi 7 décembre, 10 h à Montréal
+  assert.equal(slotProblem("2026-12-08", 630, now), null);
+  assert.equal(slotProblem("2026-12-08", 540, now), null);
+  assert.equal(slotProblem("2026-12-08", 990, now), null);
+  assert.equal(slotProblem("2026-12-07", 630, now), "passe");
+  assert.equal(slotProblem("2026-12-01", 630, now), "passe");
+  assert.equal(slotProblem("2026-12-12", 630, now), "weekend");
+  assert.equal(slotProblem("2026-12-08", 1020, now), "heure");
+  assert.equal(slotProblem("2026-12-08", 510, now), "heure");
+  assert.equal(slotProblem("2026-12-08", 615, now), "heure");
+  assert.equal(slotProblem("2026-13-40", 630, now), "jour");
+  // Tard le soir à Montréal, on est déjà demain en UTC : « aujourd'hui » reste le jour de Montréal.
+  assert.equal(slotProblem("2026-12-08", 630, new Date("2026-12-08T03:30:00Z")), null);
+});
+
+test("les prochains jours ouvrables sautent la fin de semaine", () => {
+  assert.deepEqual(nextBusinessDays(6, new Date("2026-12-10T15:00:00Z")), ["2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"]);
 });

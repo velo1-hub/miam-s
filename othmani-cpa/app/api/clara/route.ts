@@ -1,7 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { backendOn, foreignOrigin, saveLead } from "@/lib/backend";
-import { claraSystem, leadTool } from "@/lib/claraPrompt";
+import { bookingTool, claraSystem, leadTool } from "@/lib/claraPrompt";
+import { RDV_FORMATS, RDV_TYPES, rdvHead, rdvSlot, slotProblem } from "@/lib/rdv";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -86,7 +87,7 @@ export async function POST(req: Request) {
         model: MODEL,
         max_tokens: 1500,
         system,
-        tools: backendOn() ? [leadTool] : [],
+        tools: backendOn() ? [leadTool, bookingTool] : [],
         messages,
       });
       if (res.stop_reason === "refusal") break;
@@ -103,12 +104,31 @@ export async function POST(req: Request) {
         const s = (k: string) => (typeof a[k] === "string" ? (a[k] as string) : "");
         let out: string;
         let bad = false;
-        if (u.name !== leadTool.name) { out = "Outil inconnu."; bad = true; }
+        if (u.name !== leadTool.name && u.name !== bookingTool.name) { out = "Outil inconnu."; bad = true; }
         else if (a.accord !== true) { out = "Refusé : il faut l'accord explicite de la personne avant d'enregistrer."; bad = true; }
         else if (!s("nom") || (!s("courriel") && !s("telephone"))) { out = "Refusé : il manque le nom, ou un courriel ou un téléphone."; bad = true; }
+        else if (u.name === bookingTool.name) {
+          const type = Object.hasOwn(RDV_TYPES, s("type")) ? RDV_TYPES[s("type") as keyof typeof RDV_TYPES] : RDV_TYPES.consultation;
+          const format = Object.hasOwn(RDV_FORMATS, s("format")) ? RDV_FORMATS[s("format") as keyof typeof RDV_FORMATS] : "";
+          const hm = /^(\d{1,2}):(\d{2})$/.exec(s("heure"));
+          const min = hm ? Number(hm[1]) * 60 + Number(hm[2]) : NaN;
+          const why = slotProblem(s("jour"), min);
+          if (why) {
+            bad = true;
+            out = why === "weekend" ? "Refusé : ce jour tombe une fin de semaine. Demandez un jour du lundi au vendredi."
+              : why === "passe" ? "Refusé : ce jour est aujourd'hui ou déjà passé. Demandez un jour à partir de demain."
+              : why === "heure" ? "Refusé : l'heure doit être entre 9 h et 16 h 30, à l'heure ou à la demie. Demandez une autre heure."
+              : "Refusé : le jour n'est pas une date valide (AAAA-MM-JJ). Vérifiez avec la liste des prochains jours ouvrables.";
+          } else {
+            const head = rdvHead(type, format), tail = rdvSlot(s("jour"), min);
+            const r = await saveLead({ source: "clara", lang, name: s("nom"), email: s("courriel"), phone: s("telephone"), audience: s("pour"), topic: `Rendez-vous : ${type}`, message: head + s("resume").trim().slice(0, 4000 - head.length - tail.length) + tail });
+            if (r.ok) { lead = true; out = "Demande de rendez-vous enregistrée pour ce jour et cette heure. Dites à la personne que sa demande est transmise et que le cabinet communiquera avec elle pour la confirmer. Ne dites jamais que le rendez-vous est confirmé ou réservé."; }
+            else { bad = true; out = r.code === "email_invalid" ? "Le courriel semble invalide : redemandez-le." : "L'enregistrement a échoué. Invitez la personne à utiliser la page de demande de rendez-vous ou à téléphoner au cabinet."; }
+          }
+        }
         else {
           const r = await saveLead({ source: "clara", lang, name: s("nom"), email: s("courriel"), phone: s("telephone"), audience: s("pour"), topic: s("sujet"), message: s("resume") });
-          if (r.ok) { lead = true; out = "Demande enregistrée. Confirmez à la personne que l'équipe la contactera pour convenir d'un moment. Ne donnez aucune date ni heure."; }
+          if (r.ok) { lead = true; out = "Demande enregistrée. Confirmez à la personne que l'équipe la contactera pour convenir d'un moment."; }
           else { bad = true; out = r.code === "email_invalid" ? "Le courriel semble invalide : redemandez-le." : "L'enregistrement a échoué. Invitez la personne à écrire par la page contact ou à téléphoner au cabinet."; }
         }
         results.push({ type: "tool_result", tool_use_id: u.id, content: out, is_error: bad });
