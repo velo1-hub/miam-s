@@ -611,3 +611,231 @@ button.lead-card:hover {
 .talk > .muted {
   padding: 0 14px 12px;
 }
+
+/* Rendez-vous : calendrier du mois */
+.cal-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.cal {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  min-width: 0;
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.cal-title {
+  font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: capitalize;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  padding-left: 4px;
+}
+.cal-nav .icon-btn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.cal-dow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding: 4px 0 6px;
+}
+.cal-cell {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  min-height: 56px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.cal-cell.we {
+  background: #f7f8fb;
+}
+.cal-cell.out {
+  background: transparent;
+  border-color: transparent;
+}
+.cal-cell.out .cal-num,
+.cal-cell.past .cal-num {
+  color: var(--muted);
+}
+.cal-cell.out {
+  opacity: 0.55;
+}
+.cal-cell:hover {
+  border-color: var(--sky);
+}
+.cal-cell:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 1px;
+}
+.cal-num {
+  font-size: 14px;
+  font-weight: 600;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 50%;
+  text-align: center;
+  flex: none;
+}
+.cal-cell.today .cal-num {
+  background: var(--navy);
+  color: #fff;
+}
+.cal-cell.sel {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 2px #56bfdc66;
+  opacity: 1;
+}
+.cal-marks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Téléphone : un point par rendez-vous. Plein = planifié, cercle pointillé = à confirmer. */
+.cal-ev {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--navy);
+  font-size: 0;
+  flex: none;
+}
+.cal-ev.dim {
+  background: #b9bccb;
+}
+.cal-ev.wish {
+  background: #fff8e6;
+  border: 1.5px dashed #b7791f;
+  width: 9px;
+  height: 9px;
+}
+.cal-more {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1;
+}
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 2px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cal-legend .cal-ev.wish {
+  margin-left: 10px;
+}
+.cal-wrap .day-num {
+  text-transform: none;
+}
+@media (min-width: 900px) {
+  .cal-wrap {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  .page:has(.cal-wrap) {
+    max-width: 1240px;
+  }
+  .cal {
+    padding: 18px;
+  }
+  .cal-cell {
+    min-height: 104px;
+    align-items: stretch;
+    padding: 6px;
+    gap: 4px;
+  }
+  .cal-num {
+    align-self: flex-start;
+  }
+  .cal-marks {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .cal-grid .cal-ev {
+    width: auto;
+    height: auto;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.3;
+    padding: 2px 5px;
+    color: #fff;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cal-grid .cal-ev b {
+    font-weight: 600;
+  }
+  .cal-grid .cal-ev.dim {
+    background: #eceef4;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .cal-grid .cal-ev.wish {
+    background: #fff8e6;
+    color: #8a5a12;
+    border: 1px dashed #b7791f;
+  }
+  .cal-more {
+    font-size: 11px;
+    text-align: left;
+    padding-left: 4px;
+  }
+  .cal-wrap > .day {
+    position: sticky;
+    top: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .cal-nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .cal-title {
+    flex-basis: 100%;
+  }
+}
