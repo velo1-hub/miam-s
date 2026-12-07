@@ -1,0 +1,34 @@
+/* Connexion par code d'accès */
+.code-input {
+  position: relative;
+}
+.code-input input {
+  padding-right: 48px;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+.code-eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.row-actions.start {
+  justify-content: flex-start;
+}
+.eyebrow.raw::first-letter {
+  text-transform: none;
+}
+/* Écrans tactiles : pas d'effet de survol qui reste collé après un toucher */
+@media (hover: none) {
+  .nav-item:hover:not(.on),
+  .me:hover:not(.on) {
+    background: transparent;
+    color: #cdd5db;
+  }
+}
