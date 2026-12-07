@@ -235,7 +235,7 @@ function Workspace({ email, staffName }: { email: string; staffName: string }) {
         ) : section === "prospects" ? (
           <>
             <SectionHead title="Prospects" sub="Formulaire du site, Clara, appels et visites. Rien n'est confirmé sans le cabinet.">{refresh}</SectionHead>
-            <Leads leads={store.leads} filter={leadFilter} setFilter={(f) => { setFocusLead(null); setLeadFilter(f); }} focusId={focusLead} patch={patchLead} onAdd={addLead} onCreateDossier={acceptLead} />
+            <Leads leads={store.leads} filter={leadFilter} setFilter={(f) => { setFocusLead(null); setLeadFilter(f); }} focusId={focusLead} patch={patchLead} onAdd={addLead} onCreateDossier={acceptLead} onCalendar={openCalendar} />
           </>
         ) : section === "dossiers" ? (
           <>
@@ -265,7 +265,7 @@ function Workspace({ email, staffName }: { email: string; staffName: string }) {
         ) : section === "calendrier" ? (
           <>
             <SectionHead title="Calendrier" sub="Le mois d'un coup d'œil. Ouvrez un jour pour voir qui est libre, heure par heure." />
-            <Calendar store={store} ui={cal} setUi={setCal} openDossier={openDossier} />
+            <Calendar store={store} ui={cal} setUi={setCal} openDossier={openDossier} openLead={openLead} />
           </>
         ) : (
           <>

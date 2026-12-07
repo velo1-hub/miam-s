@@ -1,5 +1,6 @@
 "use client";
 import { QUESTIONS } from "./questionnaire";
+import { RDV_DOCS, RDV_FORMATS, RDV_TYPES, rdvHead, rdvSlot } from "./rdv";
 /**
  * Mode démonstration (code 0000) : un faux client de base de données, en mémoire, avec des
  * données fictives. Rien n'est lu ni écrit dans la vraie base, et tout s'efface à la fermeture
@@ -44,6 +45,9 @@ function seed(): Record<string, Row[]> {
     leads: [
       { id: "l1", created_at: ago(0.1), source: "clara", lang: "fr", name: "Jean Lavoie", email: "jean.lavoie@exemple.ca", phone: "514 555-0142", audience: "moi", topic: "Lettre de Revenu Québec", message: "A reçu un avis de cotisation et souhaite être rappelé. Préfère la fin de journée (préférence notée, non confirmée).", status: "nouveau", notes: "" },
       { id: "l2", created_at: ago(1), source: "contact", lang: "en", name: "Sarah Cohen", email: "sarah.cohen@example.ca", phone: null, audience: "entreprise", topic: null, message: "We are incorporating next month and need help with GST/QST registration.", status: "contacte", notes: "Rappelée. Attend ses documents d'incorporation." },
+      // Demandes de rendez-vous faites sur le site (calendrier, plages de 30 minutes) : la deuxième tombe sur un rendez-vous déjà confirmé.
+      { id: "l4", created_at: ago(0.2), source: "contact", lang: "fr", name: "Nadia Fortin", email: "nadia.fortin@exemple.ca", phone: "514 555-0118", audience: "moi", topic: `Rendez-vous : ${RDV_TYPES.declaration}`, message: rdvHead(RDV_TYPES.declaration, RDV_FORMATS.personne, RDV_DOCS.partie) + "Première déclaration depuis l'achat de mon condo. J'aimerais savoir quoi apporter." + rdvSlot(mtlDay(biz(2)), 10 * 60 + 30), status: "nouveau", notes: "" },
+      { id: "l5", created_at: ago(0.4), source: "contact", lang: "en", name: "Daniel Roy", email: "daniel.roy@example.ca", phone: null, audience: "entreprise", topic: `Rendez-vous : ${RDV_TYPES.consultation}`, message: rdvHead(RDV_TYPES.consultation, RDV_FORMATS.visio, RDV_DOCS.non) + "We run a small renovation company and would like to review our bookkeeping." + rdvSlot(mtlDay(biz(1)), 10 * 60), status: "nouveau", notes: "" },
       { id: "l3", created_at: ago(2), source: "telephone", lang: "fr", name: "Karim Benali", email: null, phone: "438 555-0177", audience: "moi", topic: "Travailleur autonome", message: "Chauffeur à son compte, première déclaration avec revenus d'entreprise.", status: "rdv_a_confirmer", notes: "" },
     ],
     dossiers: [

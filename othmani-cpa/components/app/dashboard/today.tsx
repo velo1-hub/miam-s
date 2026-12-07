@@ -1,7 +1,8 @@
 "use client";
 import { useMemo, type ReactNode } from "react";
 import { STEPS5, fmtDate, step5 } from "../shared";
-import { Avatar, Box, Eyebrow, Icon, STAGE_INK, STAGE_TONE, WAIT_RULE, box, daySentence, daysUntil, docsToCheck, dueInfo, isLate, isSoon, link, money, plural, receiptsToCheck, smallBtn, waitOf, type DFilter, type Lead, type OpenDossier, type Section, type ShowReceipts, type Store, type Task } from "./common";
+import { isPastReq, leadReq, reqWhen } from "./agenda";
+import { Avatar, Box, Eyebrow, Icon, STAGE_INK, STAGE_TONE, WAIT_RULE, box, daySentence, daysUntil, docsToCheck, dueInfo, isLate, isOpenLead, isSoon, link, money, plural, receiptsToCheck, smallBtn, waitOf, type DFilter, type Lead, type OpenDossier, type Section, type ShowReceipts, type Store, type Task } from "./common";
 import { paidThisMonth, sumCents } from "./invoices";
 
 type Tone = "review" | "info" | "warn" | "late";
@@ -157,7 +158,10 @@ export function Today({ store, staffName, firstName, demo, refresh, openDossier,
     ...once(c.review.map((d) => ({ key: d.id, name: d.client_name, label: `À réviser · ${d.title}`, tone: "review" as const, onClick: () => openDossier(d.id) }))),
     ...toCheck.map((f) => ({ key: `f-${f.id}`, name: name(f.dossier_id), label: `Document à vérifier · ${f.name}`, tone: "info" as const, onClick: () => openDossier(f.dossier_id, "documents"), action: f.request_id ? <button type="button" onClick={() => markReceived(f.request_id!)} className={`${smallBtn} shrink-0`}>Marquer reçu</button> : undefined })),
     ...receiptGroups.map(([id, list]) => ({ key: `rc-${id}`, name: name(id), label: list.length > 1 ? `${list.length} reçus à vérifier` : `Reçu à vérifier · ${list[0].vendor?.trim() || "commerçant non lu"}`, tone: "info" as const, onClick: () => showReceipts({ dossier: id }) })),
-    ...c.fresh.map((l) => ({ key: `l-${l.id}`, name: l.name, label: "Prospect à approuver", tone: "warn" as const, onClick: () => openLead(l.id) })),
+    // Demandes de rendez-vous faites sur le site, la plus proche d'abord ; puis les autres nouveaux prospects.
+    ...once(store.leads.filter(isOpenLead).map((l) => ({ l, r: leadReq(l) })).filter((x) => x.r && !isPastReq(x.r)).sort((a, b) => a.r!.day.localeCompare(b.r!.day) || (a.r!.min ?? 0) - (b.r!.min ?? 0))
+      .map(({ l, r }) => ({ key: `l-${l.id}`, name: l.name, label: `Rendez-vous demandé sur le site · ${reqWhen(r!)} · à confirmer`, tone: "warn" as const, onClick: () => openLead(l.id) }))),
+    ...once(c.fresh.map((l) => ({ key: `l-${l.id}`, name: l.name, label: "Prospect à approuver", tone: "warn" as const, onClick: () => openLead(l.id) }))),
     ...once(c.open.filter(isSoon).sort((a, b) => a.due_date!.localeCompare(b.due_date!)).map((d) => ({ key: d.id, name: d.client_name, label: `Échéance ${dueInfo(d.due_date!).text.toLowerCase()} · ${d.title}`, tone: "info" as const, onClick: () => openDossier(d.id) }))),
   ];
   const day = new Intl.DateTimeFormat("fr-CA", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Montreal" }).format(new Date());

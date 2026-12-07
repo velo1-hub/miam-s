@@ -3,6 +3,7 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type S
 import { real, supabase } from "@/lib/supabase";
 import { demoRole } from "@/lib/demo";
 import { LoadError, Skeleton, toast, type Doc, type DocRequest, type Dossier, type Receipt } from "../shared";
+import { parseRdv } from "@/lib/rdv";
 import { minOf, mtlISO } from "./caltime";
 /* ───────────── Types ───────────── */
 export type Lead = {
@@ -96,7 +97,8 @@ export const telto = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 export const mailQuery = (subject: string, body: string) => `?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 export const origin = () => (typeof window === "undefined" ? "" : window.location.origin);
 export const isOpenLead = (l: Lead) => !["client", "ferme"].includes(l.status);
-export const leadMatches = (l: Lead, f: string) => (f === "tous" ? true : f === "ouverts" ? isOpenLead(l) : l.status === f);
+/** « RDV à confirmer » réunit le statut du même nom et les prospects ouverts qui ont demandé un rendez-vous sur le site. */
+export const leadMatches = (l: Lead, f: string) => (f === "tous" ? true : f === "ouverts" ? isOpenLead(l) : f === "rdv_a_confirmer" ? l.status === f || (isOpenLead(l) && parseRdv(l.message) !== null) : l.status === f);
 
 /** Échéance en mots : « En retard de 3 j », « Aujourd'hui », « Dans 5 j ». */
 export function dueInfo(iso: string): { text: string; late: boolean; soon: boolean } {

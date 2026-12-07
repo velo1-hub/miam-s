@@ -7,14 +7,17 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type D
 import { supabase } from "@/lib/supabase";
 import { OFFICE_HOURS, fmtDate, type Appointment, type Dossier } from "../shared";
 import { Dialog, Eyebrow, box, link, newId, norm, plural, removeBtn, rows, smallBtn, todayISO, useLoad, type OpenDossier, type Store, type Task } from "./common";
-import { CLOSE_MIN, DURATIONS, MODES, MODE_LABEL, OFF_HOURS_CONFIRM, OPEN_MIN, PART_LABEL, addAppointment, bookingPatch, cancelPatch, dayText, durationOf, inOfficeHours, isOpenDay, patchAppointment, whenText, type CalUi, type SetAppointments } from "./agenda";
+import { CLOSE_MIN, DURATIONS, MODES, MODE_LABEL, OFF_HOURS_CONFIRM, OPEN_MIN, PART_LABEL, addAppointment, bookingPatch, cancelPatch, dayText, durationOf, inOfficeHours, isOpenDay, patchAppointment, reqMode, reqSpan, reqTime, reqWhen, webRequests, whenText, type CalUi, type SetAppointments, type WebReq } from "./agenda";
 import { clashes, fmtDuration, fmtMin, freeRanges, layout, monthWeeks, mtlParts, sameDayInMonth, shiftDay, shiftMonth } from "./caltime";
 
 /* ───────────── Données du calendrier ───────────── */
 /** Rendez-vous confirmé, placé dans la journée : `start` et `end` en minutes, à l'heure de Montréal. */
 type Ev = { id: string; a: Appointment; d: Dossier; day: string; start: number; end: number; who: string };
-type DayData = { evs: Ev[]; dues: Dossier[]; tasks: Task[]; wishes: Appointment[] };
-const NO_DAY: DayData = { evs: [], dues: [], tasks: [], wishes: [] };
+/** Demande faite sur le site, avec ce qu'elle recoupe ce jour-là : rendez-vous confirmés et autres demandes. */
+type Req = WebReq & { hits: string[] };
+type DayData = { evs: Ev[]; dues: Dossier[]; tasks: Task[]; wishes: Appointment[]; reqs: Req[] };
+const NO_DAY: DayData = { evs: [], dues: [], tasks: [], wishes: [], reqs: [] };
+const REQ = { bg: "#fff4e5", bar: "#b45309", ink: "#6b3d00" };
 
 /** Couleurs des membres de l'équipe, dans l'ordre de la liste. Le texte foncé reste lisible sur le fond clair (contraste AA). */
 const TONES = [
@@ -55,7 +58,7 @@ function useAgenda(store: Store) {
   const data = useMemo(() => {
     const byId = new Map(store.dossiers.map((d) => [d.id, d]));
     const days = new Map<string, DayData>();
-    const at = (day: string) => { let x = days.get(day); if (!x) days.set(day, (x = { evs: [], dues: [], tasks: [], wishes: [] })); return x; };
+    const at = (day: string) => { let x = days.get(day); if (!x) days.set(day, (x = { evs: [], dues: [], tasks: [], wishes: [], reqs: [] })); return x; };
     const pending: { a: Appointment; d: Dossier }[] = [];
     for (const a of list ?? []) {
       const d = byId.get(a.dossier_id);
@@ -72,14 +75,25 @@ function useAgenda(store: Store) {
     for (const t of store.tasks) if (!t.done && t.due_date && byId.has(t.dossier_id)) at(t.due_date).tasks.push(t);
     for (const x of days.values()) x.evs.sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
     pending.sort((x, y) => x.a.created_at.localeCompare(y.a.created_at));
-    return { byId, days, pending };
-  }, [list, store.dossiers, store.tasks]);
+    // Demandes faites sur le site : placées sur leur jour, avec ce qu'elles recoupent. Rien n'est réservé d'office.
+    const reqs: Req[] = webRequests(store.leads, store.dossiers, list ? new Set(list.map((a) => a.dossier_id)) : null).map((w) => ({ ...w, hits: [] }));
+    for (const q of reqs) at(q.r.day).reqs.push(q);
+    for (const x of days.values()) for (const q of x.reqs) {
+      if (q.r.min === null) continue;
+      const { start, end } = reqSpan(q.r);
+      q.hits = [
+        ...clashes(x.evs, start, end).map((e) => `${e.who || "sans responsable"} a déjà ${e.d.client_name} de ${fmtMin(e.start)} à ${fmtMin(e.end)}`),
+        ...x.reqs.filter((o) => o !== q && o.r.min !== null && reqSpan(o.r).start < end && start < reqSpan(o.r).end).map((o) => `${o.l.name} demande aussi ${fmtMin(o.r.min!)}`),
+      ];
+    }
+    return { byId, days, pending, reqs };
+  }, [list, store.dossiers, store.tasks, store.leads]);
   return { load, setList, ...data };
 }
 type Agenda = ReturnType<typeof useAgenda>;
 
 /* ───────────── Calendrier ───────────── */
-export function Calendar({ store, ui, setUi, openDossier }: { store: Store; ui: CalUi; setUi: Dispatch<SetStateAction<CalUi>>; openDossier: OpenDossier }) {
+export function Calendar({ store, ui, setUi, openDossier, openLead }: { store: Store; ui: CalUi; setUi: Dispatch<SetStateAction<CalUi>>; openDossier: OpenDossier; openLead: (id: string) => void }) {
   const agenda = useAgenda(store);
   const tone = (who: string) => { const i = store.team.indexOf(who); return i < 0 ? NEUTRAL : TONES[i % TONES.length]; };
   const pick = (a: Appointment) => {
@@ -91,14 +105,14 @@ export function Calendar({ store, ui, setUi, openDossier }: { store: Store; ui: 
   // En revenant de la journée, le focus retourne sur le jour dans la grille.
   const cameFromDay = useRef(false);
   useEffect(() => { cameFromDay.current = ui.view === "jour"; }, [ui.view]);
-  const pendingPanel = <Pending agenda={agenda} ready={ready} current={ui.request} onPick={pick} />;
+  const pendingPanel = <div className="space-y-4"><Pending agenda={agenda} ready={ready} current={ui.request} onPick={pick} /><WebRequests agenda={agenda} onDay={(day) => setUi((u) => ({ ...u, view: "jour", day }))} openLead={openLead} /></div>;
   return (
     <div>
       {failed && <p role="alert" className={`mb-3 ${warnBox}`}>Les rendez-vous n'ont pas pu être chargés. Les échéances et les tâches restent affichées. <button type="button" className="font-semibold underline underline-offset-4" onClick={() => agenda.load.reload()}>Réessayer</button></p>}
       {ui.view === "mois"
-        ? <Month focusCell={cameFromDay.current} store={store} agenda={agenda} ui={ui} setUi={setUi} tone={tone} openDossier={openDossier} onPick={pick} side={pendingPanel} />
-        : <Day store={store} agenda={agenda} ui={ui} setUi={setUi} tone={tone} openDossier={openDossier} side={pendingPanel} />}
-      <p className="mt-4 text-xs text-muted">Heures affichées : heure de Montréal. Ouverture du cabinet : {HOURS_TEXT}. Les jours fériés ne sont pas pris en compte. Aucun calendrier externe n'est relié.</p>
+        ? <Month focusCell={cameFromDay.current} store={store} agenda={agenda} ui={ui} setUi={setUi} tone={tone} openDossier={openDossier} openLead={openLead} onPick={pick} side={pendingPanel} />
+        : <Day store={store} agenda={agenda} ui={ui} setUi={setUi} tone={tone} openDossier={openDossier} openLead={openLead} side={pendingPanel} />}
+      <p className="mt-4 text-xs text-muted">Heures affichées : heure de Montréal. Ouverture du cabinet : {HOURS_TEXT}. Les jours fériés ne sont pas pris en compte. Aucun calendrier externe n'est relié. Les demandes faites sur le site ne réservent rien : une plage n'est prise qu'une fois le rendez-vous enregistré ici.</p>
     </div>
   );
 }
@@ -129,6 +143,40 @@ function Pending({ agenda, ready, current, onPick }: { agenda: Agenda; ready: bo
   );
 }
 
+/* ───────────── Demandes du site ───────────── */
+/** Ligne d'une demande du site : heure, personne, ce qu'elle recoupe, et le geste suivant. */
+function ReqLine({ q, withDay = false, openLead, onBook, onDay }: { q: Req; withDay?: boolean; openLead: (id: string) => void; onBook?: (q: Req) => void; onDay?: (day: string) => void }) {
+  const mode = reqMode(q.r);
+  return (
+    <div data-webreq={q.l.id} className="text-sm">
+      <p className="font-semibold text-ink"><span className="first-letter:uppercase">{withDay ? reqWhen(q.r) : reqTime(q.r)}</span> · {q.l.name}{q.past && <span className="ml-2 rounded-full bg-[#eef0f6] px-2 py-0.5 text-xs font-semibold text-ink">Date passée</span>}</p>
+      <p className="text-muted">{[q.dossier ? "Prospect accepté, rendez-vous à réserver" : "Prospect, à confirmer", q.r.type, mode && MODE_LABEL[mode]].filter(Boolean).join(" · ")}</p>
+      {q.hits.length > 0 && <p data-webreq-clash className={`mt-1.5 ${warnBox}`}><strong className="font-semibold">Plage déjà prise.</strong> {q.hits.join(" ; ")}.</p>}
+      <div className="mt-2 flex flex-wrap gap-2">
+        {onDay && <button type="button" onClick={() => onDay(q.r.day)} className={smallBtn}>Voir la journée</button>}
+        {onBook && q.dossier && <button type="button" onClick={() => onBook(q)} className="btn-primary min-h-11 px-4 py-2 text-sm">Réserver cette plage</button>}
+        <button type="button" onClick={() => openLead(q.l.id)} aria-label={`Voir le prospect ${q.l.name}`} className={smallBtn}>Voir le prospect</button>
+      </div>
+    </div>
+  );
+}
+function WebRequests({ agenda, onDay, openLead }: { agenda: Agenda; onDay: (day: string) => void; openLead: (id: string) => void }) {
+  return (
+    <section aria-labelledby="cal-web" className={box}>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <Eyebrow><span id="cal-web">Demandes du site web</span></Eyebrow>
+        {agenda.reqs.length > 0 && <span className="rounded-full bg-[#fff4e5] px-2.5 py-1 text-xs font-semibold text-[#6b3d00]">{agenda.reqs.length}</span>}
+      </div>
+      {agenda.reqs.length === 0 ? <p className="text-sm text-muted">Aucune demande de rendez-vous du site à confirmer.</p> : (
+        <ul className="space-y-3">
+          {agenda.reqs.map((q) => <li key={q.l.id} className="rounded-xl border border-line p-3"><ReqLine q={q} withDay openLead={openLead} onDay={onDay} /></li>)}
+        </ul>
+      )}
+      <p className="mt-3 border-t border-line pt-3 text-xs text-muted">Jour et heure choisis par la personne sur le site. Rien n'est confirmé ni réservé tant que le cabinet ne l'a pas fait.</p>
+    </section>
+  );
+}
+
 function Legend({ team, tone, extra = false }: { team: string[]; tone: (who: string) => { bg: string; bar: string }; extra?: boolean }) {
   const sw = "inline-block h-3.5 w-3.5 shrink-0 rounded-[4px] border";
   return (
@@ -138,6 +186,7 @@ function Legend({ team, tone, extra = false }: { team: string[]; tone: (who: str
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} rotate-45 !rounded-[2px] border-navy bg-[#e9e8f7]`} />Échéance d'un dossier</li>
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} border-[#6b6f8a] bg-[#eef0f6]`} />Tâche datée</li>
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} !rounded-full border-[#b45309] bg-[#fff4e5]`} />Date souhaitée par un client</li>
+        <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} border-dashed border-[#b45309] bg-[#fff4e5]`} />Demande du site web, à confirmer</li>
         <li className="flex items-center gap-1.5"><span aria-hidden="true" className={`${sw} border-line`} style={{ background: HATCH }} />Bureau fermé</li>
       </>}
     </ul>
@@ -145,7 +194,7 @@ function Legend({ team, tone, extra = false }: { team: string[]; tone: (who: str
 }
 
 /* ───────────── Mois ───────────── */
-type ViewProps = { store: Store; agenda: Agenda; ui: CalUi; setUi: Dispatch<SetStateAction<CalUi>>; tone: (who: string) => { bg: string; bar: string; ink: string }; openDossier: OpenDossier; side: ReactNode };
+type ViewProps = { store: Store; agenda: Agenda; ui: CalUi; setUi: Dispatch<SetStateAction<CalUi>>; tone: (who: string) => { bg: string; bar: string; ink: string }; openDossier: OpenDossier; openLead: (id: string) => void; side: ReactNode };
 
 function daySummary(x: DayData, day: string, today: string): string {
   const parts = [
@@ -154,12 +203,13 @@ function daySummary(x: DayData, day: string, today: string): string {
     x.dues.length > 0 && plural(x.dues.length, "échéance", "échéances"),
     x.tasks.length > 0 && plural(x.tasks.length, "tâche", "tâches"),
     x.wishes.length > 0 && plural(x.wishes.length, "date souhaitée par un client", "dates souhaitées par des clients"),
+    x.reqs.length > 0 && plural(x.reqs.length, "demande du site web à confirmer", "demandes du site web à confirmer"),
     !isOpenDay(day) && "bureau fermé",
   ].filter(Boolean);
   return `${dayText(day, true)}${parts.length ? `, ${parts.join(", ")}` : ", rien de prévu"}`;
 }
 
-function Month({ store, agenda, ui, setUi, tone, openDossier, side, onPick, focusCell }: ViewProps & { onPick: (a: Appointment) => void; focusCell: boolean }) {
+function Month({ store, agenda, ui, setUi, tone, openDossier, openLead, side, onPick, focusCell }: ViewProps & { onPick: (a: Appointment) => void; focusCell: boolean }) {
   const today = todayISO();
   const month = ui.day.slice(0, 7);
   const weeks = useMemo(() => monthWeeks(month), [month]);
@@ -208,6 +258,7 @@ function Month({ store, agenda, ui, setUi, tone, openDossier, side, onPick, focu
                 const out = !day.startsWith(month), closed = !isOpenDay(day), isToday = day === today, chosen = day === ui.day;
                 const items = [
                   ...x.evs.map((e) => ({ key: e.id, kind: "rdv" as const, text: `${fmtMin(e.start)} ${e.d.client_name}`, who: e.who })),
+                  ...x.reqs.map((q) => ({ key: `q${q.l.id}`, kind: "req" as const, text: `${q.r.min !== null ? `${fmtMin(q.r.min)} ` : ""}${q.l.name} · à confirmer`, who: "" })),
                   ...x.dues.map((d) => ({ key: `d${d.id}`, kind: "due" as const, text: `Échéance · ${d.client_name}`, who: "" })),
                   ...x.tasks.map((t) => ({ key: `t${t.id}`, kind: "task" as const, text: `Tâche · ${t.label}`, who: "" })),
                 ];
@@ -226,14 +277,14 @@ function Month({ store, agenda, ui, setUi, tone, openDossier, side, onPick, focu
                     {/* Grand écran : libellés. Petit écran : points. */}
                     <ul aria-hidden="true" className="mt-1 hidden space-y-0.5 sm:block">
                       {shown.map((it) => (
-                        <li key={it.key} data-marker={it.kind} className="truncate rounded-[5px] border-l-[3px] px-1 py-px text-[0.7rem] leading-4 font-medium"
-                          style={it.kind === "rdv" ? { background: tone(it.who).bg, borderColor: tone(it.who).bar, color: tone(it.who).ink } : it.kind === "due" ? { background: "#e9e8f7", borderColor: "#2a2a5c", color: "#2a2a5c" } : { background: "#eef0f6", borderColor: "#6b6f8a", color: "#1b1d33" }}>{it.text}</li>
+                        <li key={it.key} data-marker={it.kind} className={`truncate rounded-[5px] border-l-[3px] px-1 py-px text-[0.7rem] leading-4 font-medium ${it.kind === "req" ? "border-dashed" : ""}`}
+                          style={it.kind === "req" ? { background: REQ.bg, borderColor: REQ.bar, color: REQ.ink } : it.kind === "rdv" ? { background: tone(it.who).bg, borderColor: tone(it.who).bar, color: tone(it.who).ink } : it.kind === "due" ? { background: "#e9e8f7", borderColor: "#2a2a5c", color: "#2a2a5c" } : { background: "#eef0f6", borderColor: "#6b6f8a", color: "#1b1d33" }}>{it.text}</li>
                       ))}
                       {items.length > shown.length && <li data-more className="px-1 text-[0.7rem] leading-4 font-semibold text-muted">+{items.length - shown.length}</li>}
                     </ul>
                     {items.length > 0 && (
                       <div aria-hidden="true" className="mt-1 flex flex-wrap items-center gap-[3px] sm:hidden">
-                        {items.slice(0, 4).map((it) => <span key={it.key} className={`h-2 w-2 border ${it.kind === "rdv" ? "rounded-full" : it.kind === "due" ? "rotate-45 rounded-[1px]" : "rounded-[2px]"}`} style={it.kind === "rdv" ? { background: tone(it.who).bar, borderColor: tone(it.who).bar } : it.kind === "due" ? { background: "#2a2a5c", borderColor: "#2a2a5c" } : { background: "#eef0f6", borderColor: "#6b6f8a" }} />)}
+                        {items.slice(0, 4).map((it) => <span key={it.key} className={`h-2 w-2 border ${it.kind === "req" ? "rounded-full border-dashed" : it.kind === "rdv" ? "rounded-full" : it.kind === "due" ? "rotate-45 rounded-[1px]" : "rounded-[2px]"}`} style={it.kind === "req" ? { background: REQ.bg, borderColor: REQ.bar } : it.kind === "rdv" ? { background: tone(it.who).bar, borderColor: tone(it.who).bar } : it.kind === "due" ? { background: "#2a2a5c", borderColor: "#2a2a5c" } : { background: "#eef0f6", borderColor: "#6b6f8a" }} />)}
                         {items.length > 4 && <span className="text-[0.6rem] leading-none font-semibold text-muted">+{items.length - 4}</span>}
                       </div>
                     )}
@@ -252,7 +303,7 @@ function Month({ store, agenda, ui, setUi, tone, openDossier, side, onPick, focu
             <button type="button" onClick={() => open(ui.day)} className="btn-primary min-h-11 px-4 py-2 text-sm">Voir la journée, heure par heure</button>
           </div>
           {!isOpenDay(ui.day) && <p className="mb-2 text-sm text-muted">Bureau fermé ce jour-là.</p>}
-          {sel.evs.length + sel.dues.length + sel.tasks.length + sel.wishes.length === 0 ? <p className="text-sm text-muted">Rien de prévu ce jour-là.</p> : (
+          {sel.evs.length + sel.dues.length + sel.tasks.length + sel.wishes.length + sel.reqs.length === 0 ? <p className="text-sm text-muted">Rien de prévu ce jour-là.</p> : (
             <ul className="divide-y divide-line">
               {sel.evs.map((e) => (
                 <li key={e.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
@@ -260,6 +311,7 @@ function Month({ store, agenda, ui, setUi, tone, openDossier, side, onPick, focu
                   <span className="min-w-0 flex-1 basis-48 text-sm"><span className="font-semibold text-ink">{e.d.client_name}</span> <span className="text-muted">· {e.d.title} · {MODE_LABEL[e.a.mode] ?? e.a.mode} · {e.who || NOBODY}</span></span>
                 </li>
               ))}
+              {sel.reqs.map((q) => <li key={q.l.id} className="py-2.5"><ReqLine q={q} openLead={openLead} /></li>)}
               {sel.dues.map((d) => <li key={d.id} className="py-2 text-sm"><button type="button" onClick={() => openDossier(d.id)} className={`${link} inline-flex min-h-11 items-center text-left`}>Échéance : {d.client_name}, {d.title}</button></li>)}
               {sel.tasks.map((t) => <li key={t.id} className="py-2 text-sm"><button type="button" onClick={() => openDossier(t.dossier_id)} className={`${link} inline-flex min-h-11 items-center text-left`}>Tâche : {t.label}{t.assignee ? ` (${t.assignee})` : ""}</button></li>)}
               {sel.wishes.map((a) => (
@@ -278,9 +330,10 @@ function Month({ store, agenda, ui, setUi, tone, openDossier, side, onPick, focu
 }
 
 /* ───────────── Journée ───────────── */
-type Panel = { kind: "book"; who: string; min: number } | { kind: "edit"; id: string };
+type Preset = { dossierId: string; mode: Appointment["mode"] | null };
+type Panel = { kind: "book"; who: string; min: number; preset?: Preset } | { kind: "edit"; id: string };
 
-function Day({ store, agenda, ui, setUi, tone, openDossier, side }: ViewProps) {
+function Day({ store, agenda, ui, setUi, tone, openDossier, openLead, side }: ViewProps) {
   const today = todayISO();
   const day = ui.day;
   const x = agenda.days.get(day) ?? NO_DAY;
@@ -302,8 +355,8 @@ function Day({ store, agenda, ui, setUi, tone, openDossier, side }: ViewProps) {
 
   // La grille couvre les heures d'ouverture, et s'étend d'elle-même pour montrer un rendez-vous pris en dehors.
   const floor = (m: number) => Math.floor(m / 60) * 60, ceil = (m: number) => Math.ceil(m / 60) * 60;
-  const from = Math.max(0, Math.min(OPEN_MIN, wide ? 7 * 60 : OPEN_MIN, ...x.evs.map((e) => floor(e.start))));
-  const to = Math.min(1440, Math.max(CLOSE_MIN, wide ? 21 * 60 : CLOSE_MIN, ...x.evs.map((e) => ceil(e.end))));
+  const from = Math.max(0, Math.min(OPEN_MIN, wide ? 7 * 60 : OPEN_MIN, ...x.evs.map((e) => floor(e.start)), ...x.reqs.filter((q) => q.r.min !== null).map((q) => floor(q.r.min!))));
+  const to = Math.min(1440, Math.max(CLOSE_MIN, wide ? 21 * 60 : CLOSE_MIN, ...x.evs.map((e) => ceil(e.end)), ...x.reqs.filter((q) => q.r.min !== null).map((q) => ceil(reqSpan(q.r).end))));
   const slots = Array.from({ length: Math.ceil((to - from) / SLOT) }, (_, i) => from + i * SLOT);
   const height = slots.length * ROW;
   const now = day === today ? mtlParts(Date.now()).min : -1;
@@ -331,6 +384,16 @@ function Day({ store, agenda, ui, setUi, tone, openDossier, side }: ViewProps) {
             <span><strong className="font-semibold">Demande à placer : {request.d.client_name}</strong>, {request.d.title}, {(MODE_LABEL[request.a.mode] ?? request.a.mode).toLowerCase()}. {wishText(request.a)}. Choisissez un créneau libre.</span>
             <button type="button" onClick={() => setUi((u) => ({ ...u, request: null }))} className={`${link} inline-flex min-h-11 items-center px-1`}>Ne plus placer</button>
           </p>
+        )}
+
+        {x.reqs.length > 0 && (
+          <section data-webreqs aria-labelledby="day-web" className="mt-3 rounded-xl border border-dashed border-[#b45309] bg-white p-3">
+            <p id="day-web" className="pf-eyebrow mb-1">Demandes du site web, à confirmer</p>
+            <ul className="divide-y divide-line">
+              {x.reqs.map((q) => <li key={q.l.id} className="py-2.5"><ReqLine q={q} openLead={openLead} onBook={(w) => setPanel({ kind: "book", who: store.team.includes(w.dossier?.assignee ?? "") ? w.dossier!.assignee! : cols[0] ?? "", min: w.r.min ?? OPEN_MIN, preset: { dossierId: w.dossier!.id, mode: reqMode(w.r) } })} /></li>)}
+            </ul>
+            <p className="mt-1 text-xs text-muted">Les bandes en pointillé de la grille montrent les heures demandées. Pour réserver, acceptez d'abord le prospect : son dossier est ouvert, puis la plage se réserve ici.</p>
+          </section>
         )}
 
         <ul aria-label="Disponibilité de l'équipe" className="mt-3 space-y-1 text-sm text-ink">
@@ -384,6 +447,7 @@ function Day({ store, agenda, ui, setUi, tone, openDossier, side }: ViewProps) {
                         </button>
                       );
                     })}
+                    {x.reqs.filter((q) => q.r.min !== null).map((q) => <div key={q.l.id} aria-hidden="true" data-webreq-band={q.l.id} className="pointer-events-none absolute inset-x-0 z-[1] border-y-2 border-dashed border-[#b45309] bg-[#fff4e5]/60" style={{ top: (q.r.min! - from) * PX, height: (reqSpan(q.r).end - q.r.min!) * PX }}>{c === cols[0] && <span className="block truncate px-1.5 text-[0.7rem] leading-4 font-semibold text-[#6b3d00]">À confirmer · {q.l.name}</span>}</div>)}
                     {mine.map((e) => {
                       const l = lanes.get(e.id)!;
                       const h = Math.max((e.end - e.start) * PX, 22) - 2;
@@ -417,7 +481,7 @@ function Day({ store, agenda, ui, setUi, tone, openDossier, side }: ViewProps) {
       </div>
       <div className="min-w-0">{side}</div>
 
-      {panel?.kind === "book" && <BookDialog key={`${day}-${panel.who}-${panel.min}`} store={store} agenda={agenda} day={day} who={panel.who} min={panel.min} cols={cols} request={ui.request} onPlaced={() => setUi((u) => ({ ...u, request: null }))} onClose={() => setPanel(null)} />}
+      {panel?.kind === "book" && <BookDialog key={`${day}-${panel.who}-${panel.min}-${panel.preset?.dossierId ?? ""}`} preset={panel.preset} store={store} agenda={agenda} day={day} who={panel.who} min={panel.min} cols={cols} request={ui.request} onPlaced={() => setUi((u) => ({ ...u, request: null }))} onClose={() => setPanel(null)} />}
       {panel?.kind === "edit" && editing && <EditDialog key={editing.id} store={store} agenda={agenda} ev={editing} onMoved={(d) => go(d)} openDossier={openDossier} onClose={() => setPanel(null)} />}
     </div>
   );
@@ -457,7 +521,7 @@ function Fields({ id, team, who, setWho, min, setMin, duration, setDuration, not
   );
 }
 
-function BookDialog({ store, agenda, day, who: who0, min: min0, cols, request, onPlaced, onClose }: { store: Store; agenda: Agenda; day: string; who: string; min: number; cols: string[]; request: string | null; onPlaced: () => void; onClose: () => void }) {
+function BookDialog({ store, agenda, day, who: who0, min: min0, cols, request, preset, onPlaced, onClose }: { preset?: Preset; store: Store; agenda: Agenda; day: string; who: string; min: number; cols: string[]; request: string | null; onPlaced: () => void; onClose: () => void }) {
   const id = useId();
   const chosen = request ? agenda.pending.find((p) => p.a.id === request)?.a : undefined;
   const [who, setWho] = useState(who0);
@@ -465,8 +529,8 @@ function BookDialog({ store, agenda, day, who: who0, min: min0, cols, request, o
   const [duration, setDuration] = useState(chosen ? durationOf(chosen) : 30);
   const [note, setNote] = useState("");
   const [q, setQ] = useState("");
-  const [dossierId, setDossierId] = useState("");
-  const [mode, setMode] = useState<Appointment["mode"]>("bureau");
+  const [dossierId, setDossierId] = useState(preset?.dossierId ?? "");
+  const [mode, setMode] = useState<Appointment["mode"]>(preset?.mode ?? "bureau");
   const [err, setErr] = useState("");
   // La demande choisie d'abord, puis celles qui souhaitent ce jour, puis les autres.
   const rank = (a: Appointment) => (a.id === request ? 0 : a.wished_date === day ? 1 : 2);
