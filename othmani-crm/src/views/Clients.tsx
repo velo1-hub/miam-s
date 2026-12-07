@@ -47,7 +47,7 @@ export function Clients() {
       {shown.length === 0 ? (
         dossiers.length === 0 ? (
           <Empty
-            icon="👥"
+            icon="users"
             title="Aucun client pour l'instant"
             text="Ajoutez votre premier client, ou transformez une demande du site en client en un clic."
             action={
@@ -57,7 +57,7 @@ export function Clients() {
             }
           />
         ) : (
-          <Empty icon="🔎" title="Aucun résultat" />
+          <Empty icon="search" title="Aucun résultat" />
         )
       ) : (
         <div className="table">

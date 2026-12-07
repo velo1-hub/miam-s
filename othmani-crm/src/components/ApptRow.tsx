@@ -1,9 +1,10 @@
+import { Icon, type IconName } from './Icon'
 import type { Appt } from '../types'
 import { APPT_STATUS, MODE } from '../labels'
 import { Badge, apptTone } from './ui'
 import { fmtTime } from '../util'
 
-const MODE_ICON: Record<string, string> = { bureau: '🏢', telephone: '📞', video: '💻' }
+const MODE_ICON: Record<string, IconName> = { bureau: 'building', telephone: 'phone', video: 'video' }
 
 export function ApptRow({ a, onOpen, showDate }: { a: Appt; onOpen: (a: Appt) => void; showDate?: boolean }) {
   const start = new Date(a.starts_at)
@@ -18,7 +19,7 @@ export function ApptRow({ a, onOpen, showDate }: { a: Appt; onOpen: (a: Appt) =>
       <div className="appt-main">
         <span className="appt-name">{a.client_name}</span>
         <span className="appt-sub">
-          {MODE_ICON[a.mode]} {MODE[a.mode]}
+          <Icon name={MODE_ICON[a.mode] ?? 'calendar'} size={14} /> {MODE[a.mode]}
           {a.topic ? ` · ${a.topic}` : ''}
         </span>
       </div>

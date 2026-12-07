@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon'
 import { useState } from 'react'
 import { useStore } from '../store'
 import type { Appt } from '../types'
@@ -56,7 +57,7 @@ export function Today() {
       <section className="card">
         <h3 className="card-title">Aujourd'hui</h3>
         {today.length === 0 ? (
-          <Empty icon="☕" title="Aucun rendez-vous aujourd'hui" />
+          <Empty icon="calendar" title="Aucun rendez-vous aujourd'hui" />
         ) : (
           <div className="list">
             {today.map((a) => (
@@ -72,12 +73,12 @@ export function Today() {
             <h3 className="card-title">À traiter</h3>
             {todo > 0 && (
               <button className="link" onClick={() => go('demandes')}>
-                Tout voir →
+                Tout voir <Icon name="arrow-right" size={16} />
               </button>
             )}
           </div>
           {todo === 0 ? (
-            <Empty icon="✨" title="Tout est à jour" text="Les demandes du site et de Clara apparaîtront ici." />
+            <Empty icon="check-circle" title="Tout est à jour" text="Les demandes du site et de Clara apparaîtront ici." />
           ) : (
             <div className="list">
               {requests.slice(0, 3).map((r) => (
@@ -97,7 +98,7 @@ export function Today() {
                   <button key={l.id} className="mini-row" onClick={() => go(`demandes/${l.id}`)}>
                     <span className="mini-main">
                       <strong>{l.name}</strong>
-                      <span>{wants ? `🗓️ RDV demandé : ${bookingWhen(b, true)}` : `${l.topic || 'Nouvelle demande'} · ${ago(l.created_at)}`}</span>
+                      <span>{wants ? `RDV demandé : ${bookingWhen(b, true)}` : `${l.topic || 'Nouvelle demande'} · ${ago(l.created_at)}`}</span>
                     </span>
                     {wants ? <Badge tone="amber">RDV à confirmer</Badge> : <Badge tone={leadTone[l.status]}>{LEAD_STATUS[l.status]}</Badge>}
                   </button>
@@ -110,7 +111,7 @@ export function Today() {
         <section className="card">
           <h3 className="card-title">Prochains rendez-vous</h3>
           {upcoming.length === 0 ? (
-            <Empty icon="📅" title="Rien de prévu pour l'instant" />
+            <Empty icon="calendar" title="Rien de prévu pour l'instant" />
           ) : (
             <div className="list">
               {upcoming.map((a) => (

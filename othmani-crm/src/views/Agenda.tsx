@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon'
 import { useState } from 'react'
 import { useStore } from '../store'
 import type { Appt } from '../types'
@@ -43,11 +44,11 @@ export function Agenda() {
 
       <div className="week-nav">
         <button className="icon-btn" onClick={() => setWeek(addDays(week, -7))} aria-label="Semaine précédente">
-          ‹
+          <Icon name="chevron-left" />
         </button>
         <span className="week-label">Semaine du {label}</span>
         <button className="icon-btn" onClick={() => setWeek(addDays(week, 7))} aria-label="Semaine suivante">
-          ›
+          <Icon name="chevron-right" />
         </button>
         {!thisWeek && (
           <button className="btn ghost small" onClick={() => setWeek(startOfWeek(now))}>
@@ -58,7 +59,7 @@ export function Agenda() {
 
       {pending.length > 0 && (
         <p className="rdv-banner">
-          🗓️ {pending.length} demande{pending.length > 1 ? 's' : ''} de rendez-vous du site à confirmer. Elles apparaissent en pointillé sur leur jour : rien n'est
+          <Icon name="clock" size={16} /> {pending.length} demande{pending.length > 1 ? 's' : ''} de rendez-vous du site à confirmer. Elles apparaissent en pointillé sur leur jour : rien n'est
           réservé tant que vous n'avez pas planifié le rendez-vous.
         </p>
       )}
@@ -95,7 +96,7 @@ export function Agenda() {
                       </div>
                       <div className="appt-main">
                         <span className="appt-name">{lead.name}</span>
-                        <span className="appt-sub">🗓️ Demandé sur le site{booking.req.type ? ` · ${booking.req.type}` : ''}</span>
+                        <span className="appt-sub"><Icon name="clock" size={14} /> Demandé sur le site{booking.req.type ? ` · ${booking.req.type}` : ''}</span>
                       </div>
                     </button>
                   ))}
@@ -107,7 +108,7 @@ export function Agenda() {
       </div>
 
       {appts.length === 0 && pending.length === 0 && (
-        <Empty icon="📅" title="Aucun rendez-vous encore" text="Planifiez un RDV ici ou depuis une demande. Chaque RDV peut être ajouté à Outlook en un clic." />
+        <Empty icon="calendar" title="Aucun rendez-vous encore" text="Planifiez un RDV ici ou depuis une demande. Chaque RDV peut être ajouté à Outlook en un clic." />
       )}
 
       {open && (

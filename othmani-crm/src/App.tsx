@@ -1,3 +1,4 @@
+import { Icon } from './components/Icon'
 import { useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
@@ -153,7 +154,7 @@ function Login() {
               autoFocus
             />
             <button type="button" className="code-eye" onClick={() => setShow((v) => !v)} aria-label={show ? 'Masquer le code' : 'Afficher le code'}>
-              {show ? '🙈' : '👁️'}
+              <Icon name={show ? 'eye-off' : 'eye'} />
             </button>
           </div>
         </label>
@@ -189,10 +190,10 @@ function Shell() {
   const [section, id] = route.split('/')
   const todo = leads.filter((l) => ACTIVE_LEAD.includes(l.status) && l.status !== 'contacte').length + requests.length
   const nav = [
-    { key: 'aujourdhui', label: "Aujourd'hui", icon: '☀️' },
-    { key: 'demandes', label: 'Demandes', icon: '📥', count: todo },
-    { key: 'rdv', label: 'Rendez-vous', icon: '📅' },
-    { key: 'clients', label: 'Clients', icon: '👥' },
+    { key: 'aujourdhui', label: "Aujourd'hui", icon: 'home' as const },
+    { key: 'demandes', label: 'Demandes', icon: 'inbox' as const, count: todo },
+    { key: 'rdv', label: 'Rendez-vous', icon: 'calendar' as const },
+    { key: 'clients', label: 'Clients', icon: 'users' as const },
   ]
   let view
   switch (section) {
@@ -223,7 +224,7 @@ function Shell() {
               onClick={() => go(n.key)}
             >
               <span className="nav-icon" aria-hidden>
-                {n.icon}
+                <Icon name={n.icon} size={19} />
               </span>
               <span className="nav-label">{n.label}</span>
               {!!n.count && <span className="nav-count">{n.count}</span>}

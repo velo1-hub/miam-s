@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { supabase } from '../supabase'
 import { useStore } from '../store'
@@ -34,9 +35,9 @@ export function ClientDetail({ id }: { id: string }) {
     return (
       <div className="page">
         <button className="link back" onClick={() => go('clients')}>
-          ← Clients
+          <Icon name="arrow-left" size={16} /> Clients
         </button>
-        {loading ? null : <Empty icon="🔎" title="Dossier introuvable" />}
+        {loading ? null : <Empty icon="search" title="Dossier introuvable" />}
       </div>
     )
   }
@@ -68,7 +69,7 @@ export function ClientDetail({ id }: { id: string }) {
   return (
     <div className="page">
       <button className="link back" onClick={() => go('clients')}>
-        ← Clients
+        <Icon name="arrow-left" size={16} /> Clients
       </button>
       <header className="client-head card">
         <span className="avatar lg" aria-hidden>
@@ -98,7 +99,7 @@ export function ClientDetail({ id }: { id: string }) {
             const at = STEPS.indexOf(d.status)
             return (
               <button key={s} className={`step ${i < at ? 'done' : ''} ${i === at ? 'current' : ''}`} onClick={() => s !== d.status && setStatus(s)}>
-                <span className="step-dot">{i < at ? '✓' : i + 1}</span>
+                <span className="step-dot">{i < at ? <Icon name="check" size={15} /> : i + 1}</span>
                 <span className="step-label">{DOSSIER_STATUS[s]}</span>
               </button>
             )
@@ -128,7 +129,7 @@ export function ClientDetail({ id }: { id: string }) {
         <section className="card">
           <h3 className="card-title">Rendez-vous</h3>
           {mine.length === 0 ? (
-            <Empty icon="📅" title="Aucun rendez-vous" />
+            <Empty icon="calendar" title="Aucun rendez-vous" />
           ) : (
             <div className="list">
               {upcoming.map((a) => (

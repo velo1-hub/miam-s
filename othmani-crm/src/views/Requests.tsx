@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon'
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import { useStore } from '../store'
@@ -76,7 +77,7 @@ export function Requests({ openId }: { openId?: string }) {
           </div>
           {shown.length === 0 ? (
             <Empty
-              icon="📭"
+              icon="inbox"
               title={filter === 'actives' ? 'Aucune demande à traiter' : 'Aucune demande pour le moment'}
               text="Quand quelqu'un écrit via le site ou Clara, sa demande arrive ici automatiquement."
             />
@@ -95,9 +96,8 @@ export function Requests({ openId }: { openId?: string }) {
                     <p className="lead-topic">{l.topic || 'Demande générale'}</p>
                     {b && (
                       <p className={`rdv-chip ${planned ? 'ok' : b.past ? 'past' : ''}`}>
-                        {planned
-                          ? `✓ RDV planifié : ${fmtDateTime(planned.starts_at)}`
-                          : `🗓️ RDV demandé : ${bookingWhen(b, true)}${b.past ? ' (date passée)' : ''}`}
+                        <Icon name={planned ? 'check' : 'clock'} size={14} />{' '}
+                        {planned ? `RDV planifié : ${fmtDateTime(planned.starts_at)}` : `RDV demandé : ${bookingWhen(b, true)}${b.past ? ' (date passée)' : ''}`}
                       </p>
                     )}
                     {text && <p className="lead-msg">{text}</p>}
@@ -116,7 +116,7 @@ export function Requests({ openId }: { openId?: string }) {
 
       {tab === 'portail' &&
         (requests.length === 0 ? (
-          <Empty icon="🗓️" title="Aucune demande de rendez-vous" text="Les clients qui demandent un RDV depuis leur portail apparaîtront ici." />
+          <Empty icon="calendar" title="Aucune demande de rendez-vous" text="Les clients qui demandent un RDV depuis leur portail apparaîtront ici." />
         ) : (
           <div className="cards">
             {requests.map((r) => (
@@ -149,7 +149,7 @@ export function Requests({ openId }: { openId?: string }) {
 
       {openId && (
         <Sheet title="Demande" onClose={() => go('demandes')} wide>
-          {opened ? <LeadDetail lead={opened} /> : <Empty icon="🔎" title="Demande introuvable" />}
+          {opened ? <LeadDetail lead={opened} /> : <Empty icon="search" title="Demande introuvable" />}
         </Sheet>
       )}
       {adding && (
@@ -205,7 +205,7 @@ function LeadDetail({ lead }: { lead: Lead }) {
     return (
       <div className="detail">
         <button className="link back" onClick={() => setView('view')}>
-          ← Planifier un rendez-vous
+          <Icon name="arrow-left" size={16} /> Planifier un rendez-vous
         </button>
         <AppointmentForm
           prefill={{
@@ -227,7 +227,7 @@ function LeadDetail({ lead }: { lead: Lead }) {
     return (
       <div className="detail">
         <button className="link back" onClick={() => setView('view')}>
-          ← Créer le dossier client
+          <Icon name="arrow-left" size={16} /> Créer le dossier client
         </button>
         <ClientForm fromLead={lead} onDone={(d) => (d ? go(`clients/${d.id}`) : setView('view'))} />
       </div>
@@ -256,7 +256,7 @@ function LeadDetail({ lead }: { lead: Lead }) {
           </p>
           {planned ? (
             <p className="rdv-note">
-              ✓ Rendez-vous planifié le {fmtDateTime(planned.starts_at)} ({MODE[planned.mode]}).
+              <Icon name="check" size={16} /> Rendez-vous planifié le {fmtDateTime(planned.starts_at)} ({MODE[planned.mode]}).
             </p>
           ) : booking.past ? (
             <p className="rdv-note">Cette date est passée : proposez un autre moment à cette personne.</p>
@@ -264,7 +264,7 @@ function LeadDetail({ lead }: { lead: Lead }) {
             <>
               {clashes.map((a) => (
                 <p key={a.id} className="rdv-note warn-text">
-                  ⚠️ Déjà un RDV à {fmtTime(a.starts_at)} avec {a.client_name} : proposez une autre heure.
+                  <Icon name="alert" size={16} /> Déjà un RDV à {fmtTime(a.starts_at)} avec {a.client_name} : proposez une autre heure.
                 </p>
               ))}
               <p className="rdv-note">Rien n'est confirmé tant que vous n'avez pas planifié le rendez-vous. Le site ne bloque pas les plages déjà prises.</p>
@@ -309,7 +309,7 @@ function LeadDetail({ lead }: { lead: Lead }) {
       <div className="form-actions">
         {dossier ? (
           <button className="btn ghost" onClick={() => go(`clients/${dossier.id}`)}>
-            Voir le dossier client →
+            Voir le dossier client <Icon name="arrow-right" size={16} />
           </button>
         ) : (
           <button className="btn ghost" onClick={() => setView('client')}>

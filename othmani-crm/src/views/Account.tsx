@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon'
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../supabase'
 import { useStore } from '../store'
@@ -57,9 +58,9 @@ export function Account() {
       <section className="card">
         <h3 className="card-title">Sécurité</h3>
         <ul className="plain">
-          <li>🔒 Seules les personnes du cabinet peuvent voir les données.</li>
-          <li>📱 Vous restez connecté sur cet appareil jusqu'à ce que vous vous déconnectiez.</li>
-          <li>🇨🇦 Données hébergées au Canada (Montréal).</li>
+          <li><Icon name="lock" size={16} /> Seules les personnes du cabinet peuvent voir les données.</li>
+          <li><Icon name="device" size={16} /> Vous restez connecté sur cet appareil jusqu'à ce que vous vous déconnectiez.</li>
+          <li><Icon name="pin" size={16} /> Données hébergées au Canada (Montréal).</li>
         </ul>
         <div className="row-actions start">
           <button className="btn ghost" onClick={() => supabase.auth.signOut()}>

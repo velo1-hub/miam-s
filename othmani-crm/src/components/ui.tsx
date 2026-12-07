@@ -1,3 +1,4 @@
+import { Icon, type IconName } from './Icon'
 import { useEffect, type ReactNode } from 'react'
 
 export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
@@ -16,7 +17,7 @@ export function Sheet({ title, onClose, children, wide }: { title: string; onClo
         <div className="sheet-head">
           <h2>{title}</h2>
           <button className="icon-btn" onClick={onClose} aria-label="Fermer">
-            ✕
+            <Icon name="x" />
           </button>
         </div>
         <div className="sheet-body">{children}</div>
@@ -39,11 +40,11 @@ export function Badge({ children, tone = 'neutral' }: { children: ReactNode; ton
   return <span className={`badge tone-${tone}`}>{children}</span>
 }
 
-export function Empty({ icon, title, text, action }: { icon: string; title: string; text?: string; action?: ReactNode }) {
+export function Empty({ icon, title, text, action }: { icon: IconName; title: string; text?: string; action?: ReactNode }) {
   return (
     <div className="empty">
       <div className="empty-icon" aria-hidden>
-        {icon}
+        <Icon name={icon} size={24} />
       </div>
       <p className="empty-title">{title}</p>
       {text && <p className="empty-text">{text}</p>}
@@ -62,12 +63,12 @@ export function ContactLinks({ email, phone }: { email?: string | null; phone?: 
     <div className="contact-links">
       {phone && (
         <a className="chip-link" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>
-          📞 {phone}
+          <Icon name="phone" size={14} /> {phone}
         </a>
       )}
       {email && (
         <a className="chip-link" href={`mailto:${email}`}>
-          ✉️ {email}
+          <Icon name="mail" size={14} /> {email}
         </a>
       )}
     </div>

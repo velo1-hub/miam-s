@@ -1,3 +1,4 @@
+import { Icon } from './Icon'
 import { useMemo, useState, type FormEvent } from 'react'
 import { supabase } from '../supabase'
 import { useStore } from '../store'
@@ -142,7 +143,7 @@ export function AppointmentForm({ existing, prefill, onDone }: { existing?: Appt
     return (
       <div className="done-panel">
         <div className="done-check" aria-hidden>
-          ✓
+          <Icon name="check" size={28} />
         </div>
         <p className="done-title">{saved.client_name}</p>
         <p className="muted">
@@ -152,11 +153,11 @@ export function AppointmentForm({ existing, prefill, onDone }: { existing?: Appt
         <div className="row-actions center">
           {mail && (
             <a className="btn ghost" href={mail}>
-              ✉️ Courriel de confirmation
+              <Icon name="mail" /> Courriel de confirmation
             </a>
           )}
           <button className="btn ghost" onClick={() => downloadIcs(saved)}>
-            📅 Ajouter à Outlook
+            <Icon name="download" /> Ajouter à Outlook
           </button>
           <button className="btn primary" onClick={onDone}>
             Terminé
@@ -244,10 +245,10 @@ export function AppointmentForm({ existing, prefill, onDone }: { existing?: Appt
       )}
       {(clashes.length > 0 || weekend) && (
         <div className="warn full">
-          {weekend && <p>⚠️ Cette date tombe un week-end.</p>}
+          {weekend && <p><Icon name="alert" size={16} /> Cette date tombe un week-end.</p>}
           {clashes.map((a) => (
             <p key={a.id}>
-              ⚠️ Déjà un RDV à {fmtTime(a.starts_at)} avec {a.client_name}.
+              <Icon name="alert" size={16} /> Déjà un RDV à {fmtTime(a.starts_at)} avec {a.client_name}.
             </p>
           ))}
         </div>
@@ -266,12 +267,12 @@ export function AppointmentForm({ existing, prefill, onDone }: { existing?: Appt
         <span className="spacer" />
         {mailExisting && (
           <a className="btn ghost" href={mailExisting}>
-            ✉️ Confirmation
+            <Icon name="mail" /> Confirmation
           </a>
         )}
         {existing && (
           <button type="button" className="btn ghost" onClick={() => downloadIcs(existing)}>
-            📅 Outlook
+            <Icon name="download" /> Outlook
           </button>
         )}
         <button type="submit" className="btn primary" disabled={busy}>
