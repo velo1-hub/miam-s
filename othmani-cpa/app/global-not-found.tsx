@@ -8,6 +8,9 @@ export default function GlobalNotFound() {
   return (
     <html lang="fr-CA">
       <body>
+        {/* Une adresse inconnue (ancien site, favori, lien périmé) ramène tout de suite à l'accueil. */}
+        <script dangerouslySetInnerHTML={{ __html: 'location.replace(location.pathname.indexOf("/en")===0?"/en/":"/")' }} />
+        <noscript><meta httpEquiv="refresh" content="0;url=/" /></noscript>
         <main className="flex min-h-svh items-center justify-center bg-gradient-to-b from-sky-50 to-white px-5">
           <div className="max-w-lg text-center">
             <LogoMark className="mx-auto h-14 w-auto" />
