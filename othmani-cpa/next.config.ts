@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
     return [
       { source: "/outils", destination: "/services/#demarrage-tps-tvq", statusCode: 301 as const },
       { source: "/en/tools", destination: "/en/services/#demarrage-tps-tvq", statusCode: 301 as const },
+      // Adresses de l'ancien site (encore dans Google et dans les favoris).
+      ...[
+        ["/contact-us", "/contact/"], ["/contactez-nous", "/contact/"], ["/nous-joindre", "/contact/"],
+        ["/about", "/a-propos/"], ["/about-us", "/a-propos/"], ["/a-propos-de-nous", "/a-propos/"],
+        ["/home", "/"], ["/accueil", "/"], ["/sample-page", "/"], ["/hello-world", "/"],
+        ["/author/:path*", "/"], ["/category/:path*", "/"], ["/tag/:path*", "/"],
+        ["/blog", "/perspectives/"], ["/fr", "/"], ["/fr/:path*", "/:path*"],
+        ["/wp-admin/:path*", "/"], ["/wp-login.php", "/"],
+      ].map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
     ];
   },
   async headers() {
