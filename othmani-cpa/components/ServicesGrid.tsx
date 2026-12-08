@@ -29,7 +29,7 @@ export function ServicesGrid({ lang }: { lang: Lang }) {
     <section id="services" className="section svc-section on-dark" aria-labelledby="services-title">
       <div className="container-site">
         <SectionHead
-          id="services-title" eyebrow={t.eyebrow} title={t.homeH2} intro={fr ? "Quatre familles de services, une même équipe qui connaît l'ensemble de votre dossier." : "Four families of services, one team that knows your whole file."} dark
+          id="services-title" eyebrow={t.eyebrow} title={t.homeH2} intro={fr ? "Des services intégrés, une expertise unifiée au service de votre réussite." : "Integrated services, unified expertise dedicated to your success."} dark
           action={<Link href={base} className="hero-ghost">{t.all} <Icon name="arrow" className="h-4 w-4" /></Link>}
         />
       </div>
