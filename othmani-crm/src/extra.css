@@ -1,0 +1,115 @@
+/* Connexion par code d'accès */
+.code-input {
+  position: relative;
+}
+.code-input input {
+  padding-right: 48px;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+.code-eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.row-actions.start {
+  justify-content: flex-start;
+}
+.eyebrow.raw::first-letter {
+  text-transform: none;
+}
+/* Écrans tactiles : pas d'effet de survol qui reste collé après un toucher */
+@media (hover: none) {
+  .nav-item:hover:not(.on),
+  .me:hover:not(.on) {
+    background: transparent;
+    color: #cdd5db;
+  }
+}
+
+/* Demandes de rendez-vous faites avec le calendrier du site */
+.rdv-chip {
+  display: inline-block;
+  margin: 4px 0 2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 13px;
+  font-weight: 600;
+}
+.rdv-chip.ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.rdv-chip.past {
+  background: var(--line);
+  color: var(--muted);
+}
+.rdv-box {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--amber);
+  border-radius: 14px;
+  background: var(--amber-soft);
+}
+.rdv-box.ok {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+.rdv-box.past {
+  border-color: var(--line);
+  background: var(--bg);
+}
+.rdv-when {
+  margin: 4px 0 2px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rdv-when::first-letter {
+  text-transform: uppercase;
+}
+.rdv-box .muted {
+  color: var(--ink);
+  opacity: 0.8;
+}
+.rdv-note {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+.rdv-note.warn-text {
+  font-weight: 600;
+}
+.rdv-box .row-actions {
+  margin-top: 12px;
+}
+.rdv-banner {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  color: var(--ink);
+  font-size: 14px;
+}
+.appt-row.wish {
+  border: 1.5px dashed var(--amber);
+  background: var(--amber-soft);
+}
+.appt-row.wish .appt-time span {
+  color: var(--amber);
+  font-weight: 600;
+}
+a.btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
