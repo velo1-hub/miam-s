@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  icons: { icon: "/icon.svg", apple: "/images/apple-touch-icon.png" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icons/icon-96.png", type: "image/png", sizes: "96x96" }, { url: "/icon.svg", type: "image/svg+xml" }], apple: "/images/apple-touch-icon.png" },
   formatDetection: { telephone: false },
 };
 
